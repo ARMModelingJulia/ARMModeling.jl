@@ -1,0 +1,5 @@
+chapter,model,line,build_s
+24,dogs_logit,99,3.08
+24,dogs_log,222,3.28
+24,dogs_rate,305,2.89
+24,dogs_full,361,5.31

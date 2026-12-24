@@ -4,33 +4,37 @@ How the notebooks of ARMCmdStanPluto.jl compare with the book's R scripts, chapt
 
 * **R scripts**: whether the least squares, `glm` and `lmer` estimates in the notebook agree with the output of the R scripts (R 4.3.3, arm 1.13-1). They were compared with that output, not with the printed book page by page.
 * **Stan vs reference**: the number of Stan models compared and the largest |z| over their regression coefficients, where z = (Stan posterior mean − reference estimate) / standard error. The reference is the least squares, maximum likelihood or REML estimate of the same model.
+* **Stan fits**, **Build**, **Run**: the number of times the notebook samples a Stan model, the time to build all its Stan programs, and the time to sample all the fits, warmup included. The run time of a fit is that of the slowest of its four chains, the median over three to five seeds.
+* **ESS/s**: the effective sample size per second of the slowest and of the fastest fit. It leaves out two short runs of chapter 16 and three fits of chapter 19 with redundant parameters, which don't converge well.
 
-| Chapter | R scripts | Stan vs reference: models, max \|z\| |
-|:--|:--|:-:|
-| 2. Concepts and methods from basic probability and statistics | agree (section 2.3; the rest is simulated) | – |
-| 3. Linear regression: the basics | agree | 5, 0.05 |
-| 4. Linear regression: before and after fitting the model | agree | 26, 0.03 |
-| 5. Logistic regression | agree | 14, 0.15 |
-| 6. Generalized linear models | agree (sections 6.2, 6.4, 6.7 and 6.8; 6.5 has simulated data) | 5, 0.08 |
-| 7. Simulation of probability models and statistical inferences | agree | 5, 0.08 |
-| 8. Simulation for checking statistical procedures and model fits | agree | 5, 0.04 |
-| 9. Causal inference using regression on the treatment variable | agree | 16, 0.05 |
-| 10. Causal inference using more advanced models | agree (sections 10.4 to 10.6; 10.3 has simulated data) | 11, 0.09 |
-| 11. Multilevel structures | agree (figure 11.5; no models) | |
-| 12. Multilevel linear models: the basics | agree | 5, 0.12 |
-| 13. Varying slopes, non-nested models, and other complexities | agree, except the model with uranium (see below) | 4, 0.08 |
-| 14. Multilevel logistic regression | agree (section 14.1) | 2, 0.14 |
-| 16. Multilevel modeling in Bugs and R: the basics | agree | 5, 0.05 |
-| 17. Multilevel linear and generalized linear models in Bugs and R | agree (sections 17.1 to 17.4; 17.5 and 17.6 have simulated data) | 10, 0.12 |
-| 18. Likelihood and Bayesian inference and computation | agree (sections 18.3 to 18.5; 18.7 has simulated data) | 4, 0.05 |
-| 19. Debugging and speeding convergence | agree (sections 19.3 to 19.5; the item response model has simulated data) | 4, 0.05 |
-| 20. Sample size and power calculations | agree (section 20.5) | 2, 0.02 |
-| 21. Understanding and summarizing the fitted models | agree (section 21.7; the other scripts need fitted models that are not in the scripts) | 5, 0.06 |
-| 22. Analysis of variance | agree | 1, 0.00 |
-| 23. Causal inference using multilevel models | agree (sections 23.1 and 23.4; 23.3 has simulated data) | 6, 0.12 |
-| 24. Model checking and comparison | agree (the logistic model) | 1, 0.12 |
-| 25. Missing-data imputation | agree (section 25.4) | 3, 0.21 |
-| **Total** | | 139 |
+The times are from a MacBook with an Apple A18 Pro; [Timings of the Stan models](@ref) has them for every fit.
+
+| Chapter | R scripts | Stan vs reference: models, max \|z\| | Stan fits | Build (s) | Run (s) | ESS/s |
+| :-- | :-- | :-: | --: | --: | --: | :-: |
+| 2. Concepts and methods from basic probability and statistics | agree (section 2.3; the rest is simulated) | – | – | – | – | – |
+| 3. Linear regression: the basics | agree | 5, 0.05 | 5 | 8 | 12.6 | 109 – 5488 |
+| 4. Linear regression: before and after fitting the model | agree | 26, 0.03 | 27 | 10 | 4.4 | 1941 – 135080 |
+| 5. Logistic regression | agree | 14, 0.15 | 32 | 21 | 27.0 | 431 – 12710 |
+| 6. Generalized linear models | agree (sections 6.2, 6.4, 6.7 and 6.8; 6.5 has simulated data) | 5, 0.08 | 6 | 17 | 13.6 | 245 – 29897 |
+| 7. Simulation of probability models and statistical inferences | agree | 5, 0.08 | 4 | 10 | 14.3 | 244 – 1089 |
+| 8. Simulation for checking statistical procedures and model fits | agree | 5, 0.04 | 6 | 17 | 1.1 | 2806 – 106255 |
+| 9. Causal inference using regression on the treatment variable | agree | 16, 0.05 | 16 | 5 | 0.531 | 85769 – 121057 |
+| 10. Causal inference using more advanced models | agree (sections 10.4 to 10.6; 10.3 has simulated data) | 11, 0.09 | 11 | 13 | 5.28 | 388 – 135959 |
+| 11. Multilevel structures | agree (figure 11.5; no models) | | – | – | – | – |
+| 12. Multilevel linear models: the basics | agree | 5, 0.12 | 5 | 13 | 3.06 | 604 – 65282 |
+| 13. Varying slopes, non-nested models, and other complexities | agree, except the model with uranium (see below) | 4, 0.08 | 6 | 19 | 104 | 19.3 – 3426 |
+| 14. Multilevel logistic regression | agree (section 14.1) | 2, 0.14 | 2 | 10 | 153 | 6.67 – 261 |
+| 16. Multilevel modeling in Bugs and R: the basics | agree | 5, 0.05 | 13 | 24 | 17.8 | 277 – 9923 |
+| 17. Multilevel linear and generalized linear models in Bugs and R | agree (sections 17.1 to 17.4; 17.5 and 17.6 have simulated data) | 10, 0.12 | 13 | 54 | 562 | 3.8 – 1523 |
+| 18. Likelihood and Bayesian inference and computation | agree (sections 18.3 to 18.5; 18.7 has simulated data) | 4, 0.05 | 5 | 17 | 41.0 | 80.2 – 3469 |
+| 19. Debugging and speeding convergence | agree (sections 19.3 to 19.5; the item response model has simulated data) | 4, 0.05 | 15 | 44 | 198 | 5.97 – 11718 |
+| 20. Sample size and power calculations | agree (section 20.5) | 2, 0.02 | 2 | 5 | 9.16 | 141 – 380 |
+| 21. Understanding and summarizing the fitted models | agree (section 21.7; the other scripts need fitted models that are not in the scripts) | 5, 0.06 | 6 | 16 | 19.3 | 79.9 – 10482 |
+| 22. Analysis of variance | agree | 1, 0.00 | 1 | 4 | 0.764 | 2002 |
+| 23. Causal inference using multilevel models | agree (sections 23.1 and 23.4; 23.3 has simulated data) | 6, 0.12 | 6 | 29 | 52.0 | 54.5 – 790 |
+| 24. Model checking and comparison | agree (the logistic model) | 1, 0.12 | 4 | 15 | 11.1 | 142 – 2688 |
+| 25. Missing-data imputation | agree (section 25.4) | 3, 0.21 | 3 | 10 | 1.32 | 14613 – 17307 |
+| **Total** | | 139 | 188 | 361 | 1251 | 3.8 – 135959 |
 
 The other chapters have no notebook yet; [Open items per chapter](@ref) lists what is missing.
 

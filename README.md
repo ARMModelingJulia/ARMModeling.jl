@@ -44,6 +44,7 @@ The [documentation](https://armmodelingjulia.github.io/ARMModeling.jl/dev/) has 
 
 * [Results per chapter](https://armmodelingjulia.github.io/ARMModeling.jl/dev/results/): how the notebooks compare with the book's R scripts;
 * [Open items per chapter](https://armmodelingjulia.github.io/ARMModeling.jl/dev/open_items/): what is missing, and what differs from the book;
+* [Timings of the Stan models](https://armmodelingjulia.github.io/ARMModeling.jl/dev/timings/): sampling time and effective sample size per second;
 * [Testing the notebooks](https://armmodelingjulia.github.io/ARMModeling.jl/dev/testing/);
 * [Acknowledgements](https://armmodelingjulia.github.io/ARMModeling.jl/dev/acknowledgements/) and [References](https://armmodelingjulia.github.io/ARMModeling.jl/dev/references/);
 * [Functions](https://armmodelingjulia.github.io/ARMModeling.jl/dev/functions/): the docstrings.
