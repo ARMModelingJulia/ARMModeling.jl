@@ -88,6 +88,30 @@ elseif chapter == "07"
     compare("switch ~ dist (7.4)", fit_switch, ["a", "b"], switch_lm)
     compare("any earnings ~ height + male (7.4)", fit_compound, ["a1", "b1_height", "b1_male"], pos_lm)
     compare("log(earn) ~ height + male (7.4)", fit_compound, ["a2", "b2_height", "b2_male"], amount_lm)
+elseif chapter == "08"
+    compare("fake data, y ~ x (8.1)", fit_fake, fake_lm)
+    compare("final ~ midterm (8.2)", fit_grades, grades_lm)
+    compare("speed of light (8.3)", fit_light, ["mu"], light_lm)
+    compare("roaches, Poisson (8.3)", fit_pois, pois_lm)
+    compare("unemployment, autoregression (8.4)", fit_ar, ["a", "b"], ar_lm)
+elseif chapter == "09"
+    for (name, fits, ms) in (("treatment (9.3)", treat_fits, treat_lm), ("treatment + pre_test (9.3)", pre_fits, pre_lm),
+            ("treatment * pre_test (9.4)", inter_fits, inter_lm), ("supp + pre_test (9.5)", supp_fits, supp_lm)), k in 1:4
+        compare("grade $k, $name", fits[k], ms[k])
+    end
+elseif chapter == "10"
+    compare("propensity score, simulated (10.3)", fit_ps, ps_lm)
+    compare("simulated, all data (10.3)", fit_all, all_lm)
+    compare("simulated, matched data (10.3)", fit_matched, matched_lm)
+    compare("ideology, near 0.5 (10.4)", fit_rd_near, rd_near_lm)
+    compare("ideology, all data", fit_rd_all, rd_all_lm)
+    compare("ideology, interaction", fit_rd_inter, rd_inter_lm)
+    compare("ideology, two slopes", fit_rd_z, rd_z_lm)
+    compare("regular ~ encour (10.5)", fit_watched, watched_lm)
+    compare("postlet ~ encour (10.5)", fit_score, score_lm)
+    for (name, fit, iv) in (("without", fit_iv_simple, iv_simple), ("with", fit_iv_adjusted, iv_adjusted))
+        compare("instrumental variables, $name covariates", fit, ["b_watched"], [iv.estimate], [iv.se_adjusted])
+    end
 elseif chapter == "12"
     pooled = lm(@formula(log_radon ~ floor), radon)
     compare("complete pooling, floor", complete_pooling_one_predictor_fit, ["alpha", "beta[1]"], pooled)

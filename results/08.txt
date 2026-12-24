@@ -1,0 +1,22 @@
+===== 08-Simulation for checking statistical procedures and model fits.jl
+fake data, y ~ x (8.1)                        max |z| 0.027
+    a          Stan        2.715   reference       2.6979 (0.66)   z  0.026
+    b[1]       Stan       1.8412   reference       1.8466 (0.199)   z -0.027
+    largest R_hat 1.006
+final ~ midterm (8.2)                         max |z| 0.007
+    a          Stan       64.395   reference       64.505 (17)   z -0.006
+    b[1]       Stan       0.7051   reference      0.70363 (0.214)   z  0.007
+    largest R_hat 1.001
+speed of light (8.3)                          max |z| 0.005
+    mu         Stan       26.218   reference       26.212 (1.32)   z  0.005
+    largest R_hat 1.002
+roaches, Poisson (8.3)                        max |z| 0.039
+    a          Stan       3.0893   reference       3.0892 (0.0212)   z  0.004
+    b[1]       Stan      0.69794   reference      0.69829 (0.00887)   z -0.039
+    b[2]       Stan     -0.51679   reference     -0.51673 (0.0247)   z -0.002
+    b[3]       Stan     -0.38025   reference     -0.37988 (0.0334)   z -0.011
+    largest R_hat 1.004
+unemployment, autoregression (8.4)            max |z| 0.017
+    a          Stan       1.4262   reference       1.4346 (0.505)   z -0.017
+    b          Stan      0.75032   reference      0.74891 (0.087)   z  0.016
+    largest R_hat 1.003

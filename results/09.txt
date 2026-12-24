@@ -1,0 +1,81 @@
+===== 09-Causal inference using regression on the treatment variable.jl
+grade 1, treatment (9.3)                      max |z| 0.016
+    a          Stan       68.738   reference        68.79 (3.27)   z -0.016
+    b[1]       Stan       8.3297   reference          8.3 (4.62)   z  0.006
+    largest R_hat 1.001
+grade 2, treatment (9.3)                      max |z| 0.028
+    a          Stan       93.177   reference       93.212 (1.91)   z -0.018
+    b[1]       Stan        8.433   reference       8.3588 (2.7)   z  0.028
+    largest R_hat 1.001
+grade 3, treatment (9.3)                      max |z| 0.032
+    a          Stan       106.15   reference       106.18 (1.66)   z -0.013
+    b[1]       Stan      0.41072   reference        0.335 (2.35)   z  0.032
+    largest R_hat 1.003
+grade 4, treatment (9.3)                      max |z| 0.024
+    a          Stan       110.33   reference       110.36 (1.3)   z -0.024
+    b[1]       Stan       3.7217   reference       3.7095 (1.84)   z  0.007
+    largest R_hat 1.001
+grade 1, treatment + pre_test (9.3)           max |z| 0.014
+    a          Stan      -11.089   reference      -11.023 (8.79)   z -0.007
+    b[1]       Stan       8.7582   reference       8.7865 (2.61)   z -0.011
+    b[2]       Stan       5.1162   reference       5.1084 (0.55)   z  0.014
+    largest R_hat 1.001
+grade 2, treatment + pre_test (9.3)           max |z| 0.018
+    a          Stan        37.49   reference       37.429 (3.99)   z  0.015
+    b[1]       Stan       4.2408   reference       4.2658 (1.36)   z -0.018
+    b[2]       Stan      0.78809   reference      0.78891 (0.0549)   z -0.015
+    largest R_hat 1.002
+grade 3, treatment + pre_test (9.3)           max |z| 0.013
+    a          Stan       40.543   reference       40.584 (3.73)   z -0.011
+    b[1]       Stan       1.9133   reference       1.9097 (0.776)   z  0.005
+    b[2]       Stan      0.68517   reference      0.68466 (0.0385)   z  0.013
+    largest R_hat 1.001
+grade 4, treatment + pre_test (9.3)           max |z| 0.009
+    a          Stan       42.019   reference       41.995 (4.28)   z  0.006
+    b[1]       Stan       1.7069   reference       1.7014 (0.685)   z  0.008
+    b[2]       Stan      0.65548   reference      0.65583 (0.0408)   z -0.009
+    largest R_hat 1.004
+grade 1, treatment * pre_test (9.4)           max |z| 0.054
+    a          Stan      -15.427   reference      -15.926 (14.4)   z  0.035
+    b[1]       Stan       15.623   reference       16.526 (18.2)   z -0.050
+    b[2]       Stan       5.3876   reference       5.4223 (0.916)   z -0.038
+    b[3]       Stan     -0.43386   reference     -0.49645 (1.15)   z  0.054
+    largest R_hat 1.003
+grade 2, treatment * pre_test (9.4)           max |z| 0.004
+    a          Stan       37.559   reference        37.57 (5.08)   z -0.002
+    b[1]       Stan       3.8773   reference       3.8856 (8.5)   z -0.001
+    b[2]       Stan      0.78723   reference      0.78692 (0.0706)   z  0.004
+    b[3]       Stan    0.0049524   reference    0.0051456 (0.113)   z -0.002
+    largest R_hat 1.001
+grade 3, treatment * pre_test (9.4)           max |z| 0.010
+    a          Stan       42.091   reference       42.044 (5.58)   z  0.008
+    b[1]       Stan     -0.65983   reference     -0.72269 (7.46)   z  0.008
+    b[2]       Stan      0.66886   reference      0.66942 (0.058)   z -0.010
+    b[3]       Stan     0.027149   reference     0.027779 (0.0783)   z -0.008
+    largest R_hat 1.002
+grade 4, treatment * pre_test (9.4)           max |z| 0.011
+    a          Stan       37.893   reference        37.84 (4.9)   z  0.011
+    b[1]       Stan       17.403   reference       17.372 (9.6)   z  0.003
+    b[2]       Stan      0.69525   reference      0.69569 (0.0468)   z -0.009
+    b[3]       Stan     -0.14741   reference     -0.14718 (0.0899)   z -0.002
+    largest R_hat 1.003
+grade 1, supp + pre_test (9.5)                max |z| 0.020
+    a          Stan     0.013554   reference     -0.21595 (12.1)   z  0.019
+    b[1]       Stan       5.9199   reference        5.923 (4.44)   z -0.001
+    b[2]       Stan        4.708   reference       4.7241 (0.785)   z -0.020
+    largest R_hat 1.003
+grade 2, supp + pre_test (9.5)                max |z| 0.031
+    a          Stan       39.302   reference       39.486 (6.53)   z -0.028
+    b[1]       Stan       4.6588   reference       4.6869 (1.83)   z -0.015
+    b[2]       Stan      0.78431   reference      0.78168 (0.0847)   z  0.031
+    largest R_hat 1.002
+grade 3, supp + pre_test (9.5)                max |z| 0.012
+    a          Stan       43.545   reference       43.469 (6.24)   z  0.012
+    b[1]       Stan       -1.298   reference      -1.2979 (1.51)   z -0.000
+    b[2]       Stan      0.68396   reference      0.68465 (0.0624)   z -0.011
+    largest R_hat 1.003
+grade 4, supp + pre_test (9.5)                max |z| 0.037
+    a          Stan       54.734   reference       54.729 (10.1)   z  0.000
+    b[1]       Stan      -0.2801   reference     -0.32384 (1.17)   z  0.037
+    b[2]       Stan      0.55448   reference      0.55473 (0.0954)   z -0.003
+    largest R_hat 1.002

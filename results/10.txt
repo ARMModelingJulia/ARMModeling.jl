@@ -1,0 +1,54 @@
+===== 10-Causal inference using more advanced models.jl
+propensity score, simulated (10.3)            max |z| 0.087
+    a          Stan      -2.0252   reference      -2.0131 (0.139)   z -0.087
+    b[1]       Stan       1.2853   reference        1.278 (0.109)   z  0.068
+    b[2]       Stan      0.77641   reference      0.76924 (0.172)   z  0.042
+    largest R_hat 1.002
+simulated, all data (10.3)                    max |z| 0.015
+    a          Stan       77.686   reference        77.69 (0.397)   z -0.009
+    b[1]       Stan       2.6843   reference       2.6956 (0.75)   z -0.015
+    b[2]       Stan      -5.3268   reference      -5.3281 (0.309)   z  0.004
+    b[3]       Stan       1.8471   reference       1.8503 (0.575)   z -0.006
+    largest R_hat 1.003
+simulated, matched data (10.3)                max |z| 0.025
+    a          Stan       78.067   reference       78.047 (0.795)   z  0.025
+    b[1]       Stan       4.1696   reference       4.1768 (0.82)   z -0.009
+    b[2]       Stan      -8.2036   reference      -8.2099 (0.517)   z  0.012
+    b[3]       Stan       2.5736   reference       2.5917 (0.82)   z -0.022
+    largest R_hat 1.003
+ideology, near 0.5 (10.4)                     max |z| 0.014
+    a          Stan      -1.2196   reference      -1.2111 (0.623)   z -0.014
+    b[1]       Stan      0.73086   reference      0.73144 (0.0748)   z -0.008
+    b[2]       Stan       1.6681   reference       1.6498 (1.31)   z  0.014
+    largest R_hat 1.002
+ideology, all data                            max |z| 0.030
+    a          Stan     -0.68334   reference     -0.68437 (0.0481)   z  0.021
+    b[1]       Stan      0.69593   reference      0.69467 (0.0419)   z  0.030
+    b[2]       Stan      0.63719   reference      0.64046 (0.131)   z -0.025
+    largest R_hat 1.002
+ideology, interaction                         max |z| 0.020
+    a          Stan     -0.76464   reference     -0.76426 (0.0555)   z -0.007
+    b[1]       Stan       1.1372   reference        1.134 (0.162)   z  0.020
+    b[2]       Stan      0.86963   reference      0.86868 (0.153)   z  0.006
+    b[3]       Stan     -0.81647   reference     -0.81066 (0.289)   z -0.020
+    largest R_hat 1.002
+ideology, two slopes                          max |z| 0.012
+    a          Stan     -0.32982   reference     -0.32992 (0.0271)   z  0.004
+    b[1]       Stan      0.72893   reference      0.72866 (0.0432)   z  0.006
+    b[2]       Stan       0.8685   reference      0.86868 (0.153)   z -0.001
+    b[3]       Stan     0.054974   reference     0.058016 (0.245)   z -0.012
+    largest R_hat 1.001
+regular ~ encour (10.5)                       max |z| 0.019
+    a          Stan      0.54622   reference      0.54545 (0.0406)   z  0.019
+    b[1]       Stan      0.36195   reference      0.36244 (0.051)   z -0.010
+    largest R_hat 1.001
+postlet ~ encour (10.5)                       max |z| 0.031
+    a          Stan       24.886   reference        24.92 (1.42)   z -0.025
+    b[1]       Stan       2.9306   reference       2.8756 (1.79)   z  0.031
+    largest R_hat 1.003
+instrumental variables, without covariates    max |z| 0.023
+    b_watched  Stan       8.0409   reference        7.934 (4.6)   z  0.023
+    largest R_hat 1.004
+instrumental variables, with covariates       max |z| 0.013
+    b_watched  Stan       13.983   reference       14.034 (3.83)   z -0.013
+    largest R_hat 1.003
