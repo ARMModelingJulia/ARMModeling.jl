@@ -65,7 +65,7 @@ end
 
 rows = map(readlines(RESULTS)) do line
     startswith(line, "|") || return line
-    cells = strip.(split(line, r"(?<!\\)\|")[2:4]      # not at \|)
+    cells = strip.(split(line, r"(?<!\\)\|")[2:4])     # not at an escaped bar
     m = match(r"^(\d+)\. ", cells[1])
     new = startswith(cells[1], "Chapter") ? ["Stan fits", "Build (s)", "Run (s)", "ESS/s"] :
         startswith(cells[1], ":-") ? ["--:", "--:", "--:", ":-:"] :

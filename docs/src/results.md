@@ -30,7 +30,7 @@ The times are from a MacBook with an Apple A18 Pro; [Timings of the Stan models]
 | 19. Debugging and speeding convergence | agree (sections 19.3 to 19.5; the item response model has simulated data) | 4, 0.05 | 15 | 44 | 198 | 5.97 – 11718 |
 | 20. Sample size and power calculations | agree (section 20.5) | 2, 0.02 | 2 | 5 | 9.16 | 141 – 380 |
 | 21. Understanding and summarizing the fitted models | agree (section 21.7; the other scripts need fitted models that are not in the scripts) | 5, 0.06 | 6 | 16 | 19.3 | 79.9 – 10482 |
-| 22. Analysis of variance | agree | 1, 0.00 | 1 | 4 | 0.764 | 2002 – 2002 |
+| 22. Analysis of variance | agree | 1, 0.00 | 1 | 4 | 0.764 | 2002 |
 | 23. Causal inference using multilevel models | agree (sections 23.1 and 23.4; 23.3 has simulated data) | 6, 0.12 | 6 | 29 | 52.0 | 54.5 – 790 |
 | 24. Model checking and comparison | agree (the logistic model) | 1, 0.12 | 4 | 15 | 11.1 | 142 – 2688 |
 | 25. Missing-data imputation | agree (section 25.4) | 3, 0.21 | 3 | 10 | 1.32 | 14613 – 17307 |
