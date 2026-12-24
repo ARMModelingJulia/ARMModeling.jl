@@ -1,10 +1,10 @@
 # ARMModeling.jl
 
-[![CI](https://github.com/ARMJulia/ARMModeling.jl/actions/workflows/CI.yml/badge.svg?branch=main)](https://github.com/ARMJulia/ARMModeling.jl/actions/workflows/CI.yml)
+[![CI](https://github.com/ARMModelingJulia/ARMModeling.jl/actions/workflows/CI.yml/badge.svg?branch=main)](https://github.com/ARMModelingJulia/ARMModeling.jl/actions/workflows/CI.yml)
 
 ## Purpose
 
-[*Data Analysis Using Regression and Multilevel/Hierarchical Models*](http://www.stat.columbia.edu/~gelman/arm/) (ARM) by Andrew Gelman and Jennifer Hill teaches regression and multilevel modeling through worked examples, with R and BUGS code. The [ARMJulia](https://github.com/ARMJulia) organization translates those examples to Julia, chapter by chapter, in [Pluto](https://plutojl.org) notebooks.
+[*Data Analysis Using Regression and Multilevel/Hierarchical Models*](http://www.stat.columbia.edu/~gelman/arm/) (ARM) by Andrew Gelman and Jennifer Hill teaches regression and multilevel modeling through worked examples, with R and BUGS code. The [ARMModelingJulia](https://github.com/ARMModelingJulia) organization translates those examples to Julia, chapter by chapter, in [Pluto](https://plutojl.org) notebooks.
 
 ARMModeling.jl is the shared base: it holds the ARM datasets (`arm_datadir`) and the functions the notebooks share (`posterior_df`, `model_summary`, `link`, `lppd`, `psisloo`, the plotting functions, …). The functions started in [RegressionAndOtherStories.jl](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStories.jl); this package keeps its own copy, so changes made here don't affect the notebooks of the other books.
 
@@ -12,13 +12,13 @@ ARMModeling.jl is the shared base: it holds the ARM datasets (`arm_datadir`) and
 
 | Project | Sampler | Support package |
 |:--|:--|:--|
-| [ARMCmdStanPluto.jl](https://github.com/ARMJulia/ARMCmdStanPluto.jl) | [CmdStan.jl](https://github.com/StanJulia/CmdStan.jl) | [ARMCmdStanPlutoSupport.jl](https://github.com/ARMJulia/ARMCmdStanPlutoSupport.jl) |
+| [ARMCmdStanPluto.jl](https://github.com/ARMModelingJulia/ARMCmdStanPluto.jl) | [CmdStan.jl](https://github.com/StanJulia/CmdStan.jl) | [ARMCmdStanPlutoSupport.jl](https://github.com/ARMModelingJulia/ARMCmdStanPlutoSupport.jl) |
 
 Projects for [DynamicHMC.jl](https://github.com/tpapp/DynamicHMC.jl) and [Turing.jl](https://github.com/TuringLang/Turing.jl) are planned.
 
 ## Running the notebooks
 
-Install a notebook project, not this package: the project brings in its support package and ARMModeling.jl. The [ARMCmdStanPluto.jl README](https://github.com/ARMJulia/ARMCmdStanPluto.jl#usage) shows the steps.
+Install a notebook project, not this package: the project brings in its support package and ARMModeling.jl. The [ARMCmdStanPluto.jl README](https://github.com/ARMModelingJulia/ARMCmdStanPluto.jl#usage) shows the steps.
 
 ## Using ARMModeling.jl on its own
 
@@ -48,7 +48,7 @@ Of course, without the excellent textbook by Andrew Gelman and Jennifer Hill, an
 
 ## Questions and issues
 
-Please open an [issue](https://github.com/ARMJulia/ARMModeling.jl/issues) for problems or questions. Pull requests are welcome.
+Please open an [issue](https://github.com/ARMModelingJulia/ARMModeling.jl/issues) for problems or questions. Pull requests are welcome.
 
 ## References
 
