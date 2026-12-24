@@ -1,0 +1,14 @@
+[deps]
+CairoMakie = "13f3f980-e62b-5c42-98c6-ff1f3baf88f0"
+CmdStan = "593b3428-ca2f-500c-ae53-031589ec8ddd"
+Documenter = "e30172f5-a6a5-5a46-863b-614d45cd2de4"
+ARMModeling = "62108b4b-cccc-444c-9a2e-51eeb2b50409"
+
+[sources]
+ARMModeling = {path = ".."}
+
+[compat]
+CairoMakie = "0.13, 0.14, 0.15"
+CmdStan = "7"
+Documenter = "1"
+ARMModeling = "0.1"

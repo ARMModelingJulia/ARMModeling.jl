@@ -1,0 +1,26 @@
+using Documenter, ARMModeling
+
+# Load the packages that activate ARMModeling.jl's extensions, so the
+# docstrings of the extension methods are included as well.
+using CmdStan, CairoMakie
+
+makedocs(
+    modules = [ARMModeling; [Base.get_extension(ARMModeling, e)
+        for e in (:CmdStanExt, :MakieExt)]],
+    format = Documenter.HTML(; prettyurls = haskey(ENV, "GITHUB_ACTIONS"), edit_link = "main"),
+    authors = "Rob J Goedman and contributors.",
+    sitename = "ARMModeling.jl",
+    repo = Remotes.GitHub("ARMJulia", "ARMModeling.jl"),
+    pages = [
+        "Home" => "index.md",
+        "Testing the notebooks" => "testing.md",
+        "Functions" => "functions.md",
+    ],
+    checkdocs = :exports,
+)
+
+deploydocs(
+    repo = "github.com/ARMJulia/ARMModeling.jl.git",
+    devbranch = "main",
+    push_preview = true,
+)

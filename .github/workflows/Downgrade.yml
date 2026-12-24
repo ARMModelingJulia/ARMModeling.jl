@@ -1,0 +1,36 @@
+name: Downgrade
+
+# Tests with the oldest version of each dependency that [compat] allows, on the
+# oldest supported Julia, so that the lower bounds stay true.
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ startsWith(github.ref, 'refs/pull/') }}
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: julia-actions/setup-julia@v3
+        with:
+          version: '1.11'
+      # Resolver.jl finds the minimal versions that satisfy all compat bounds,
+      # dependencies and weak dependencies (the extensions) included
+      - uses: julia-actions/julia-downgrade-compat@v2
+        with:
+          mode: alldeps
+          julia_version: '1.11'
+      - uses: julia-actions/cache@v3
+      - uses: julia-actions/julia-buildpkg@v1
+      - uses: julia-actions/julia-runtest@v1
+        with:
+          allow_reresolve: false
+          force_latest_compatible_version: false
