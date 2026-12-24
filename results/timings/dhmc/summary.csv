@@ -1,0 +1,6 @@
+chapter,line,fit,model,chains,num_samples,n_parameters,compile_s,runs,total_max_s,wall_s,ess_bulk_min,ess_per_s,ess_per_s_low,ess_per_s_high,rhat_max,divergent_max,max_treedepth_max
+03,136,fit_hs,OnePredictor,4,1000,3,2.45,5,0.176,0.176,1593.2,9052.3,7160.8,9959.4,1.0039,0,0
+03,181,fit_iq,OnePredictor,4,1000,3,2.45,5,0.484,0.484,1214.7,2439.2,2041.3,2650.5,1.0048,0,0
+03,259,fit_hs_iq,HsIq,4,1000,4,1.4,5,1.166,1.181,1416.8,1227.2,1183.7,1353.0,1.0084,0,0
+03,345,fit_inter,Interaction,4,1000,5,1.44,3,2.711,2.717,805.8,314.93,297.23,321.43,1.0053,0,0
+03,508,fit_all,HsIq,4,1000,4,1.4,5,1.241,1.241,1433.9,1276.8,1101.3,1313.6,1.0033,0,0
