@@ -1,5 +1,6 @@
 # Summarize the files written by timing.jl in timings/: one line for each fit, with the
 # medians over the seeds, in timings/summary.csv and in the table of docs/src/timings.md.
+# The last four columns of the table in docs/src/results.md have the totals per chapter.
 #
 #   julia --project=$HOME/.julia/dev/ARMCmdStanPluto timing_summary.jl
 
@@ -45,4 +46,31 @@ end
 text = read(PAGE, String)
 a, b = findfirst(START, text), findfirst(STOP, text)
 write(PAGE, text[1:last(a)] * "\n" * String(take!(io)) * text[first(b):end])
+# --- the table per chapter: keep its first three columns and write the others
+
+const RESULTS = joinpath(@__DIR__, "..", "docs", "src", "results.md")
+# Runs that are too short to converge, or with parameters that the data don't determine
+const NO_ESS = [("16", "quick"), ("16", "start"), ("19", "fit_redundant"),
+    ("19", "fit_pilots_redundant"), ("19", "fit_pilots_expanded")]
+
+function chapter_cells(chapter)
+    s = summary[(chapter .== "all") .| (summary.chapter .== chapter), :]
+    b = builds[(chapter .== "all") .| (builds.chapter .== chapter), :]
+    nrow(s) == 0 && return ["–", "–", "–", "–"]
+    ess = [r.ess_per_s for r in eachrow(s) if !((r.chapter, r.fit) in NO_ESS)]
+    low, high = number.(extrema(ess))
+    [string(nrow(s)), string(round(Int, sum(b.build_s))), number(sum(s.total_max_s)),
+        low == high ? low : "$low – $high"]
+end
+
+rows = map(readlines(RESULTS)) do line
+    startswith(line, "|") || return line
+    cells = strip.(split(line, r"(?<!\\)\|")[2:4]      # not at \|)
+    m = match(r"^(\d+)\. ", cells[1])
+    new = startswith(cells[1], "Chapter") ? ["Stan fits", "Build (s)", "Run (s)", "ESS/s"] :
+        startswith(cells[1], ":-") ? ["--:", "--:", "--:", ":-:"] :
+        m === nothing ? chapter_cells("all") : chapter_cells(lpad(m[1], 2, '0'))
+    replace("| " * join([cells; new], " | ") * " |", "|  |" => "| |")
+end
+write(RESULTS, join(rows, "\n") * "\n")
 @printf("%d fits, %d programs built, %d runs\n", nrow(summary), nrow(builds), nrow(runs))
