@@ -8,7 +8,7 @@ What the notebooks don't cover yet, and where they differ from the book. ARMCmdS
 * **Chapter 13.** The Latin square data of figure 13.12.
 * **Chapter 9.** Figures 9.10 and 9.11, which have no R script.
 * **Chapter 10.** Figures 10.3 to 10.5, which need the birth weight data.
-* **Chapters 11 and 21 to 25** have no notebook yet. Chapter 15 has no R scripts, and its data are not available.
+* **Chapter 15** has no notebook, because it has no R scripts and its data are not available.
 
 ## Differences from the book
 
@@ -29,5 +29,10 @@ What the notebooks don't cover yet, and where they differ from the book. ARMCmdS
 * **Chapter 18.** The Gibbs sampler with predictors draws the coefficients given the current standard deviations; the script draws them with `sim`, which also draws a new standard deviation. The social network data (18.7) are not available, so the notebook uses simulated data.
 * **Chapter 19.** The book's methods speed up the Gibbs sampler of Bugs. The notebook compares them in Stan, where redundant parameters make the sampling slower. The scripts have no data for the item response model, so the notebook simulates them.
 * **Chapter 20.** Only section 20.5 has an R script.
+* **Chapter 21.** Most scripts have only the lines that summarize a fitted model. The notebook applies them to the radon and flight simulator models; the data on answers to the advanced placement test (21.3) are not available. The Bugs model of section 21.8 has no data, so the notebook uses the eight schools.
+* **Chapter 23.** The data on the educational subsidy program (23.3) are not available. The notebook simulates such data.
+* **Chapter 24.** The Bugs code for the full multilevel model gives only a part of the covariance matrix. The Stan model has two standard deviations and a correlation.
+* **Chapter 25.** The regressions for imputation are fitted in Stan as well, which gives many random imputations instead of one.
+* **Chapter 11.** The available smoking data have one predictor for the parents, instead of one for each parent.
 
 Simulated examples use random numbers that differ from the book's, so only their conclusions carry over.

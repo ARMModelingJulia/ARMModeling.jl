@@ -1,0 +1,25 @@
+===== 21-Understanding and summarizing the fitted models.jl
+pilots (21.2)                                 max |z| 0.044
+    mu         Stan      0.44705   reference      0.44182 (0.119)   z  0.044
+    largest R_hat 1.005
+varying slopes, uranium (21.5)                max |z| 0.061
+    g_a_0      Stan       1.4665   reference       1.4686 (0.0352)   z -0.061
+    g_b_0      Stan     -0.67142   reference     -0.67094 (0.0844)   z -0.006
+    g_a_1      Stan      0.80888   reference      0.80813 (0.0906)   z  0.008
+    g_b_1      Stan     -0.41377   reference     -0.41951 (0.227)   z  0.025
+    largest R_hat 1.006
+radon, uranium (21.7)                         max |z| 0.053
+    g_0        Stan       1.3313   reference       1.3331 (0.034)   z -0.053
+    g[1]       Stan      0.72198   reference      0.71912 (0.0878)   z  0.033
+    largest R_hat 1.006
+radon, uranium and floor                      max |z| 0.047
+    g_0        Stan        1.464   reference       1.4658 (0.0379)   z -0.047
+    g[1]       Stan      0.72029   reference      0.72027 (0.0918)   z  0.000
+    b[1]       Stan     -0.66641   reference     -0.66824 (0.0688)   z  0.027
+    largest R_hat 1.006
+radon, uranium, floor and x_mean              max |z| 0.027
+    g_0        Stan       1.3942   reference       1.3945 (0.05)   z -0.008
+    g[1]       Stan      0.72164   reference      0.71927 (0.0888)   z  0.027
+    b[1]       Stan     -0.72105   reference     -0.72054 (0.0737)   z -0.007
+    g[2]       Stan      0.41239   reference      0.40961 (0.201)   z  0.014
+    largest R_hat 1.008

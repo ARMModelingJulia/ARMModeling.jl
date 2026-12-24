@@ -1,0 +1,6 @@
+===== 24-Model checking and comparison.jl
+dogs, logistic (24.2)                         max |z| 0.122
+    b_0        Stan       1.8095   reference       1.7899 (0.228)   z  0.086
+    b_1        Stan     -0.35905   reference     -0.35449 (0.0374)   z -0.122
+    b_2        Stan      -0.2109   reference     -0.20933 (0.0431)   z -0.036
+    largest R_hat 1.003

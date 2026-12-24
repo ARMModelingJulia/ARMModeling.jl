@@ -165,6 +165,29 @@ elseif chapter == "19"
 elseif chapter == "20"
     compare("CD4 percentages (20.5)", fit_cd4, ["mu_a", "g_0"], m1)
     compare("simulated study", fit_fake, ["mu_a", "g_0", "g_1[1]"], fake_mm)
+elseif chapter == "21"
+    compare("pilots (21.2)", fit_pilots, ["mu"], pilots_mm)
+    compare("varying slopes, uranium (21.5)", fit_slopes, ["g_a_0", "g_b_0", "g_a_1", "g_b_1"], slopes_mm)
+    compare("radon, uranium (21.7)", fit_no_floor, ["g_0", "g[1]"], m1)
+    compare("radon, uranium and floor", fit_radon, ["g_0", "g[1]", "b[1]"], m2)
+    compare("radon, uranium, floor and x_mean", fit_x_mean, ["g_0", "g[1]", "b[1]", "g[2]"], m3)
+elseif chapter == "22"
+    compare("radon without predictors (22.4)", fit_anova, ["mu_a"], radon_mm)
+elseif chapter == "23"
+    theta = ["theta[$k]" for k in 1:4]
+    compare("electric, pairs (23.1)", fit_grades, theta, [coef(m)[2] for m in grades_mm], [stderror(m)[2] for m in grades_mm])
+    compare("electric, one treatment effect", fit_simple, ["mu_a", "theta", "b_pre_test"], simple_mm)
+    compare("electric, pairs and pre-test", fit_grades_pre, theta, [coef(m)[2] for m in grades_pre_mm], [stderror(m)[2] for m in grades_pre_mm])
+    compare("subsidy, simulated data (23.3)", fit_subsidy, ["g_0", "g_1", ["b[$k]" for k in 1:5]...], subsidy_mm)
+    compare("sesame (23.4)", fit_ses, ["b"], [ses_2sls.estimate], [ses_2sls.se])
+    compare("sesame, with the pre-test", fit_ses_pre, ["b"], [ses_pre_2sls.estimate], [ses_pre_2sls.se])
+elseif chapter == "24"
+    compare("dogs, logistic (24.2)", fit_logit, ["b_0", "b_1", "b_2"], logit_glm)
+elseif chapter == "25"
+    b(K) = ["a"; ["b[$k]" for k in 1:K]]
+    compare("sqrt(earnings), 10 predictors (25.4)", fit_earnings, b(10), lm_imp_2)
+    compare("positive earnings", fit_sign, b(8), glm_sign)
+    compare("sqrt(earnings), 8 predictors", fit_ifpos, b(8), lm_ifpos)
 else
     println("No Stan models to compare")
 end

@@ -1,0 +1,4 @@
+===== 22-Analysis of variance.jl
+radon without predictors (22.4)               max |z| 0.003
+    mu_a       Stan       1.3124   reference       1.3126 (0.0489)   z -0.003
+    largest R_hat 1.005

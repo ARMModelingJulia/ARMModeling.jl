@@ -1,0 +1,33 @@
+===== 23-Causal inference using multilevel models.jl
+electric, pairs (23.1)                        max |z| 0.024
+    theta[1]   Stan       8.3586   reference          8.3 (2.63)   z  0.022
+    theta[2]   Stan       8.3287   reference       8.3588 (1.94)   z -0.016
+    theta[3]   Stan      0.37328   reference        0.335 (1.62)   z  0.024
+    theta[4]   Stan       3.6893   reference       3.7095 (1.49)   z -0.014
+    largest R_hat 1.006
+electric, one treatment effect                max |z| 0.011
+    mu_a       Stan       60.217   reference       60.236 (1.71)   z -0.011
+    theta      Stan       4.6967   reference       4.6966 (0.767)   z  0.000
+    b_pre_test Stan      0.47848   reference      0.47858 (0.0211)   z -0.005
+    largest R_hat 1.005
+electric, pairs and pre-test                  max |z| 0.015
+    theta[1]   Stan       8.7698   reference       8.7615 (1.48)   z  0.006
+    theta[2]   Stan       4.0994   reference       4.0925 (0.97)   z  0.007
+    theta[3]   Stan       1.9299   reference        1.919 (0.724)   z  0.015
+    theta[4]   Stan        1.646   reference       1.6395 (0.576)   z  0.011
+    largest R_hat 1.013
+subsidy, simulated data (23.3)                max |z| 0.119
+    g_0        Stan      0.22211   reference      0.21322 (0.188)   z  0.047
+    g_1        Stan      0.67743   reference      0.67866 (0.178)   z -0.007
+    b[1]       Stan       1.5022   reference       1.4902 (0.142)   z  0.084
+    b[2]       Stan     -0.78135   reference     -0.77758 (0.156)   z -0.024
+    b[3]       Stan     -0.33106   reference     -0.32523 (0.137)   z -0.043
+    b[4]       Stan      0.17949   reference      0.17851 (0.132)   z  0.007
+    b[5]       Stan     -0.31839   reference      -0.3156 (0.0234)   z -0.119
+    largest R_hat 1.004
+sesame (23.4)                                 max |z| 0.076
+    b          Stan       12.333   reference       12.694 (4.76)   z -0.076
+    largest R_hat 1.005
+sesame, with the pre-test                     max |z| 0.019
+    b          Stan       14.059   reference       14.136 (4.07)   z -0.019
+    largest R_hat 1.003
