@@ -1,0 +1,6 @@
+chapter,model,line,build_s
+12,no_predictor,144,3.67
+12,complete_pool_one_predictor,292,2.64
+12,partial_pooling_one_predictor,332,2.65
+12,y_x,534,1.77
+12,radon_u,576,2.41

@@ -1,0 +1,6 @@
+chapter,line,fit,model,seed,chains,num_warmup,num_samples,delta,n_parameters,wall_s,warmup_max_s,sampling_max_s,sampling_sum_s,total_max_s,total_sum_s,ess_bulk_min,ess_bulk_median,ess_tail_min,slowest_parameter,rhat_max,divergent,max_treedepth,leapfrog_steps,load_before
+22,158,fit_anova,anova,1,4,1000,1000,0.8,88,1.49,0.407,0.351,1.342,0.747,2.947,1465.21,8173.09,2104.0,sigma_a,1.00547,0,0,57152,4.45
+22,158,fit_anova,anova,2,4,1000,1000,0.8,88,0.782,0.43,0.353,1.376,0.769,2.943,1470.43,8611.994999999999,2152.25,sigma_a,1.00483,0,0,59448,4.41
+22,158,fit_anova,anova,3,4,1000,1000,0.8,88,0.77,0.41,0.366,1.399,0.756,2.98,1544.75,8455.615,2236.01,sigma_a,1.00443,0,0,59032,4.41
+22,158,fit_anova,anova,4,4,1000,1000,0.8,88,0.776,0.416,0.351,1.401,0.764,2.99,1672.63,8917.470000000001,2118.36,sigma_a,1.00378,0,0,59784,4.41
+22,158,fit_anova,anova,5,4,1000,1000,0.8,88,0.801,0.446,0.351,1.391,0.793,3.058,1587.3,8980.26,2312.88,sigma_a,1.00811,0,0,59304,4.38

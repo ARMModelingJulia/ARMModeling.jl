@@ -1,0 +1,13 @@
+chapter,model,line,build_s
+19,regression,115,4.41
+19,nested,174,3.72
+19,redundant,206,2.56
+19,standard,238,2.53
+19,pilots_redundant,329,4.2
+19,election_19,417,6.75
+19,pilots_expanded,474,4.41
+19,pilots_standard,513,2.68
+19,irt,596,4.91
+19,schools,657,3.25
+19,schools_cauchy,695,2.3
+19,schools_direct,711,2.17

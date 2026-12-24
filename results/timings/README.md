@@ -1,0 +1,31 @@
+# Timings of the Stan models
+
+The table in [docs/src/timings.md](../../docs/src/timings.md) comes from these files; that page describes the machine and the settings.
+
+* `<chapter>_runs.csv`: one line for each run. `line` is the line of the notebook that makes the call, and `fit` the variable the result is assigned to. A number at the end (`_2`) means that the same line ran again, for example in a loop, or that the name was used before.
+* `<chapter>_builds.csv`: the time to build each Stan program.
+* `summary.csv`: one line for each fit, with the medians over the seeds.
+
+Some columns of the runs:
+
+| Column | Meaning |
+|:--|:--|
+| `wall_s` | the whole call of `stan`, with writing the data, starting CmdStan and writing the draws |
+| `warmup_max_s`, `sampling_max_s`, `total_max_s` | the slowest chain |
+| `sampling_sum_s`, `total_sum_s` | the sum over the chains |
+| `ess_bulk_min`, `ess_bulk_median`, `ess_tail_min` | over the variables in the `parameters` block |
+| `leapfrog_steps` | gradient evaluations of all chains together, without warmup |
+| `max_treedepth` | iterations that reached the maximum tree depth |
+| `load_before` | the load of the machine just before the run |
+
+`us_per_leapfrog` in `summary.csv` is `sampling_sum_s` divided by `leapfrog_steps`, in microseconds.
+
+To time a chapter again, and then write the summary:
+
+```
+$ cd ~/.julia/dev/ARMModeling/results
+$ julia --project=$HOME/.julia/dev/ARMCmdStanPluto timing.jl 03
+$ julia --project=$HOME/.julia/dev/ARMCmdStanPluto timing_summary.jl
+```
+
+Run one chapter at a time, with nothing else running. The notebook files are only read.
