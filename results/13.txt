@@ -1,5 +1,19 @@
 ===== 13-Multilevel linear models - varying slopes, non-nested models, and other complexities.jl
-varying intercepts, floor                     max |z| 0.094
-    mu_a       Stan       1.4568   reference       1.4616 (0.0516)   z -0.094
-    beta[1]    Stan      -0.6873   reference     -0.69299 (0.0704)   z  0.081
+varying intercepts, floor                     max |z| 0.082
+    mu_a       Stan       1.4574   reference       1.4616 (0.0516)   z -0.082
+    beta[1]    Stan     -0.68789   reference     -0.69299 (0.0704)   z  0.072
+    largest R_hat 1.005
+varying slopes                                max |z| 0.044
+    G[1,1]     Stan       1.4644   reference       1.4628 (0.0539)   z  0.030
+    G[2,1]     Stan     -0.68495   reference      -0.6811 (0.0876)   z -0.044
     largest R_hat 1.004
+varying slopes, with uranium                  max |z| 0.063
+    G[1,1]     Stan       1.4664   reference       1.4686 (0.0352)   z -0.063
+    G[1,2]     Stan      0.80864   reference      0.80813 (0.0906)   z  0.006
+    G[2,1]     Stan     -0.67336   reference     -0.67094 (0.0844)   z -0.029
+    G[2,2]     Stan     -0.41505   reference     -0.41951 (0.227)   z  0.020
+    largest R_hat 1.006
+pilots, groups and scenarios (13.5)           max |z| 0.045
+    mu         Stan      0.43646   reference      0.44182 (0.119)   z -0.045
+    largest R_hat 1.006
+The earnings models are not compared: the REML estimates are singular.

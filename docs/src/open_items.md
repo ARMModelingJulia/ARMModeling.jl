@@ -5,11 +5,10 @@ What the notebooks don't cover yet, and where they differ from the book. ARMCmdS
 ## Still to write
 
 * **Chapter 2.** Weighted averages, and the interval for a ratio by simulation.
-* **Chapter 12.** Figures 12.5 and 12.6, and sections 12.6 and 12.8.
-* **Chapter 13.** Figures 13.1 and 13.2, the Stan versions of the models with varying slopes, and sections 13.4 and 13.5.
+* **Chapter 13.** The Latin square data of figure 13.12.
 * **Chapter 9.** Figures 9.10 and 9.11, which have no R script.
 * **Chapter 10.** Figures 10.3 to 10.5, which need the birth weight data.
-* **Chapters 11, 14 and 16 to 25** have no notebook yet.
+* **Chapters 11, 14, 15 and 17 to 25** have no notebook yet.
 
 ## Differences from the book
 
@@ -20,7 +19,9 @@ What the notebooks don't cover yet, and where they differ from the book. ARMCmdS
 * **Chapters 7 to 9.** Posterior draws take the place of the draws from R's `sim`.
 * **Chapter 8.** The overdispersed model for the roach data is fitted in two ways: as in the R script, from the `quasipoisson` estimates, and with the overdispersion as a parameter in Stan. The estimates of the overdispersion differ (65 and about 85).
 * **Chapter 10.** The birth weight data (section 10.3) are not available. The notebook shows propensity score matching with simulated data. In section 10.6, a Stan model for both equations takes the place of `tsls`.
-* **Chapters 12 and 13.** The Stan models have weak priors where the book's Bugs models have nearly flat ones. The estimates are close to those of `lmer`.
+* **Chapters 12 and 13.** Some Stan models have weak priors where the book's Bugs models have nearly flat ones. The estimates are close to those of `lmer`.
 * **Chapter 13.** For the model with uranium, R's `lmer` stops early with its default optimizer, so its estimates differ from those of MixedModels.jl; see [Results per chapter](@ref).
+* **Chapter 13.** Section 13.2 has formulas only, like its R script.
+* **Chapter 16.** The models are written in Stan instead of Bugs. The script of section 16.5 uses a variable `winter` without defining it; the notebook defines it from the month of the measurement.
 
 Simulated examples use random numbers that differ from the book's, so only their conclusions carry over.

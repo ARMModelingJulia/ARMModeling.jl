@@ -24,6 +24,7 @@ model_summary
 summary_value
 compare_posteriors
 compare_estimates
+minnesota_radon
 link
 scale_df_cols!
 jitter

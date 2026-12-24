@@ -61,6 +61,7 @@ include("general/summary_value.jl")
 include("general/scale.jl")
 include("general/compare_posteriors.jl")
 include("general/compare_estimates.jl")
+include("general/radon.jl")
 include("general/layout.jl")
 
 # Log probabilities and model comparison

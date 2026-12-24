@@ -143,3 +143,14 @@ end
     @test b.ybar ≈ [0.04, -0.04, 0.04, -0.04]
     @test binned_residuals([1, 1, 1, 2], [1.0, 2, 3, 4]; nbins = 2).n == [3, 1]
 end
+
+@testset "minnesota_radon" begin
+    houses, counties = minnesota_radon()
+    @test size(houses) == (919, 5)
+    @test size(counties) == (85, 4)
+    @test counties.name[1:2] == ["AITKIN", "ANOKA"]
+    @test counties.n[1:2] == [4, 52]
+    @test sum(counties.n) == 919
+    @test counties.log_uranium[1] ≈ -0.689048 atol = 1e-6
+    @test all(1 .<= houses.month .<= 12)
+end

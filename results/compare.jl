@@ -119,9 +119,20 @@ elseif chapter == "12"
     compare("partial pooling", partial_pooling_no_predictor_fit, ["mu_a"], partial_pooling_no_predictor_mm)
     compare("partial pooling, floor", partial_pooling_one_predictor_fit, ["mu_a", "beta[1]"],
         partial_pooling_one_predictor_mm)
+    compare("with uranium (12.6)", fit_u, ["g_0", "b", "g_1"], full_model)
 elseif chapter == "13"
     m = fit(MixedModel, @formula(log_radon ~ 1 + floor + (1 | county)), radon; REML = true)
     compare("varying intercepts, floor", m0_fit, ["mu_a", "beta[1]"], m)
+    compare("varying slopes", fit_m3, ["G[1,1]", "G[2,1]"], m3)
+    compare("varying slopes, with uranium", fit_m4, ["G[1,1]", "G[1,2]", "G[2,1]", "G[2,2]"], m4)
+    compare("pilots, groups and scenarios (13.5)", fit_pilots, ["mu"], pilots_mm)
+    println("The earnings models are not compared: the REML estimates are singular.")
+elseif chapter == "16"
+    compare("varying intercepts, floor (16.3)", fit_1, ["mu_a", "b"], radon_1_mm)
+    compare("complete pooling (16.5)", fit_pooled, ["a", "b"], pooled_lm)
+    compare("no pooling", fit_unpooled, ["b"; ["a[$j]" for j in 1:85]], unpooled_lm)
+    compare("floor * winter", fit_winter, ["b[$k]" for k in 1:4], winter_lm)
+    compare("with uranium", fit_2, ["g_0", "b", "g_1"], radon_2_mm)
 else
     println("No Stan models to compare")
 end

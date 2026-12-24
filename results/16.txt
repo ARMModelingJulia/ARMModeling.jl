@@ -1,0 +1,108 @@
+===== 16-Multilevel modeling in Stan and Julia - the basics.jl
+varying intercepts, floor (16.3)              max |z| 0.011
+    mu_a       Stan       1.4614   reference       1.4616 (0.0516)   z -0.003
+    b          Stan     -0.69223   reference     -0.69299 (0.0704)   z  0.011
+    largest R_hat 1.005
+complete pooling (16.5)                       max |z| 0.018
+    a          Stan       1.3271   reference       1.3267 (0.0297)   z  0.013
+    b          Stan     -0.61469   reference     -0.61339 (0.0728)   z -0.018
+    largest R_hat 1.001
+no pooling                                    max |z| 0.032
+    b          Stan     -0.72064   reference     -0.72054 (0.0735)   z -0.001
+    a[1]       Stan      0.83886   reference      0.84054 (0.379)   z -0.004
+    a[2]       Stan      0.87752   reference      0.87482 (0.105)   z  0.026
+    a[3]       Stan       1.5294   reference       1.5287 (0.439)   z  0.002
+    a[4]       Stan       1.5522   reference       1.5527 (0.289)   z -0.002
+    a[5]       Stan       1.4367   reference       1.4326 (0.379)   z  0.011
+    a[6]       Stan        1.515   reference        1.513 (0.437)   z  0.005
+    a[7]       Stan       2.0072   reference       2.0122 (0.202)   z -0.024
+    a[8]       Stan       1.9846   reference       1.9896 (0.38)   z -0.013
+    a[9]       Stan      0.99545   reference        1.003 (0.239)   z -0.032
+    a[10]      Stan       1.5644   reference       1.5639 (0.311)   z  0.002
+    a[11]      Stan       1.3936   reference       1.4011 (0.338)   z -0.022
+    a[12]      Stan       1.7358   reference       1.7302 (0.378)   z  0.015
+    a[13]      Stan       1.0385   reference       1.0387 (0.309)   z -0.001
+    a[14]      Stan       1.9894   reference       1.9884 (0.203)   z  0.005
+    a[15]      Stan       1.3394   reference        1.338 (0.38)   z  0.004
+    a[16]      Stan      0.65292   reference      0.66486 (0.535)   z -0.022
+    a[17]      Stan       1.2769   reference       1.2748 (0.382)   z  0.005
+    a[18]      Stan       1.1197   reference       1.1215 (0.219)   z -0.008
+    a[19]      Stan       1.3372   reference       1.3383 (0.0954)   z -0.012
+    a[20]      Stan       1.8033   reference       1.8003 (0.437)   z  0.007
+    a[21]      Stan       1.7333   reference        1.734 (0.252)   z -0.003
+    a[22]      Stan      0.63193   reference      0.63679 (0.309)   z -0.016
+    a[23]      Stan        1.398   reference          1.4 (0.536)   z -0.004
+    a[24]      Stan        2.104   reference       2.1016 (0.253)   z  0.009
+    a[25]      Stan       1.9513   reference       1.9507 (0.202)   z  0.003
+    a[26]      Stan       1.3618   reference       1.3606 (0.0742)   z  0.017
+    a[27]      Stan       1.7699   reference       1.7734 (0.31)   z -0.011
+    a[28]      Stan       1.2357   reference       1.2416 (0.341)   z -0.017
+    a[29]      Stan       1.0464   reference        1.056 (0.437)   z -0.022
+    a[30]      Stan      0.92592   reference      0.92576 (0.228)   z  0.001
+    a[31]      Stan       2.0253   reference       2.0206 (0.338)   z  0.014
+    a[32]      Stan       1.2343   reference       1.2363 (0.378)   z -0.005
+    a[33]      Stan       2.0643   reference       2.0619 (0.378)   z  0.006
+    a[34]      Stan        1.592   reference       1.5904 (0.439)   z  0.004
+    a[35]      Stan      0.82179   reference       0.8192 (0.289)   z  0.009
+    a[36]      Stan       2.9574   reference        2.959 (0.536)   z -0.003
+    a[37]      Stan      0.40105   reference      0.40209 (0.252)   z -0.004
+    a[38]      Stan       1.8694   reference       1.8677 (0.38)   z  0.004
+    a[39]      Stan       1.7549   reference       1.7481 (0.339)   z  0.020
+    a[40]      Stan       2.3156   reference       2.3158 (0.379)   z -0.001
+    a[41]      Stan       1.9638   reference       1.9672 (0.268)   z -0.013
+    a[42]      Stan       1.3578   reference        1.361 (0.756)   z -0.004
+    a[43]      Stan       1.6002   reference       1.6022 (0.255)   z -0.008
+    a[44]      Stan       1.0448   reference        1.041 (0.286)   z  0.013
+    a[45]      Stan       1.2931   reference       1.2954 (0.211)   z -0.011
+    a[46]      Stan       1.2156   reference       1.2146 (0.338)   z  0.003
+    a[47]      Stan      0.87418   reference      0.88393 (0.536)   z -0.018
+    a[48]      Stan       1.1454   reference       1.1481 (0.252)   z -0.011
+    a[49]      Stan       1.7013   reference       1.7021 (0.21)   z -0.004
+    a[50]      Stan       2.4856   reference       2.4932 (0.756)   z -0.010
+    a[51]      Stan       2.1628   reference        2.165 (0.378)   z -0.006
+    a[52]      Stan        1.931   reference       1.9277 (0.437)   z  0.008
+    a[53]      Stan        1.257   reference       1.2508 (0.437)   z  0.014
+    a[54]      Stan       1.3038   reference       1.3068 (0.158)   z -0.019
+    a[55]      Stan       1.6258   reference        1.618 (0.269)   z  0.029
+    a[56]      Stan       1.1063   reference       1.1011 (0.439)   z  0.012
+    a[57]      Stan       0.7605   reference      0.76218 (0.309)   z -0.005
+    a[58]      Stan       1.8564   reference       1.8609 (0.379)   z -0.012
+    a[59]      Stan       1.7194   reference       1.7218 (0.38)   z -0.006
+    a[60]      Stan       1.2802   reference       1.2794 (0.535)   z  0.002
+    a[61]      Stan       1.1594   reference       1.1587 (0.134)   z  0.005
+    a[62]      Stan       1.9762   reference        1.983 (0.339)   z -0.020
+    a[63]      Stan       1.6769   reference       1.6707 (0.437)   z  0.014
+    a[64]      Stan       1.8491   reference       1.8478 (0.228)   z  0.005
+    a[65]      Stan       1.3057   reference       1.2991 (0.535)   z  0.012
+    a[66]      Stan       1.6674   reference       1.6657 (0.206)   z  0.008
+    a[67]      Stan       1.8011   reference       1.8031 (0.211)   z -0.009
+    a[68]      Stan       1.0863   reference         1.09 (0.267)   z -0.014
+    a[69]      Stan       1.2455   reference       1.2425 (0.378)   z  0.008
+    a[70]      Stan      0.86948   reference      0.86763 (0.071)   z  0.026
+    a[71]      Stan       1.4928   reference       1.4918 (0.152)   z  0.007
+    a[72]      Stan       1.5809   reference       1.5799 (0.239)   z  0.004
+    a[73]      Stan       1.7974   reference       1.7918 (0.535)   z  0.011
+    a[74]      Stan      0.99477   reference      0.98704 (0.378)   z  0.020
+    a[75]      Stan       1.7189   reference       1.7237 (0.437)   z -0.011
+    a[76]      Stan       2.0095   reference       2.0084 (0.379)   z  0.003
+    a[77]      Stan       1.8183   reference       1.8217 (0.286)   z -0.012
+    a[78]      Stan        1.285   reference       1.2857 (0.34)   z -0.002
+    a[79]      Stan      0.61944   reference      0.61488 (0.379)   z  0.012
+    a[80]      Stan       1.3285   reference       1.3295 (0.112)   z -0.009
+    a[81]      Stan       2.7138   reference       2.7095 (0.439)   z  0.010
+    a[82]      Stan       2.2117   reference         2.23 (0.756)   z -0.024
+    a[83]      Stan       1.6198   reference       1.6229 (0.21)   z -0.015
+    a[84]      Stan       1.6439   reference       1.6454 (0.21)   z -0.007
+    a[85]      Stan       1.1773   reference       1.1865 (0.535)   z -0.017
+    largest R_hat 1.006
+floor * winter                                max |z| 0.046
+    b[1]       Stan       1.3438   reference       1.3385 (0.115)   z  0.046
+    b[2]       Stan     -0.68049   reference     -0.67431 (0.256)   z -0.024
+    b[3]       Stan    -0.018049   reference    -0.012582 (0.119)   z -0.046
+    b[4]       Stan     0.072951   reference     0.066323 (0.267)   z  0.025
+    largest R_hat 1.004
+with uranium                                  max |z| 0.043
+    g_0        Stan       1.4642   reference       1.4658 (0.0379)   z -0.043
+    b          Stan     -0.66939   reference     -0.66824 (0.0688)   z -0.017
+    g_1        Stan      0.72423   reference      0.72027 (0.0918)   z  0.043
+    largest R_hat 1.006
