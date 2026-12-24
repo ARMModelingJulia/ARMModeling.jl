@@ -1,6 +1,10 @@
 # ARMModeling.jl
 
+![Lifecycle](https://img.shields.io/badge/lifecycle-active-green.svg)
+[![Docs stable](https://img.shields.io/badge/docs-stable-blue.svg)](https://armmodelingjulia.github.io/ARMModeling.jl/stable)
+[![Docs dev](https://img.shields.io/badge/docs-dev-blue.svg)](https://armmodelingjulia.github.io/ARMModeling.jl/dev)
 [![CI](https://github.com/ARMModelingJulia/ARMModeling.jl/actions/workflows/CI.yml/badge.svg?branch=main)](https://github.com/ARMModelingJulia/ARMModeling.jl/actions/workflows/CI.yml)
+[![Coverage](https://codecov.io/gh/ARMModelingJulia/ARMModeling.jl/branch/main/graph/badge.svg)](https://codecov.io/gh/ARMModelingJulia/ARMModeling.jl)
 
 ## Purpose
 
@@ -36,12 +40,15 @@ kidiq = CSV.read(arm_datadir("KidIQ", "kidiq.csv"), DataFrame)
 
 ## Documentation
 
-* [Results per chapter](docs/src/results.md): how the notebooks compare with the book's R scripts;
-* [Open items per chapter](docs/src/open_items.md): what is missing, and what differs from the book;
-* [Testing the notebooks](docs/src/testing.md);
-* [Acknowledgements](docs/src/acknowledgements.md) and [References](docs/src/references.md);
-* [Functions](docs/src/functions.md): the docstrings;
-* [data/README.md](data/README.md): the datasets.
+The [documentation](https://armmodelingjulia.github.io/ARMModeling.jl/dev/) has these pages:
+
+* [Results per chapter](https://armmodelingjulia.github.io/ARMModeling.jl/dev/results/): how the notebooks compare with the book's R scripts;
+* [Open items per chapter](https://armmodelingjulia.github.io/ARMModeling.jl/dev/open_items/): what is missing, and what differs from the book;
+* [Testing the notebooks](https://armmodelingjulia.github.io/ARMModeling.jl/dev/testing/);
+* [Acknowledgements](https://armmodelingjulia.github.io/ARMModeling.jl/dev/acknowledgements/) and [References](https://armmodelingjulia.github.io/ARMModeling.jl/dev/references/);
+* [Functions](https://armmodelingjulia.github.io/ARMModeling.jl/dev/functions/): the docstrings.
+
+[data/README.md](data/README.md) lists the datasets. The support package has [its own documentation](https://armmodelingjulia.github.io/ARMCmdStanPlutoSupport.jl/dev/).
 
 The packages follow the [Guidelines for a book suite](https://statisticalrethinkingjulia.github.io/StatisticalRethinking.jl/dev/guidelines/) of StatisticalRethinking.jl.
 
