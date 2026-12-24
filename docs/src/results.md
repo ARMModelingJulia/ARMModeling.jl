@@ -36,7 +36,7 @@ The times are from a MacBook with an Apple A18 Pro; [Timings of the Stan models]
 | 25. Missing-data imputation | agree (section 25.4) | 3, 0.21 | 3 | 10 | 1.32 | 14613 – 17307 |
 | **Total** | | 139 | 188 | 361 | 1251 | 3.8 – 135959 |
 
-The other chapters have no notebook yet; [Open items per chapter](@ref) lists what is missing.
+Chapter 15 has no R scripts, and so no notebook. [Open items per chapter](@ref) lists what is missing in the others.
 
 The larger differences come from the priors. In chapter 5, the models in the appendix with distance and arsenic have `normal(0, 1)` priors on the coefficients, and |z| is up to 0.15. The largest |z|, 0.21, is in chapter 25, for the respondents over 65 in the model for positive earnings: few of them have earnings, so the posterior distribution of the coefficient is skewed. The first multilevel models of chapters 12 and 13 have a `normal(0, 1)` prior on the mean intercept and the slope, where the book's Bugs models have nearly flat ones. The other models of chapters 12 and 13, and those of chapter 16, have flat priors on the coefficients; the standard deviations of the models with varying slopes and of the non-nested models have half-normal priors, and so have the group effects of the later chapters with multilevel models. The other models of chapters 3 to 10 have flat priors, like least squares and `glm`.
 
