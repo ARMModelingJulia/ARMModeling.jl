@@ -27,6 +27,15 @@ The times, the effective sample sizes and ESS/s are medians over the seeds. Each
 * In chapter 19, `fit_redundant` and `fit_pilots_redundant` have parameters that the data don't determine, so their R\_hat is about 3 and their ESS/s says nothing about the speed. `fit_pilots_expanded` has the same problem to a lesser degree.
 * Many models take less than 0.1 seconds. CmdStan reports milliseconds, so small differences between those are noise. For the speed of the sampler itself, `summary.csv` also has the time of a leapfrog step.
 
+## DynamicHMC
+
+The last three columns are for the same models with DynamicHMC.jl, from the notebooks of [ARMDHMCPluto.jl](https://github.com/ARMModelingJulia/ARMDHMCPluto.jl). A dash means that the chapter has not been translated or timed yet.
+
+* **DHMC (s)**: the time of the slowest chain, warmup and sampling together. Compare it with the sum of **Warmup** and **Sampling**.
+* **DHMC min. ESS** and **DHMC ESS/s**: as for Stan.
+
+The settings are as close to those of CmdStan as the two samplers allow: the same machine, four chains at the same time in four threads, 1000 draws in each chain, and the same number of seeds. The warmup of DynamicHMC.jl has 900 iterations after the search for the first step size, against 1000 for Stan. Compiling the model is not included for either of them.
+
 The timings of every run, the tail ESS, the numbers of leapfrog steps and the scripts are in [results/timings/](https://github.com/ARMModelingJulia/ARMModeling.jl/blob/main/results/timings/README.md).
 
 ## Results

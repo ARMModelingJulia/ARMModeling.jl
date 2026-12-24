@@ -1,5 +1,7 @@
 # Summarize the files written by timing.jl in timings/: one line for each fit, with the
 # medians over the seeds, in timings/summary.csv and in the table of docs/src/timings.md.
+# The files written by timing_dhmc.jl in timings/dhmc/ give timings/dhmc/summary.csv and the
+# DHMC columns of that table; a fit has the same name in both notebooks.
 # The last four columns of the table in docs/src/results.md have the totals per chapter.
 #
 #   julia --project=$HOME/.julia/dev/ARMCmdStanPluto timing_summary.jl
@@ -34,14 +36,44 @@ end
 CSV.write(joinpath(DIR, "summary.csv"),
     transform(summary, names(summary, Float64) .=> ByRow(x -> round(x; sigdigits = 5)) .=> identity))
 
+# --- the same for DynamicHMC, for the chapters that have been timed
+
+const DHMC_DIR = joinpath(DIR, "dhmc")
+dhmc_files = isdir(DHMC_DIR) ? filter(endswith("_runs.csv"), sort(readdir(DHMC_DIR))) : String[]
+dhmc = Dict{Tuple{String,String},DataFrameRow}()
+if !isempty(dhmc_files)
+    druns = reduce(vcat, [CSV.read(joinpath(DHMC_DIR, f), DataFrame; types = Dict(:chapter => String)) for f in dhmc_files])
+    druns.ess_per_s = druns.ess_bulk_min ./ druns.total_max_s
+    dsummary = combine(groupby(druns, [:chapter, :line, :fit, :model, :chains, :num_samples, :n_parameters, :compile_s]),
+        nrow => :runs,
+        [:total_max_s, :wall_s, :ess_bulk_min, :ess_per_s] .=> median .=> identity,
+        :ess_per_s => minimum => :ess_per_s_low, :ess_per_s => maximum => :ess_per_s_high,
+        :rhat_max => maximum => :rhat_max, :divergent => maximum => :divergent_max,
+        :max_treedepth => maximum => :max_treedepth_max)
+    CSV.write(joinpath(DHMC_DIR, "summary.csv"),
+        transform(dsummary, names(dsummary, Float64) .=> ByRow(x -> round(x; sigdigits = 5)) .=> identity))
+    for r in eachrow(dsummary)
+        dhmc[(r.chapter, r.fit)] = r
+    end
+    unknown = setdiff(keys(dhmc), zip(summary.chapter, summary.fit))
+    isempty(unknown) || @warn "DHMC fits without a Stan fit of the same name, not in the table" unknown
+end
+
 number(x) = x >= 100 ? string(round(Int, x)) : string(round(x; sigdigits = 3))
+function dhmc_cells(r)
+    d = get(dhmc, (r.chapter, r.fit), nothing)
+    d === nothing ? ["–", "–", "–"] :
+        [number(d.total_max_s), string(round(Int, d.ess_bulk_min)), number(d.ess_per_s)]
+end
+
 io = IOBuffer()
-println(io, "| Ch. | Fit | Build (s) | Warmup (s) | Sampling (s) | Min. ESS | ESS/s | ESS/s, range | R_hat | Divergent |")
-println(io, "|:--|:--|--:|--:|--:|--:|--:|:-:|--:|--:|")
+println(io, "| Ch. | Fit | Build (s) | Warmup (s) | Sampling (s) | Min. ESS | ESS/s | ESS/s, range | R_hat | Divergent | DHMC (s) | DHMC min. ESS | DHMC ESS/s |")
+println(io, "|:--|:--|--:|--:|--:|--:|--:|:-:|--:|--:|--:|--:|--:|")
 for r in eachrow(summary)
-    @printf(io, "| %s | `%s` | %.1f | %s | %s | %d | %s | %s – %s | %.3f | %d |\n", parse(Int, r.chapter), r.fit,
+    @printf(io, "| %s | `%s` | %.1f | %s | %s | %d | %s | %s – %s | %.3f | %d | %s |\n", parse(Int, r.chapter), r.fit,
         r.build_s, number(r.warmup_max_s), number(r.sampling_max_s), round(Int, r.ess_bulk_min), number(r.ess_per_s),
-        number(r.ess_per_s_low), number(r.ess_per_s_high), r.rhat_max, r.divergent_max)
+        number(r.ess_per_s_low), number(r.ess_per_s_high), r.rhat_max, r.divergent_max,
+        join(dhmc_cells(r), " | "))
 end
 text = read(PAGE, String)
 a, b = findfirst(START, text), findfirst(STOP, text)
@@ -73,4 +105,4 @@ rows = map(readlines(RESULTS)) do line
     replace("| " * join([cells; new], " | ") * " |", "|  |" => "| |")
 end
 write(RESULTS, join(rows, "\n") * "\n")
-@printf("%d fits, %d programs built, %d runs\n", nrow(summary), nrow(builds), nrow(runs))
+@printf("%d fits, %d programs built, %d runs; %d DHMC fits\n", nrow(summary), nrow(builds), nrow(runs), length(dhmc))

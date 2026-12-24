@@ -5,6 +5,7 @@ The table in [docs/src/timings.md](../../docs/src/timings.md) comes from these f
 * `<chapter>_runs.csv`: one line for each run. `line` is the line of the notebook that makes the call, and `fit` the variable the result is assigned to. A number at the end (`_2`) means that the same line ran again, for example in a loop, or that the name was used before.
 * `<chapter>_builds.csv`: the time to build each Stan program.
 * `summary.csv`: one line for each fit, with the medians over the seeds.
+* `dhmc/<chapter>_runs.csv` and `dhmc/summary.csv`: the same for the DynamicHMC models of ARMDHMCPluto.jl. A fit has the name it has in the CmdStan notebook. `compile_s` is the time Julia takes to compile the model at its first run, which is not part of the other times.
 
 Some columns of the runs:
 
@@ -25,6 +26,13 @@ To time a chapter again, and then write the summary:
 ```
 $ cd ~/.julia/dev/ARMModeling/results
 $ julia --project=$HOME/.julia/dev/ARMCmdStanPluto timing.jl 03
+$ julia --project=$HOME/.julia/dev/ARMCmdStanPluto timing_summary.jl
+```
+
+The DynamicHMC models have their own script. Julia needs a thread for each of the four chains:
+
+```
+$ julia -t 4 --project=$HOME/.julia/dev/ARMDHMCPluto timing_dhmc.jl 03
 $ julia --project=$HOME/.julia/dev/ARMCmdStanPluto timing_summary.jl
 ```
 
