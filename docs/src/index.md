@@ -8,7 +8,57 @@ ARMModeling.jl is the shared base: it holds the ARM datasets ([`arm_datadir`](@r
 |:--|:--|:--|
 | [ARMCmdStanPluto.jl](https://github.com/ARMModelingJulia/ARMCmdStanPluto.jl) | [CmdStan.jl](https://github.com/StanJulia/CmdStan.jl) | [ARMCmdStanPlutoSupport.jl](https://github.com/ARMModelingJulia/ARMCmdStanPlutoSupport.jl) |
 
-Projects for DynamicHMC.jl and Turing.jl are planned.
+Projects for [DynamicHMC.jl](https://github.com/tpapp/DynamicHMC.jl) and [Turing.jl](https://github.com/TuringLang/Turing.jl) are planned.
+
+**ARMCmdStanPluto** is the reference project. Its notebooks follow the book's R scripts: least squares and maximum likelihood fits use GLM.jl and MixedModels.jl in place of R's `lm`, `glm` and `lmer`, and Stan programs take the place of the book's Bugs models. So far it covers chapters 2 to 5, 12 and 13, not all of them completely.
+
+How the results compare with the R scripts is in [Results per chapter](@ref); what is missing, and what differs from the book, is in [Open items per chapter](@ref).
+
+## The packages
+
+ARMModeling.jl holds the ARM datasets (`arm_datadir`, see [data/README.md](https://github.com/ARMModelingJulia/ARMModeling.jl/blob/main/data/README.md)) and the functions the projects share: `model_summary`, `summary_value`, `link`, `jitter`, `lppd`, `psisloo`, `waic`, `compare_posteriors`, `notebook_layout` and the Stan-style `*_lpmf` functions (see [Functions](@ref)). Package extensions add `trankplot` and `plot_chains` (with Makie) and, with CmdStan.jl loaded, `posterior_df`, `fit_summary`, `distr` and `loglik` for Stan results.
+
+[ARMCmdStanPlutoSupport.jl](https://github.com/ARMModelingJulia/ARMCmdStanPlutoSupport.jl) re-exports ARMModeling.jl and CmdStan.jl, so a notebook needs one `using` line.
+
+So the organization has three layers: ARMModeling.jl (datasets, shared functions, extensions), a support package for each sampler, and the notebook projects. This follows the [Guidelines for a book suite](https://statisticalrethinkingjulia.github.io/StatisticalRethinking.jl/dev/guidelines/) of StatisticalRethinking.jl.
+
+## Running the notebooks
+
+The notebooks need Julia 1.11 or later and a [CmdStan](https://mc-stan.org/docs/cmdstan-guide/installation.html) installation (2.40 or later), with the environment variable `CMDSTAN` set to its folder.
+
+1. The packages are not registered yet, so clone all three repositories into `~/.julia/dev`, without `.jl` in the folder names, and install the project's dependencies:
+
+   ```
+   $ cd ~/.julia/dev
+   $ git clone https://github.com/ARMModelingJulia/ARMModeling.jl.git ARMModeling
+   $ git clone https://github.com/ARMModelingJulia/ARMCmdStanPlutoSupport.jl.git ARMCmdStanPlutoSupport
+   $ git clone https://github.com/ARMModelingJulia/ARMCmdStanPluto.jl.git ARMCmdStanPluto
+   $ cd ARMCmdStanPluto
+   $ julia --project=. -e 'using Pkg; Pkg.instantiate()'
+   ```
+
+2. Start Pluto from an environment that includes it, e.g. Julia's default environment (add it once with `julia -e 'using Pkg; Pkg.add("Pluto")'`):
+
+   ```
+   $ cd notebooks
+   $ julia -e 'using Pluto; Pluto.run()'
+   ```
+
+3. Pluto opens in your browser. Type `./ARM/` in the `open a file` box and pick a notebook.
+
+To check that the notebooks run, see [Testing the notebooks](@ref).
+
+## Using ARMModeling.jl on its own
+
+The datasets and shared functions can be used without the notebooks. With a clone in `~/.julia/dev/ARMModeling`:
+
+```julia
+using Pkg
+Pkg.develop(path = expanduser("~/.julia/dev/ARMModeling"))
+
+using ARMModeling
+kidiq = CSV.read(arm_datadir("KidIQ", "kidiq.csv"), DataFrame)
+```
 
 ## License
 

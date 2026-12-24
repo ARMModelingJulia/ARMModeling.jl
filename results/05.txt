@@ -1,0 +1,19 @@
+===== 05-Logistic regression.jl
+rvote ~ income, 1992                          max |z| 0.004
+    alpha      Stan      -1.4013   reference      -1.4021 (0.189)   z  0.004
+    beta       Stan      0.32613   reference      0.32599 (0.0569)   z  0.002
+    largest R_hat 1.003
+switch ~ dist                                 max |z| 0.023
+    alpha      Stan      0.60692   reference      0.60596 (0.0603)   z  0.016
+    beta[1]    Stan   -0.0062414   reference   -0.0062188 (0.000974)   z -0.023
+    largest R_hat 1.006
+switch ~ dist100 + arsenic                    max |z| 0.061
+    beta[1]    Stan   0.00094609   reference    0.0027487 (0.0794)   z -0.023
+    beta[2]    Stan     -0.89029   reference     -0.89664 (0.104)   z  0.061
+    beta[3]    Stan      0.46075   reference      0.46077 (0.0414)   z -0.001
+    largest R_hat 1.004
+switch ~ dist100 + log(arsenic)               max |z| 0.141
+    beta[1]    Stan      0.51935   reference      0.52649 (0.0622)   z -0.115
+    beta[2]    Stan     -0.96461   reference     -0.97957 (0.106)   z  0.141
+    beta[3]    Stan      0.87184   reference      0.87595 (0.0684)   z -0.060
+    largest R_hat 1.003

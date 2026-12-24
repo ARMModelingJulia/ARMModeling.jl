@@ -1,0 +1,5 @@
+===== 13-Multilevel linear models - varying slopes, non-nested models, and other complexities.jl
+varying intercepts, floor                     max |z| 0.094
+    mu_a       Stan       1.4568   reference       1.4616 (0.0516)   z -0.094
+    beta[1]    Stan      -0.6873   reference     -0.69299 (0.0704)   z  0.081
+    largest R_hat 1.004

@@ -1,0 +1,25 @@
+===== 03-Linear regression - the basics.jl
+kid_score ~ mom_hs                            max |z| 0.007
+    a          Stan       77.564   reference       77.548 (2.06)   z  0.007
+    b          Stan       11.761   reference       11.771 (2.32)   z -0.004
+    largest R_hat 1.003
+kid_score ~ mom_iq                            max |z| 0.026
+    a          Stan       25.644   reference         25.8 (5.92)   z -0.026
+    b          Stan      0.61139   reference      0.60997 (0.0585)   z  0.024
+    largest R_hat 1.003
+kid_score ~ mom_hs + mom_iq                   max |z| 0.019
+    a          Stan       25.632   reference       25.732 (5.88)   z -0.017
+    b_hs       Stan       5.9189   reference       5.9501 (2.21)   z -0.014
+    b_iq       Stan      0.56508   reference      0.56391 (0.0606)   z  0.019
+    largest R_hat 1.004
+kid_score ~ mom_hs * mom_iq                   max |z| 0.047
+    a          Stan      -10.963   reference      -11.482 (13.8)   z  0.038
+    b_hs       Stan       50.596   reference       51.268 (15.3)   z -0.044
+    b_iq       Stan       0.9629   reference      0.96889 (0.148)   z -0.040
+    b_hs_iq    Stan     -0.47667   reference     -0.48427 (0.162)   z  0.047
+    largest R_hat 1.006
+ppvt ~ hs + afqt                              max |z| 0.019
+    a          Stan       25.656   reference       25.732 (5.88)   z -0.013
+    b_hs       Stan       5.9919   reference       5.9501 (2.21)   z  0.019
+    b_iq       Stan       0.5642   reference      0.56391 (0.0606)   z  0.005
+    largest R_hat 1.001

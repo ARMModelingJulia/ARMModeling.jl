@@ -36,7 +36,14 @@ kidiq = CSV.read(arm_datadir("KidIQ", "kidiq.csv"), DataFrame)
 
 ## Documentation
 
-The pages in [docs/src](docs/src) describe how to [test the notebooks](docs/src/testing.md) and list the [functions](docs/src/functions.md). [data/README.md](data/README.md) lists the datasets. The packages follow the [Guidelines for a book suite](https://statisticalrethinkingjulia.github.io/StatisticalRethinking.jl/dev/guidelines/) of StatisticalRethinking.jl.
+* [Results per chapter](docs/src/results.md): how the notebooks compare with the book's R scripts;
+* [Open items per chapter](docs/src/open_items.md): what is missing, and what differs from the book;
+* [Testing the notebooks](docs/src/testing.md);
+* [Acknowledgements](docs/src/acknowledgements.md) and [References](docs/src/references.md);
+* [Functions](docs/src/functions.md): the docstrings;
+* [data/README.md](data/README.md): the datasets.
+
+The packages follow the [Guidelines for a book suite](https://statisticalrethinkingjulia.github.io/StatisticalRethinking.jl/dev/guidelines/) of StatisticalRethinking.jl.
 
 ## License
 

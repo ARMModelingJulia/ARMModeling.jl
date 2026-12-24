@@ -1,0 +1,5 @@
+===== 04-Linear regression - before and after fitting the model.jl
+earn ~ height                                 max |z| 0.006
+    a          Stan       -61369   reference       -61316 (9.53e+03)   z -0.006
+    b          Stan       1263.2   reference       1262.3 (142)   z  0.006
+    largest R_hat 1.001
