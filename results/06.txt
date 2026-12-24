@@ -1,0 +1,25 @@
+===== 06-Generalized linear models.jl
+roaches, Poisson (6.2)                        max |z| 0.028
+    a          Stan       3.0888   reference       3.0892 (0.0212)   z -0.021
+    b[1]       Stan      0.69826   reference      0.69829 (0.00887)   z -0.003
+    b[2]       Stan     -0.51603   reference     -0.51673 (0.0247)   z  0.028
+    b[3]       Stan     -0.37966   reference     -0.37988 (0.0334)   z  0.006
+    largest R_hat 1.002
+switch ~ dist100, probit (6.4)                max |z| 0.003
+    a          Stan       0.3777   reference      0.37781 (0.0373)   z -0.003
+    b          Stan     -0.38731   reference     -0.38741 (0.0603)   z  0.002
+    largest R_hat 1.005
+any earnings ~ height + male (6.7)            max |z| 0.075
+    a1         Stan      -3.8267   reference      -3.7591 (2.07)   z -0.033
+    b1_height  Stan     0.081073   reference     0.079937 (0.0322)   z  0.035
+    b1_male    Stan       1.7272   reference       1.7029 (0.322)   z  0.075
+    largest R_hat 1.002
+log(earn) ~ height + male (6.7)               max |z| 0.023
+    a2         Stan       8.1661   reference       8.1527 (0.603)   z  0.022
+    b2_height  Stan     0.020443   reference     0.020658 (0.00931)   z -0.023
+    b2_male    Stan      0.42476   reference      0.42322 (0.0725)   z  0.021
+    largest R_hat 1.002
+switch ~ dist100, logit (6.8)                 max |z| 0.034
+    a          Stan      0.60408   reference      0.60596 (0.0603)   z -0.031
+    b          Stan      -0.6186   reference     -0.62188 (0.0974)   z  0.034
+    largest R_hat 1.002

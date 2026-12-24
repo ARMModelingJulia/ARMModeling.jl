@@ -1,5 +1,198 @@
 ===== 04-Linear regression - before and after fitting the model.jl
-earn ~ height                                 max |z| 0.006
-    a          Stan       -61369   reference       -61316 (9.53e+03)   z -0.006
-    b          Stan       1263.2   reference       1262.3 (142)   z  0.006
+earn ~ height                                 max |z| 0.033
+    a          Stan       -61006   reference       -61316 (9.53e+03)   z  0.033
+    b          Stan       1257.7   reference       1262.3 (142)   z -0.032
     largest R_hat 1.001
+kid_score, interaction (4.2)                  max |z| 0.017
+    a          Stan      -11.369   reference      -11.482 (13.8)   z  0.008
+    b[1]       Stan       51.001   reference       51.268 (15.3)   z -0.017
+    b[2]       Stan      0.96779   reference      0.96889 (0.148)   z -0.007
+    b[3]       Stan     -0.48195   reference     -0.48427 (0.162)   z  0.014
+    largest R_hat 1.004
+kid_score, centered                           max |z| 0.034
+    a          Stan       87.652   reference       87.639 (0.908)   z  0.014
+    b[1]       Stan       2.7579   reference       2.8408 (2.43)   z -0.034
+    b[2]       Stan      0.58954   reference      0.58839 (0.0606)   z  0.019
+    b[3]       Stan     -0.48855   reference     -0.48427 (0.162)   z -0.026
+    largest R_hat 1.003
+kid_score, conventional centering             max |z| 0.013
+    a          Stan       86.813   reference       86.827 (1.21)   z -0.012
+    b[1]       Stan        2.872   reference       2.8408 (2.43)   z  0.013
+    b[2]       Stan      0.72593   reference      0.72675 (0.0811)   z -0.010
+    b[3]       Stan     -0.48345   reference     -0.48427 (0.162)   z  0.005
+    largest R_hat 1.003
+kid_score, standardized                       max |z| 0.022
+    a          Stan       87.641   reference       87.639 (0.908)   z  0.003
+    b[1]       Stan       2.2908   reference        2.334 (1.99)   z -0.022
+    b[2]       Stan       17.685   reference       17.652 (1.82)   z  0.018
+    b[3]       Stan      -12.002   reference      -11.936 (4)   z -0.016
+    largest R_hat 1.002
+log(earn) ~ height (4.4)                      max |z| 0.012
+    a          Stan       5.7838   reference       5.7785 (0.451)   z  0.012
+    b[1]       Stan     0.058742   reference     0.058817 (0.00673)   z -0.011
+    largest R_hat 1.002
+log10(earn) ~ height                          max |z| 0.002
+    a          Stan       2.5092   reference       2.5096 (0.196)   z -0.002
+    b[1]       Stan     0.025549   reference     0.025544 (0.00292)   z  0.002
+    largest R_hat 1.002
+log(earn) ~ height + male                     max |z| 0.005
+    a          Stan         8.15   reference       8.1527 (0.603)   z -0.004
+    b[1]       Stan     0.020701   reference     0.020658 (0.00931)   z  0.005
+    b[2]       Stan      0.42356   reference      0.42322 (0.0725)   z  0.005
+    largest R_hat 1.002
+log(earn) ~ height * male                     max |z| 0.006
+    a          Stan       8.3931   reference       8.3885 (0.844)   z  0.005
+    b[1]       Stan     0.016933   reference     0.017008 (0.013)   z -0.006
+    b[2]       Stan    -0.086571   reference    -0.078586 (1.26)   z -0.006
+    b[3]       Stan    0.0075533   reference    0.0074465 (0.0186)   z  0.006
+    largest R_hat 1.003
+log(earn) ~ z_height * male                   max |z| 0.008
+    a          Stan       9.5269   reference       9.5266 (0.0452)   z  0.008
+    b[1]       Stan     0.065371   reference     0.065423 (0.0502)   z -0.001
+    b[2]       Stan      0.41958   reference      0.41971 (0.073)   z -0.002
+    b[3]       Stan     0.028697   reference     0.028644 (0.0717)   z  0.001
+    largest R_hat 1.002
+log(earn) ~ log(height) + male                max |z| 0.021
+    a          Stan       3.5748   reference       3.6157 (2.6)   z -0.016
+    b[1]       Stan       1.4188   reference       1.4089 (0.624)   z  0.016
+    b[2]       Stan      0.42036   reference      0.42185 (0.0722)   z -0.021
+    largest R_hat 1.002
+kid_score ~ mom_work (4.5)                    max |z| 0.012
+    a          Stan       81.972   reference           82 (2.31)   z -0.012
+    b[1]       Stan       3.8641   reference       3.8542 (3.09)   z  0.003
+    b[2]       Stan        11.52   reference         11.5 (3.55)   z  0.006
+    b[3]       Stan       5.2199   reference       5.2098 (2.7)   z  0.004
+    largest R_hat 1.004
+mesquite, model 1 (4.6)                       max |z| 0.013
+    a          Stan      -726.66   reference      -728.59 (147)   z  0.013
+    b[1]       Stan       189.78   reference       189.67 (113)   z  0.001
+    b[2]       Stan       371.11   reference       371.46 (124)   z -0.003
+    b[3]       Stan       353.78   reference       355.67 (210)   z -0.009
+    b[4]       Stan      -100.75   reference      -101.73 (186)   z  0.005
+    b[5]       Stan        131.3   reference       131.25 (34.4)   z  0.001
+    b[6]       Stan      -362.84   reference       -363.3 (100)   z  0.005
+    largest R_hat 1.002
+mesquite, model 2 (4.6)                       max |z| 0.024
+    a          Stan       5.3523   reference       5.3515 (0.17)   z  0.005
+    b[1]       Stan      0.39182   reference      0.39378 (0.282)   z -0.007
+    b[2]       Stan       1.1562   reference       1.1512 (0.21)   z  0.024
+    b[3]       Stan      0.37569   reference      0.37323 (0.281)   z  0.009
+    b[4]       Stan      0.38686   reference      0.39432 (0.313)   z -0.024
+    b[5]       Stan      0.11057   reference       0.1093 (0.122)   z  0.010
+    b[6]       Stan     -0.58372   reference     -0.58343 (0.129)   z -0.002
+    largest R_hat 1.004
+mesquite, model 3 (4.6)                       max |z| 0.024
+    a          Stan       5.1709   reference       5.1697 (0.0833)   z  0.015
+    b[1]       Stan      0.72108   reference      0.72238 (0.0546)   z -0.024
+    largest R_hat 1.001
+mesquite, model 4 (4.6)                       max |z| 0.010
+    a          Stan       5.3505   reference       5.3515 (0.17)   z -0.006
+    b[1]       Stan      0.37228   reference      0.37323 (0.281)   z -0.003
+    b[2]       Stan      0.39921   reference      0.39925 (0.294)   z -0.000
+    b[3]       Stan     -0.37813   reference      -0.3787 (0.231)   z  0.002
+    b[4]       Stan      0.39655   reference      0.39432 (0.313)   z  0.007
+    b[5]       Stan      0.10907   reference       0.1093 (0.122)   z -0.002
+    b[6]       Stan     -0.58211   reference     -0.58343 (0.129)   z  0.010
+    largest R_hat 1.003
+mesquite, model 5 (4.6)                       max |z| 0.022
+    a          Stan       5.2225   reference       5.2244 (0.0883)   z -0.022
+    b[1]       Stan       0.6143   reference      0.61484 (0.191)   z -0.003
+    b[2]       Stan      0.29132   reference      0.28885 (0.238)   z  0.010
+    b[3]       Stan     -0.52794   reference     -0.52691 (0.116)   z -0.009
+    largest R_hat 1.004
+mesquite, model 6 (4.6)                       max |z| 0.009
+    a          Stan       5.3065   reference        5.308 (0.163)   z -0.009
+    b[1]       Stan      0.38684   reference      0.38461 (0.28)   z  0.008
+    b[2]       Stan      0.41216   reference      0.41279 (0.293)   z -0.002
+    b[3]       Stan     -0.31357   reference     -0.31525 (0.219)   z  0.008
+    b[4]       Stan       0.4226   reference      0.42404 (0.31)   z -0.005
+    b[5]       Stan     -0.53922   reference     -0.53823 (0.118)   z -0.008
+    largest R_hat 1.003
+partyid7, 1972 (4.7)                          max |z| 0.028
+    a          Stan       1.7681   reference       1.7718 (0.414)   z -0.009
+    b[1]       Stan      0.48435   reference      0.48464 (0.042)   z -0.007
+    b[2]       Stan      -1.1062   reference      -1.1056 (0.194)   z -0.003
+    b[3]       Stan     -0.19064   reference     -0.18896 (0.142)   z -0.012
+    b[4]       Stan    -0.048599   reference    -0.047406 (0.14)   z -0.009
+    b[5]       Stan      0.51185   reference      0.51259 (0.184)   z -0.004
+    b[6]       Stan      0.29687   reference      0.29708 (0.0603)   z -0.004
+    b[7]       Stan   -0.0030854   reference   -0.0059672 (0.104)   z  0.028
+    b[8]       Stan      0.16145   reference      0.16083 (0.0526)   z  0.012
+    largest R_hat 1.007
+partyid7, 1976 (4.7)                          max |z| 0.012
+    a          Stan      0.97266   reference      0.97771 (0.427)   z -0.012
+    b[1]       Stan      0.58774   reference      0.58742 (0.0406)   z  0.008
+    b[2]       Stan      -1.0956   reference       -1.097 (0.195)   z  0.007
+    b[3]       Stan    -0.038173   reference    -0.037448 (0.146)   z -0.005
+    b[4]       Stan    -0.056497   reference     -0.05729 (0.144)   z  0.006
+    b[5]       Stan      0.44779   reference      0.44867 (0.186)   z -0.005
+    b[6]       Stan      0.27687   reference      0.27725 (0.0596)   z -0.006
+    b[7]       Stan      0.13412   reference      0.13392 (0.104)   z  0.002
+    b[8]       Stan      0.17241   reference       0.1718 (0.0568)   z  0.011
+    largest R_hat 1.005
+partyid7, 1980 (4.7)                          max |z| 0.016
+    a          Stan       1.6777   reference       1.6766 (0.561)   z  0.002
+    b[1]       Stan      0.60319   reference      0.60392 (0.0502)   z -0.015
+    b[2]       Stan       -1.282   reference      -1.2845 (0.244)   z  0.010
+    b[3]       Stan     -0.14945   reference     -0.14626 (0.195)   z -0.016
+    b[4]       Stan     -0.38594   reference     -0.38373 (0.196)   z -0.011
+    b[5]       Stan      0.02029   reference     0.023899 (0.23)   z -0.016
+    b[6]       Stan     0.095432   reference     0.095503 (0.083)   z -0.001
+    b[7]       Stan     0.028145   reference     0.028504 (0.14)   z -0.003
+    b[8]       Stan      0.22919   reference      0.22816 (0.0723)   z  0.014
+    largest R_hat 1.006
+partyid7, 1984 (4.7)                          max |z| 0.020
+    a          Stan       2.2848   reference       2.2924 (0.421)   z -0.018
+    b[1]       Stan      0.62703   reference      0.62621 (0.04)   z  0.020
+    b[2]       Stan      -1.4832   reference      -1.4837 (0.188)   z  0.002
+    b[3]       Stan     -0.23196   reference     -0.23056 (0.146)   z -0.010
+    b[4]       Stan     -0.66788   reference     -0.66716 (0.159)   z -0.005
+    b[5]       Stan     -0.24249   reference     -0.24586 (0.189)   z  0.018
+    b[6]       Stan     0.073376   reference     0.072628 (0.0674)   z  0.011
+    b[7]       Stan    -0.012038   reference    -0.013415 (0.109)   z  0.013
+    b[8]       Stan      0.22475   reference      0.22487 (0.0577)   z -0.002
+    largest R_hat 1.003
+partyid7, 1988 (4.7)                          max |z| 0.026
+    a          Stan       3.1255   reference       3.1281 (0.447)   z -0.006
+    b[1]       Stan       0.6223   reference      0.62192 (0.0407)   z  0.009
+    b[2]       Stan      -1.7317   reference      -1.7321 (0.176)   z  0.002
+    b[3]       Stan     -0.31388   reference     -0.30996 (0.155)   z -0.025
+    b[4]       Stan     -0.45503   reference     -0.45236 (0.167)   z -0.016
+    b[5]       Stan     -0.40536   reference     -0.40029 (0.196)   z -0.026
+    b[6]       Stan       0.1437   reference      0.14341 (0.0663)   z  0.004
+    b[7]       Stan    -0.077304   reference    -0.079195 (0.113)   z  0.017
+    b[8]       Stan     0.063251   reference      0.06352 (0.0604)   z -0.004
+    largest R_hat 1.004
+partyid7, 1992 (4.7)                          max |z| 0.025
+    a          Stan       1.5207   reference       1.5154 (0.372)   z  0.014
+    b[1]       Stan      0.70769   reference      0.70754 (0.0345)   z  0.004
+    b[2]       Stan       -1.347   reference      -1.3462 (0.154)   z -0.005
+    b[3]       Stan     -0.21479   reference      -0.2121 (0.146)   z -0.018
+    b[4]       Stan     -0.51172   reference     -0.50779 (0.157)   z -0.025
+    b[5]       Stan     -0.41447   reference     -0.41307 (0.169)   z -0.008
+    b[6]       Stan      0.28053   reference      0.28035 (0.0583)   z  0.003
+    b[7]       Stan    -0.069801   reference    -0.068672 (0.0984)   z -0.011
+    b[8]       Stan      0.13255   reference      0.13291 (0.0511)   z -0.007
+    largest R_hat 1.003
+partyid7, 1996 (4.7)                          max |z| 0.023
+    a          Stan   -0.0048191   reference   -0.0012641 (0.458)   z -0.008
+    b[1]       Stan      0.93688   reference      0.93645 (0.0376)   z  0.012
+    b[2]       Stan      -1.2213   reference      -1.2204 (0.171)   z -0.005
+    b[3]       Stan    -0.029499   reference    -0.029793 (0.169)   z  0.002
+    b[4]       Stan     -0.27282   reference     -0.27182 (0.176)   z -0.006
+    b[5]       Stan      -0.1132   reference     -0.11501 (0.191)   z  0.009
+    b[6]       Stan      0.25263   reference      0.25115 (0.0656)   z  0.023
+    b[7]       Stan    -0.059495   reference    -0.059623 (0.106)   z  0.001
+    b[8]       Stan      0.20723   reference      0.20802 (0.0554)   z -0.014
+    largest R_hat 1.005
+partyid7, 2000 (4.7)                          max |z| 0.010
+    a          Stan      0.81084   reference      0.80848 (0.742)   z  0.003
+    b[1]       Stan      0.78864   reference      0.78923 (0.0601)   z -0.010
+    b[2]       Stan      -1.0793   reference      -1.0791 (0.289)   z -0.001
+    b[3]       Stan     -0.45121   reference     -0.45006 (0.29)   z -0.004
+    b[4]       Stan     -0.71725   reference     -0.71663 (0.294)   z -0.002
+    b[5]       Stan      -0.4793   reference     -0.48038 (0.326)   z  0.003
+    b[6]       Stan      0.24397   reference      0.24461 (0.106)   z -0.006
+    b[7]       Stan     -0.09263   reference    -0.094042 (0.17)   z  0.008
+    b[8]       Stan      0.23594   reference      0.23581 (0.0868)   z  0.001
+    largest R_hat 1.003

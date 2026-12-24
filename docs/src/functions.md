@@ -23,6 +23,7 @@ distr
 model_summary
 summary_value
 compare_posteriors
+compare_estimates
 link
 scale_df_cols!
 jitter
@@ -51,6 +52,8 @@ var2
 ```@docs
 trankplot
 plot_chains
+jitter_binary
+binned_residuals
 getellipsepoints
 notebook_layout
 default_figure_resolution

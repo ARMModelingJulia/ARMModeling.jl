@@ -1,19 +1,87 @@
 ===== 05-Logistic regression.jl
-rvote ~ income, 1992                          max |z| 0.004
-    alpha      Stan      -1.4013   reference      -1.4021 (0.189)   z  0.004
-    beta       Stan      0.32613   reference      0.32599 (0.0569)   z  0.002
+rvote ~ income, 1992                          max |z| 0.056
+    alpha      Stan      -1.4127   reference      -1.4021 (0.189)   z -0.056
+    beta       Stan      0.32865   reference      0.32599 (0.0569)   z  0.047
+    largest R_hat 1.005
+switch ~ dist                                 max |z| 0.027
+    alpha      Stan      0.60746   reference      0.60596 (0.0603)   z  0.025
+    beta[1]    Stan   -0.0062446   reference   -0.0062188 (0.000974)   z -0.027
+    largest R_hat 1.002
+switch ~ dist100 + arsenic                    max |z| 0.080
+    beta[1]    Stan   -0.0014391   reference    0.0027487 (0.0794)   z -0.053
+    beta[2]    Stan     -0.88831   reference     -0.89664 (0.104)   z  0.080
+    beta[3]    Stan      0.46074   reference      0.46077 (0.0414)   z -0.001
     largest R_hat 1.003
-switch ~ dist                                 max |z| 0.023
-    alpha      Stan      0.60692   reference      0.60596 (0.0603)   z  0.016
-    beta[1]    Stan   -0.0062414   reference   -0.0062188 (0.000974)   z -0.023
-    largest R_hat 1.006
-switch ~ dist100 + arsenic                    max |z| 0.061
-    beta[1]    Stan   0.00094609   reference    0.0027487 (0.0794)   z -0.023
-    beta[2]    Stan     -0.89029   reference     -0.89664 (0.104)   z  0.061
-    beta[3]    Stan      0.46075   reference      0.46077 (0.0414)   z -0.001
-    largest R_hat 1.004
-switch ~ dist100 + log(arsenic)               max |z| 0.141
-    beta[1]    Stan      0.51935   reference      0.52649 (0.0622)   z -0.115
-    beta[2]    Stan     -0.96461   reference     -0.97957 (0.106)   z  0.141
-    beta[3]    Stan      0.87184   reference      0.87595 (0.0684)   z -0.060
-    largest R_hat 1.003
+switch ~ dist100 + log(arsenic)               max |z| 0.152
+    beta[1]    Stan      0.51836   reference      0.52649 (0.0622)   z -0.131
+    beta[2]    Stan     -0.96345   reference     -0.97957 (0.106)   z  0.152
+    beta[3]    Stan      0.87274   reference      0.87595 (0.0684)   z -0.047
+    largest R_hat 1.005
+switch ~ dist100 (5.4)                        max |z| 0.007
+    a          Stan      0.60551   reference      0.60596 (0.0603)   z -0.007
+    b[1]       Stan     -0.62172   reference     -0.62188 (0.0974)   z  0.002
+    largest R_hat 1.002
+switch ~ dist100 + arsenic                    max |z| 0.058
+    a          Stan     0.001916   reference    0.0027487 (0.0794)   z -0.010
+    b[1]       Stan     -0.89991   reference     -0.89664 (0.104)   z -0.031
+    b[2]       Stan      0.46318   reference      0.46077 (0.0414)   z  0.058
+    largest R_hat 1.005
+switch ~ dist100 * arsenic (5.5)              max |z| 0.026
+    a          Stan     -0.14962   reference     -0.14787 (0.118)   z -0.015
+    b[1]       Stan     -0.58106   reference     -0.57722 (0.209)   z -0.018
+    b[2]       Stan      0.55779   reference      0.55598 (0.0693)   z  0.026
+    b[3]       Stan     -0.17874   reference     -0.17891 (0.102)   z  0.002
+    largest R_hat 1.001
+switch, centered interaction                  max |z| 0.030
+    a          Stan      0.35116   reference      0.35109 (0.0399)   z  0.002
+    b[1]       Stan     -0.87667   reference     -0.87365 (0.105)   z -0.029
+    b[2]       Stan      0.47079   reference      0.46951 (0.0421)   z  0.030
+    b[3]       Stan     -0.17805   reference     -0.17891 (0.102)   z  0.008
+    largest R_hat 1.002
+switch, with assoc and educ4                  max |z| 0.055
+    a          Stan      0.20343   reference      0.20252 (0.0693)   z  0.013
+    b[1]       Stan     -0.88057   reference     -0.87528 (0.105)   z -0.050
+    b[2]       Stan      0.47765   reference      0.47531 (0.0423)   z  0.055
+    b[3]       Stan     -0.12417   reference     -0.12319 (0.077)   z -0.013
+    b[4]       Stan      0.16819   reference      0.16779 (0.0384)   z  0.010
+    b[5]       Stan     -0.16329   reference     -0.16123 (0.102)   z -0.020
+    largest R_hat 1.001
+switch, with educ4                            max |z| 0.076
+    a          Stan      0.14953   reference      0.14844 (0.0604)   z  0.018
+    b[1]       Stan      -0.8792   reference     -0.87462 (0.105)   z -0.044
+    b[2]       Stan      0.47986   reference      0.47663 (0.0423)   z  0.076
+    b[3]       Stan       0.1691   reference      0.16922 (0.0383)   z -0.003
+    b[4]       Stan     -0.16158   reference     -0.16291 (0.102)   z  0.013
+    largest R_hat 1.001
+switch, all interactions                      max |z| 0.056
+    a          Stan      0.35775   reference       0.3563 (0.0403)   z  0.036
+    b[1]       Stan     -0.90608   reference     -0.90286 (0.107)   z -0.030
+    b[2]       Stan      0.49739   reference      0.49498 (0.043)   z  0.056
+    b[3]       Stan      0.18645   reference      0.18498 (0.0392)   z  0.037
+    b[4]       Stan     -0.11785   reference     -0.11768 (0.104)   z -0.002
+    b[5]       Stan       0.3256   reference      0.32269 (0.107)   z  0.027
+    b[6]       Stan     0.072261   reference      0.07223 (0.0439)   z  0.001
+    largest R_hat 1.002
+switch, log(arsenic) (5.6)                    max |z| 0.040
+    a          Stan      0.34568   reference      0.34517 (0.0405)   z  0.013
+    b[1]       Stan     -0.98398   reference     -0.97955 (0.111)   z -0.040
+    b[2]       Stan      0.90421   reference      0.90356 (0.0695)   z  0.009
+    b[3]       Stan      0.17927   reference       0.1785 (0.039)   z  0.020
+    b[4]       Stan     -0.15691   reference      -0.1567 (0.185)   z -0.001
+    b[5]       Stan      0.34202   reference      0.33843 (0.108)   z  0.033
+    b[6]       Stan     0.059015   reference     0.060107 (0.0703)   z -0.016
+    largest R_hat 1.002
+switch ~ dist100 + arsenic + educ4 (5.7)      max |z| 0.047
+    a          Stan     -0.21333   reference     -0.21393 (0.0931)   z  0.006
+    b[1]       Stan      -0.9006   reference     -0.89564 (0.105)   z -0.047
+    b[2]       Stan      0.47003   reference      0.46836 (0.0416)   z  0.040
+    b[3]       Stan      0.17141   reference      0.17128 (0.0383)   z  0.003
+    largest R_hat 1.002
+switch, with interaction (5.7)                max |z| 0.043
+    a          Stan     -0.35044   reference     -0.34904 (0.126)   z -0.011
+    b[1]       Stan     -0.61377   reference      -0.6047 (0.209)   z -0.043
+    b[2]       Stan      0.55753   reference      0.55537 (0.0695)   z  0.031
+    b[3]       Stan      0.17027   reference      0.16922 (0.0383)   z  0.027
+    b[4]       Stan     -0.16124   reference     -0.16291 (0.102)   z  0.016
+    largest R_hat 1.002
+Exercise 5.11 has normal(0, 2.5) priors, so it is not compared.

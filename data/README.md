@@ -23,7 +23,7 @@ for `.` (except in the `sis` file, where some names differ only in case).
 | `congress/congress.csv` | U.S. congressional elections by district, 1896-1992: state, district, incumbency, votes; -9 is not available | `cong3/*.asc` | 7 |
 | `simulation/grades.csv` | Homework, midterm and final scores of 52 students | `gradesW4315.dat` | 8 |
 | `lightspeed/lightspeed.csv` | Newcomb's 66 measurements of the speed of light, as deviations from 24,800 nanoseconds | `lightspeed.dat` | 8 |
-| `roaches/roachdata.csv` | Roach counts in 262 apartments, before and after treatment | `roachdata.csv` | 8 |
+| `roaches/roachdata.csv` | Roach counts in 262 apartments, before and after treatment | `roachdata.csv` | 6, 8 |
 | `unemployment/unemployment.csv` | U.S. unemployment by year, from 1947 | `unemployment.dat` | 8 |
 | `electric/electric.csv` | Electric Company experiment: test scores of 96 pairs of classes | `electric.dat` | 9, 23 |
 | `ideology/ideo2.csv` | Ideology scores of members of Congress | `ideo2.dat` | 10 |

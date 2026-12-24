@@ -25,6 +25,8 @@ function compare(name, fit, pars, est, se)
     @printf("    largest R_hat %.3f\n", maximum(filter(!isnan, s.R_hat)))
 end
 compare(name, fit, pars, m) = compare(name, fit, pars, coef(m), stderror(m))
+# The programs with a design matrix call the coefficients b[1], b[2], ...
+compare(name, fit, m) = compare(name, fit, ["a"; ["b[$i]" for i in 1:(length(coef(m)) - 1)]], m)
 
 println("\n===== ", notebook)
 if chapter == "03"
@@ -36,6 +38,24 @@ if chapter == "03"
 elseif chapter == "04"
     d = DataFrame(earn = Float64.(earnings.earn), height = Float64.(earnings.height))
     compare("earn ~ height", earnings_fit, ["a", "b"], lm(@formula(earn ~ height), d))
+    compare("kid_score, interaction (4.2)", fit_kid, kid_lm)
+    compare("kid_score, centered", fit_kid_c, kid_c_lm)
+    compare("kid_score, conventional centering", fit_kid_c2, kid_c2_lm)
+    compare("kid_score, standardized", fit_kid_z, kid_z_lm)
+    compare("log(earn) ~ height (4.4)", fit_log1, log1_lm)
+    compare("log10(earn) ~ height", fit_log10, log10_lm)
+    compare("log(earn) ~ height + male", fit_log2, log2_lm)
+    compare("log(earn) ~ height * male", fit_log3, log3_lm)
+    compare("log(earn) ~ z_height * male", fit_log4, log4_lm)
+    compare("log(earn) ~ log(height) + male", fit_log5, log5_lm)
+    compare("kid_score ~ mom_work (4.5)", fit_work, work_lm)
+    for (i, f, m) in ((1, fit_mes1, mes1_lm), (2, fit_mes2, mes2_lm), (3, fit_mes3, mes3_lm),
+            (4, fit_mes4, mes4_lm), (5, fit_mes5, mes5_lm), (6, fit_mes6, mes6_lm))
+        compare("mesquite, model $i (4.6)", f, m)
+    end
+    for yr in 1972:4:2000
+        compare("partyid7, $yr (4.7)", partyid_fits[yr], partyid_lm[yr])
+    end
 elseif chapter == "05"
     w = DataFrame(switch = Float64.(wells.switch), dist100 = wells.dist100, arsenic = wells.arsenic)
     compare("rvote ~ income, 1992", nes_fit, ["alpha", "beta"], nes_lm)
@@ -45,6 +65,29 @@ elseif chapter == "05"
         glm(@formula(switch ~ dist100 + arsenic), w, Binomial()))
     compare("switch ~ dist100 + log(arsenic)", wells_la_fit, b,
         glm(@formula(switch ~ dist100 + log(arsenic)), w, Binomial()))
+    compare("switch ~ dist100 (5.4)", fit_d100, d100_lm)
+    compare("switch ~ dist100 + arsenic", fit_d100_as, d100_as_lm)
+    compare("switch ~ dist100 * arsenic (5.5)", fit_inter, inter_lm)
+    compare("switch, centered interaction", fit_inter_c, inter_c_lm)
+    compare("switch, with assoc and educ4", fit_assoc, assoc_lm)
+    compare("switch, with educ4", fit_educ, educ_lm)
+    compare("switch, all interactions", fit_educ_inter, educ_inter_lm)
+    compare("switch, log(arsenic) (5.6)", fit_log_as, log_as_lm)
+    compare("switch ~ dist100 + arsenic + educ4 (5.7)", fit_avg, avg_lm)
+    compare("switch, with interaction (5.7)", fit_avg_inter, avg_inter_lm)
+    println("Exercise 5.11 has normal(0, 2.5) priors, so it is not compared.")
+elseif chapter == "06"
+    compare("roaches, Poisson (6.2)", fit_pois, pois_lm)
+    compare("switch ~ dist100, probit (6.4)", fit_probit, ["a", "b"], probit_lm)
+    compare("any earnings ~ height + male (6.7)", fit_mixed, ["a1", "b1_height", "b1_male"], pos_lm)
+    compare("log(earn) ~ height + male (6.7)", fit_mixed, ["a2", "b2_height", "b2_male"], amount_lm)
+    compare("switch ~ dist100, logit (6.8)", fit_logit, ["a", "b"], logit_lm)
+elseif chapter == "07"
+    compare("log(earn) ~ height * male (7.2)", fit_earn, ["a", "b_height", "b_male", "b_height_male"], earn_lm)
+    compare("1988 elections (7.3)", fit_vote, ["a", "b_v86", "b_inc"], vote_lm)
+    compare("switch ~ dist (7.4)", fit_switch, ["a", "b"], switch_lm)
+    compare("any earnings ~ height + male (7.4)", fit_compound, ["a1", "b1_height", "b1_male"], pos_lm)
+    compare("log(earn) ~ height + male (7.4)", fit_compound, ["a2", "b2_height", "b2_male"], amount_lm)
 elseif chapter == "12"
     pooled = lm(@formula(log_radon ~ floor), radon)
     compare("complete pooling, floor", complete_pooling_one_predictor_fit, ["alpha", "beta[1]"], pooled)

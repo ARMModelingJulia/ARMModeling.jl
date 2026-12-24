@@ -1,0 +1,26 @@
+===== 07-Simulation of probability models and statistical inferences.jl
+log(earn) ~ height * male (7.2)               max |z| 0.014
+    a          Stan       8.3949   reference       8.3885 (0.844)   z  0.008
+    b_height   Stan     0.016908   reference     0.017008 (0.013)   z -0.008
+    b_male     Stan    -0.096538   reference    -0.078586 (1.26)   z -0.014
+    b_height_male Stan    0.0077089   reference    0.0074465 (0.0186)   z  0.014
+    largest R_hat 1.002
+1988 elections (7.3)                          max |z| 0.007
+    a          Stan      0.20211   reference        0.202 (0.0182)   z  0.006
+    b_v86      Stan      0.58316   reference      0.58328 (0.035)   z -0.003
+    b_inc      Stan     0.077099   reference     0.077052 (0.00704)   z  0.007
+    largest R_hat 1.003
+switch ~ dist (7.4)                           max |z| 0.029
+    a          Stan      0.60734   reference      0.60596 (0.0603)   z  0.023
+    b          Stan   -0.0062475   reference   -0.0062188 (0.000974)   z -0.029
+    largest R_hat 1.005
+any earnings ~ height + male (7.4)            max |z| 0.082
+    a1         Stan      -3.7822   reference      -3.7591 (2.07)   z -0.011
+    b1_height  Stan      0.08038   reference     0.079937 (0.0322)   z  0.014
+    b1_male    Stan       1.7293   reference       1.7029 (0.322)   z  0.082
+    largest R_hat 1.002
+log(earn) ~ height + male (7.4)               max |z| 0.021
+    a2         Stan       8.1404   reference       8.1527 (0.603)   z -0.020
+    b2_height  Stan     0.020852   reference     0.020658 (0.00931)   z  0.021
+    b2_male    Stan      0.42254   reference      0.42322 (0.0725)   z -0.009
+    largest R_hat 1.002

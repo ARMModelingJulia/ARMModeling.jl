@@ -60,6 +60,7 @@ include("general/model_summary.jl")
 include("general/summary_value.jl")
 include("general/scale.jl")
 include("general/compare_posteriors.jl")
+include("general/compare_estimates.jl")
 include("general/layout.jl")
 
 # Log probabilities and model comparison
@@ -69,6 +70,7 @@ include("loo/psis.jl")
 include("loo/loglik.jl")
 
 include("plotting/ellipse.jl")
+include("plotting/binary.jl")
 # Internal utilities for the plotting extension
 include("plotting/bin_vector.jl")
 include("plotting/rank_vector.jl")
@@ -82,6 +84,8 @@ end
 export
     arm_datadir,
     jitter,
+    jitter_binary,
+    binned_residuals,
     default_figure_resolution,
     logistic,
     logsumexp,

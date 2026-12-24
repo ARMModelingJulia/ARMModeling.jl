@@ -10,7 +10,7 @@ ARMModeling.jl is the shared base: it holds the ARM datasets ([`arm_datadir`](@r
 
 Projects for [DynamicHMC.jl](https://github.com/tpapp/DynamicHMC.jl) and [Turing.jl](https://github.com/TuringLang/Turing.jl) are planned.
 
-**ARMCmdStanPluto** is the reference project. Its notebooks follow the book's R scripts: least squares and maximum likelihood fits use GLM.jl and MixedModels.jl in place of R's `lm`, `glm` and `lmer`, and Stan programs take the place of the book's Bugs models. So far it covers chapters 2 to 5, 12 and 13, not all of them completely.
+**ARMCmdStanPluto** is the reference project. Its notebooks follow the book's R scripts: least squares and maximum likelihood fits use GLM.jl and MixedModels.jl in place of R's `lm`, `glm` and `lmer`, and Stan programs take the place of the book's Bugs models. So far it covers chapters 2 to 7, 12 and 13, not all of them completely.
 
 How the results compare with the R scripts is in [Results per chapter](@ref); what is missing, and what differs from the book, is in [Open items per chapter](@ref).
 
