@@ -127,12 +127,44 @@ elseif chapter == "13"
     compare("varying slopes, with uranium", fit_m4, ["G[1,1]", "G[1,2]", "G[2,1]", "G[2,2]"], m4)
     compare("pilots, groups and scenarios (13.5)", fit_pilots, ["mu"], pilots_mm)
     println("The earnings models are not compared: the REML estimates are singular.")
+elseif chapter == "14"
+    compare("black + female, by state", fit_m1, ["b_0", "b_black", "b_female"], m1)
+    compare("the fuller model", fit_m2, ["b_black", "b_female", "b_v_prev", "b_female_black"], coef(m2)[2:end], stderror(m2)[2:end])
 elseif chapter == "16"
     compare("varying intercepts, floor (16.3)", fit_1, ["mu_a", "b"], radon_1_mm)
     compare("complete pooling (16.5)", fit_pooled, ["a", "b"], pooled_lm)
     compare("no pooling", fit_unpooled, ["b"; ["a[$j]" for j in 1:85]], unpooled_lm)
     compare("floor * winter", fit_winter, ["b[$k]" for k in 1:4], winter_lm)
     compare("with uranium", fit_2, ["g_0", "b", "g_1"], radon_2_mm)
+elseif chapter == "17"
+    compare("no correlation (17.1)", fit_simple, ["g_a[1]", "g_b[1]"], simple_mm)
+    compare("with a correlation", fit_corr, ["g_a[1]", "g_b[1]"], corr_mm)
+    compare("scaled inverse-Wishart", fit_wishart, ["mu[1]", "mu[2]"], corr_mm)
+    compare("with winter", fit_winter, ["G[1,1]", "G[2,1]", "b_0[1]"], winter_mm)
+    u = ["g_a[1]", "g_b[1]", "g_a[2]", "g_b[2]"]
+    compare("uranium, no correlation (17.2)", fit_simple_u, u, simple_u_mm)
+    compare("uranium, with a correlation", fit_corr_u, u, corr_u_mm)
+    compare("uranium and winter", fit_multi, ["G[1,1]", "G[2,1]", "G[1,2]", "b_0[1]", "G[2,2]"], multi_mm)
+    compare("pilots (17.3)", fit_pilots, ["mu"], pilots_mm)
+    b = ["b_female", "b_black", "b_v_prev", "b_female_black"]
+    est, se = coef(election_mm)[2:end], stderror(election_mm)[2:end]
+    compare("election, logit (17.4)", fit_election, b, est, se)
+    compare("election, latent data (17.7)", fit_latent, b, est, se)
+elseif chapter == "18"
+    compare("radon, floor (18.3)", fit_1, ["g[1]", "b"], m1)
+    compare("radon, floor and uranium", fit_2, ["g[1]", "b", "g[2]"], m2)
+    # The maximum likelihood estimate, with the standard errors of R's optim
+    est, se = [mle.a, mle.b], [0.604, 0.161]
+    compare("censored weights, latent data (18.5)", fit_cens, ["a", "b"], est, se)
+    compare("censored weights, normal_lccdf", fit_lccdf, ["a", "b"], est, se)
+elseif chapter == "19"
+    compare("kid_score, centered predictors (19.3)", fit_centered, ["a", "b1", "b2", "b12"], centered_lm)
+    compare("radon, eta with mean 0 (19.4)", fit_nested, ["mu"], radon_mm)
+    compare("radon, standard normal eta", fit_standard, ["mu"], radon_mm)
+    compare("pilots, standard normal eta (19.5)", fit_pilots_standard, ["mu"], pilots_mm)
+elseif chapter == "20"
+    compare("CD4 percentages (20.5)", fit_cd4, ["mu_a", "g_0"], m1)
+    compare("simulated study", fit_fake, ["mu_a", "g_0", "g_1[1]"], fake_mm)
 else
     println("No Stan models to compare")
 end

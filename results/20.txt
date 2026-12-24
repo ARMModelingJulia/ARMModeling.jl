@@ -1,0 +1,10 @@
+===== 20-Sample size and power calculations.jl
+CD4 percentages (20.5)                        max |z| 0.015
+    mu_a       Stan       4.8435   reference        4.846 (0.16)   z -0.015
+    g_0        Stan     -0.47025   reference     -0.46828 (0.128)   z -0.015
+    largest R_hat 1.006
+simulated study                               max |z| 0.012
+    mu_a       Stan       4.8319   reference       4.8315 (0.0979)   z  0.004
+    g_0        Stan     -0.49156   reference     -0.49313 (0.135)   z  0.012
+    g_1[1]     Stan      0.38519   reference      0.38681 (0.189)   z -0.009
+    largest R_hat 1.004

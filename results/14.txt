@@ -1,0 +1,12 @@
+===== 14-Multilevel logistic regression.jl
+black + female, by state                      max |z| 0.079
+    b_0        Stan      0.44786   reference      0.44523 (0.101)   z  0.026
+    b_black    Stan       -1.758   reference      -1.7416 (0.208)   z -0.079
+    b_female   Stan    -0.097351   reference    -0.097046 (0.0946)   z -0.003
+    largest R_hat 1.005
+the fuller model                              max |z| 0.145
+    b_black    Stan      -1.6943   reference      -1.6473 (0.325)   z -0.145
+    b_female   Stan    -0.090103   reference    -0.089222 (0.0978)   z -0.009
+    b_v_prev   Stan       4.8637   reference       4.7196 (1.44)   z  0.100
+    b_female_black Stan     -0.16374   reference     -0.17481 (0.42)   z  0.026
+    largest R_hat 1.005

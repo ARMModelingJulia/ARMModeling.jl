@@ -8,7 +8,7 @@ What the notebooks don't cover yet, and where they differ from the book. ARMCmdS
 * **Chapter 13.** The Latin square data of figure 13.12.
 * **Chapter 9.** Figures 9.10 and 9.11, which have no R script.
 * **Chapter 10.** Figures 10.3 to 10.5, which need the birth weight data.
-* **Chapters 11, 14, 15 and 17 to 25** have no notebook yet.
+* **Chapters 11 and 21 to 25** have no notebook yet. Chapter 15 has no R scripts, and its data are not available.
 
 ## Differences from the book
 
@@ -22,6 +22,12 @@ What the notebooks don't cover yet, and where they differ from the book. ARMCmdS
 * **Chapters 12 and 13.** Some Stan models have weak priors where the book's Bugs models have nearly flat ones. The estimates are close to those of `lmer`.
 * **Chapter 13.** For the model with uranium, R's `lmer` stops early with its default optimizer, so its estimates differ from those of MixedModels.jl; see [Results per chapter](@ref).
 * **Chapter 13.** Section 13.2 has formulas only, like its R script.
+* **Chapter 14.** The files with the effects of the candidates' home states and the result of the 1988 election are not available, so the earlier votes are not corrected. The script's comment on the region codes has 2 and 3 the wrong way around: 2 is the north central region and 3 the south.
 * **Chapter 16.** The models are written in Stan instead of Bugs. The script of section 16.5 uses a variable `winter` without defining it; the notebook defines it from the month of the measurement.
+* **Chapter 17.** The data on police stops (17.5) and storable votes (17.6) are not available. The notebook simulates such data, and the models recover the known values.
+* **Chapter 17.** The degrees of freedom of the robit model (17.7) are fixed at 4. Estimating them, as the Bugs model does, takes much longer, and the data say little about them. The Stan programs for the latent data leave out a line of the Bugs models that would count the data twice.
+* **Chapter 18.** The Gibbs sampler with predictors draws the coefficients given the current standard deviations; the script draws them with `sim`, which also draws a new standard deviation. The social network data (18.7) are not available, so the notebook uses simulated data.
+* **Chapter 19.** The book's methods speed up the Gibbs sampler of Bugs. The notebook compares them in Stan, where redundant parameters make the sampling slower. The scripts have no data for the item response model, so the notebook simulates them.
+* **Chapter 20.** Only section 20.5 has an R script.
 
 Simulated examples use random numbers that differ from the book's, so only their conclusions carry over.

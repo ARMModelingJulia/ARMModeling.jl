@@ -1,0 +1,52 @@
+===== 17-Multilevel linear and generalized linear models in Stan.jl
+no correlation (17.1)                         max |z| 0.014
+    g_a[1]     Stan       1.4598   reference       1.4605 (0.052)   z -0.014
+    g_b[1]     Stan     -0.67549   reference     -0.67493 (0.0849)   z -0.007
+    largest R_hat 1.006
+with a correlation                            max |z| 0.059
+    g_a[1]     Stan       1.4649   reference       1.4628 (0.0539)   z  0.040
+    g_b[1]     Stan     -0.68627   reference      -0.6811 (0.0876)   z -0.059
+    largest R_hat 1.011
+scaled inverse-Wishart                        max |z| 0.051
+    mu[1]      Stan         1.46   reference       1.4628 (0.0539)   z -0.051
+    mu[2]      Stan     -0.68263   reference      -0.6811 (0.0876)   z -0.018
+    largest R_hat 1.005
+with winter                                   max |z| 0.021
+    G[1,1]     Stan       1.4413   reference       1.4432 (0.108)   z -0.018
+    G[2,1]     Stan     -0.68251   reference     -0.68066 (0.0877)   z -0.021
+    b_0[1]     Stan     0.020078   reference     0.020896 (0.0999)   z -0.008
+    largest R_hat 1.008
+uranium, no correlation (17.2)                max |z| 0.043
+    g_a[1]     Stan       1.4664   reference        1.467 (0.0364)   z -0.019
+    g_b[1]     Stan     -0.67111   reference     -0.66738 (0.0874)   z -0.043
+    g_a[2]     Stan      0.80651   reference      0.80849 (0.0935)   z -0.021
+    g_b[2]     Stan     -0.40154   reference     -0.40033 (0.235)   z -0.005
+    largest R_hat 1.007
+uranium, with a correlation                   max |z| 0.036
+    g_a[1]     Stan       1.4678   reference       1.4686 (0.0352)   z -0.024
+    g_b[1]     Stan     -0.67396   reference     -0.67094 (0.0844)   z -0.036
+    g_a[2]     Stan      0.81071   reference      0.80813 (0.0906)   z  0.028
+    g_b[2]     Stan     -0.41365   reference     -0.41951 (0.227)   z  0.026
+    largest R_hat 1.008
+uranium and winter                            max |z| 0.066
+    G[1,1]     Stan       1.4433   reference       1.4497 (0.0991)   z -0.065
+    G[2,1]     Stan     -0.67283   reference     -0.67056 (0.0845)   z -0.027
+    G[1,2]     Stan      0.80778   reference      0.80851 (0.0907)   z -0.008
+    b_0[1]     Stan     0.024929   reference     0.020196 (0.0991)   z  0.048
+    G[2,2]     Stan     -0.40369   reference     -0.41875 (0.227)   z  0.066
+    largest R_hat 1.008
+pilots (17.3)                                 max |z| 0.046
+    mu         Stan      0.43631   reference      0.44182 (0.119)   z -0.046
+    largest R_hat 1.008
+election, logit (17.4)                        max |z| 0.116
+    b_female   Stan    -0.090525   reference    -0.089226 (0.0978)   z -0.013
+    b_black    Stan      -1.6849   reference      -1.6473 (0.325)   z -0.116
+    b_v_prev   Stan       4.8761   reference       4.7204 (1.44)   z  0.108
+    b_female_black Stan     -0.17626   reference     -0.17483 (0.42)   z -0.003
+    largest R_hat 1.003
+election, latent data (17.7)                  max |z| 0.110
+    b_female   Stan    -0.086715   reference    -0.089226 (0.0978)   z  0.026
+    b_black    Stan      -1.6749   reference      -1.6473 (0.325)   z -0.085
+    b_v_prev   Stan       4.8779   reference       4.7204 (1.44)   z  0.110
+    b_female_black Stan     -0.18848   reference     -0.17483 (0.42)   z -0.033
+    largest R_hat 1.007
