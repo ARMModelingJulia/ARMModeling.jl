@@ -132,6 +132,9 @@ StatsBase.coefnames(::FakeFit) = ["(Intercept)", "x"]
     @test t.z == [1.0, 1.0]
     @test compare_estimates(FakeFit(), post, [:a, "b.1"]) == t
     @test_throws ArgumentError compare_estimates(FakeFit(), post, [:a])
+    d = compare_estimates(FakeFit(), post; label = "dhmc")
+    @test names(d) == ["coefficient", "estimate", "se", "dhmc_mean", "dhmc_sd", "z"]
+    @test Matrix(d) == Matrix(t)
 end
 
 @testset "binary data" begin
