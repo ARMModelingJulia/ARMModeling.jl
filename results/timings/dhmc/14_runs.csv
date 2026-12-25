@@ -1,0 +1,7 @@
+chapter,line,fit,model,seed,chains,num_samples,n_parameters,compile_s,wall_s,total_max_s,total_sum_s,ess_bulk_min,ess_bulk_median,slowest_parameter,rhat_max,divergent,max_treedepth,leapfrog_steps,load_before
+14,170,fit_m1,M1,1,4,1000,55,3.3,4.839,4.83,19.094,1770.8,8419.0,sigma_state,1.00544,0,0,59936,3.66
+14,170,fit_m1,M1,2,4,1000,55,3.3,4.848,4.847,19.143,1605.2,8391.3,sigma_state,1.00395,0,0,59336,3.68
+14,170,fit_m1,M1,3,4,1000,55,3.3,4.94,4.939,19.366,1581.7,7990.4,sigma_state,1.00367,0,0,59008,3.95
+14,290,fit_m2,M2,1,4,1000,90,2.4,104.762,104.752,388.007,1018.4,5621.0,sigma_state,1.00474,0,0,854368,3.61
+14,290,fit_m2,M2,2,4,1000,90,2.4,103.771,103.769,369.724,1050.1,4978.3,sigma_edu,1.00567,0,0,827616,4.44
+14,290,fit_m2,M2,3,4,1000,90,2.4,127.318,127.317,472.792,812.3,5506.6,sigma_state,1.00582,0,0,908768,4.65

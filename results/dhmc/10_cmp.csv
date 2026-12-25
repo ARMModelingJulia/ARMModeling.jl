@@ -1,0 +1,64 @@
+model,parameters,mean_dhmc,mean_stan,sd_dhmc,sd_stan,z
+propensity score,b.1,1.2879,1.2859,0.11015,0.10961,0.018099
+propensity score,b.2,0.77575,0.77375,0.17388,0.17516,0.011409
+propensity score,a,-2.028,-2.0229,0.14185,0.13766,-0.037457
+all children,sigma,8.9282,8.93,0.20004,0.19926,-0.0092656
+all children,b.1,2.6968,2.7033,0.7431,0.7664,-0.0084621
+all children,b.2,-5.3288,-5.3303,0.3038,0.31221,0.0046489
+all children,b.3,1.8516,1.8472,0.57904,0.5762,0.0075908
+all children,a,77.69,77.693,0.39368,0.39873,-0.0064606
+matched children,sigma,8.5967,8.6006,0.2886,0.28574,-0.013668
+matched children,b.1,3.9384,3.9335,0.82831,0.80067,0.006043
+matched children,b.2,-8.3591,-8.3391,0.51098,0.52781,-0.037908
+matched children,b.3,2.6211,2.6186,0.82207,0.82612,0.0030537
+matched children,a,78.39,78.376,0.79156,0.7875,0.01854
+"ideology, near 0.5",sigma,0.15457,0.15439,0.01414,0.013754,0.013206
+"ideology, near 0.5",b.1,0.73021,0.73059,0.076767,0.074977,-0.0050468
+"ideology, near 0.5",b.2,1.6629,1.6713,1.3335,1.3587,-0.0061648
+"ideology, near 0.5",a,-1.2167,-1.2211,0.63312,0.6462,0.0067706
+"ideology, all",sigma,0.21428,0.21431,0.008126,0.0081709,-0.0032897
+"ideology, all",b.1,0.69441,0.69353,0.041524,0.041989,0.021073
+"ideology, all",b.2,0.64077,0.64491,0.12963,0.13129,-0.031503
+"ideology, all",a,-0.6842,-0.6856,0.047544,0.048657,0.028884
+"ideology, interaction",sigma,0.21213,0.21209,0.0081256,0.0081254,0.0055255
+"ideology, interaction",b.1,1.1337,1.1327,0.16159,0.16025,0.0058854
+"ideology, interaction",b.2,0.86757,0.86907,0.15068,0.15194,-0.0099008
+"ideology, interaction",b.3,-0.80974,-0.80902,0.28879,0.28438,-0.0025033
+"ideology, interaction",a,-0.76379,-0.76428,0.05477,0.054591,0.0090476
+"ideology, z",sigma,0.21232,0.21226,0.0081793,0.0080995,0.0064663
+"ideology, z",b.1,0.72937,0.72895,0.04396,0.043572,0.0097987
+"ideology, z",b.2,0.86888,0.86547,0.15731,0.15085,0.022639
+"ideology, z",b.3,0.055348,0.058902,0.25124,0.25068,-0.014176
+"ideology, z",a,-0.33022,-0.33016,0.028086,0.027109,-0.0019213
+watched ~ encouraged,sigma,0.38278,0.38274,0.017714,0.01807,0.0023556
+watched ~ encouraged,b.1,0.36352,0.36215,0.051778,0.050866,0.026878
+watched ~ encouraged,a,0.54444,0.54527,0.040366,0.040768,-0.020335
+score ~ encouraged,sigma,13.405,13.394,0.6072,0.59933,0.017351
+score ~ encouraged,b.1,2.8668,2.8924,1.765,1.8102,-0.014138
+score ~ encouraged,a,24.954,24.903,1.4032,1.4503,0.03483
+instrumental variables,a_watched,0.54988,0.55018,0.041086,0.042067,-0.0073523
+instrumental variables,b_encouraged,0.35519,0.35523,0.051948,0.052661,-0.00085542
+instrumental variables,sigma_watched,0.38268,0.38357,0.017542,0.017771,-0.049845
+instrumental variables,a,20.656,20.541,3.9561,3.7688,0.030592
+instrumental variables,b_watched,7.8542,7.9855,4.9914,4.7434,-0.027673
+instrumental variables,sigma,12.711,12.658,0.71707,0.70111,0.075761
+instrumental variables,rho,0.17157,0.168,0.15631,0.14847,0.024032
+"instrumental variables, covariates",a_watched,0.56182,0.56165,0.039463,0.039082,0.004309
+"instrumental variables, covariates",b_encouraged,0.33662,0.33744,0.050967,0.050534,-0.016311
+"instrumental variables, covariates",g_watched.1,0.042642,0.04279,0.024089,0.023769,-0.0062513
+"instrumental variables, covariates",g_watched.2,0.012907,0.013197,0.028184,0.02875,-0.010061
+"instrumental variables, covariates",g_watched.3,-0.050486,-0.049565,0.029779,0.029359,-0.031364
+"instrumental variables, covariates",g_watched.4,-0.13145,-0.13171,0.027548,0.027032,0.0095545
+"instrumental variables, covariates",g_watched.5,-0.077469,-0.077007,0.026195,0.025403,-0.018209
+"instrumental variables, covariates",g_watched.6,-0.027234,-0.026336,0.025728,0.024856,-0.036129
+"instrumental variables, covariates",sigma_watched,0.3561,0.35617,0.016536,0.016642,-0.0042371
+"instrumental variables, covariates",a,15.761,15.969,3.1995,3.1148,-0.066732
+"instrumental variables, covariates",b_watched,14.159,13.899,4.0573,3.944,0.065907
+"instrumental variables, covariates",g.1,5.9721,5.9895,0.6807,0.65246,-0.026629
+"instrumental variables, covariates",g.2,3.5426,3.5386,0.73546,0.7432,0.0053861
+"instrumental variables, covariates",g.3,-1.7454,-1.7652,0.76943,0.75788,0.026099
+"instrumental variables, covariates",g.4,0.38532,0.324,0.91102,0.91816,0.06679
+"instrumental variables, covariates",g.5,0.72775,0.69824,0.73955,0.72975,0.04043
+"instrumental variables, covariates",g.6,0.78179,0.77517,0.71189,0.71123,0.0093002
+"instrumental variables, covariates",sigma,9.4695,9.4344,0.55884,0.53926,0.065253
+"instrumental variables, covariates",rho,-0.18673,-0.17527,0.15602,0.15366,-0.074582
