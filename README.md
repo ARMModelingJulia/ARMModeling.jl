@@ -1,7 +1,6 @@
 # ARMModeling.jl
 
 ![Lifecycle](https://img.shields.io/badge/lifecycle-active-green.svg)
-[![Docs stable](https://img.shields.io/badge/docs-stable-blue.svg)](https://armmodelingjulia.github.io/ARMModeling.jl/stable)
 [![Docs dev](https://img.shields.io/badge/docs-dev-blue.svg)](https://armmodelingjulia.github.io/ARMModeling.jl/dev)
 [![CI](https://github.com/ARMModelingJulia/ARMModeling.jl/actions/workflows/CI.yml/badge.svg?branch=main)](https://github.com/ARMModelingJulia/ARMModeling.jl/actions/workflows/CI.yml)
 [![Coverage](https://codecov.io/gh/ARMModelingJulia/ARMModeling.jl/branch/main/graph/badge.svg)](https://codecov.io/gh/ARMModelingJulia/ARMModeling.jl)
@@ -17,21 +16,21 @@ ARMModeling.jl is the shared base: it holds the ARM datasets (`arm_datadir`) and
 | Project | Sampler | Support package |
 |:--|:--|:--|
 | [ARMCmdStanPluto.jl](https://github.com/ARMModelingJulia/ARMCmdStanPluto.jl) | [CmdStan.jl](https://github.com/StanJulia/CmdStan.jl) | [ARMCmdStanPlutoSupport.jl](https://github.com/ARMModelingJulia/ARMCmdStanPlutoSupport.jl) |
-| [ARMDHMCPluto.jl](https://github.com/ARMModelingJulia/ARMDHMCPluto.jl) (chapter 3) | [DynamicHMC.jl](https://github.com/tpapp/DynamicHMC.jl) | [ARMDHMCPlutoSupport.jl](https://github.com/ARMModelingJulia/ARMDHMCPlutoSupport.jl) |
+| [ARMDHMCPluto.jl](https://github.com/ARMModelingJulia/ARMDHMCPluto.jl) | [DynamicHMC.jl](https://github.com/tpapp/DynamicHMC.jl) | [ARMDHMCPlutoSupport.jl](https://github.com/ARMModelingJulia/ARMDHMCPlutoSupport.jl) |
 
-The other chapters of the DynamicHMC project will follow.
+The CmdStan project covers chapters 2 to 14 and 16 to 25, not all of them completely; chapter 15 has no R scripts. The DynamicHMC project has the same chapters except 2 and 11, which have no Stan models.
 
 ## Running the notebooks
 
-Install a notebook project, not this package: the project brings in its support package and ARMModeling.jl. The [ARMCmdStanPluto.jl README](https://github.com/ARMModelingJulia/ARMCmdStanPluto.jl#usage) shows the steps.
+Install a notebook project, not this package: the project brings in its support package and ARMModeling.jl. The [ARMCmdStanPluto.jl README](https://github.com/ARMModelingJulia/ARMCmdStanPluto.jl#usage) and the [ARMDHMCPluto.jl README](https://github.com/ARMModelingJulia/ARMDHMCPluto.jl#usage) show the steps.
 
 ## Using ARMModeling.jl on its own
 
-The package is not registered yet. With a clone in `~/.julia/dev/ARMModeling`:
+ARMModeling.jl needs Julia 1.11 or later. This installs it from GitHub; once a version is in Julia's General registry, `Pkg.add("ARMModeling")` works too.
 
 ```julia
 using Pkg
-Pkg.develop(path = expanduser("~/.julia/dev/ARMModeling"))
+Pkg.add(url = "https://github.com/ARMModelingJulia/ARMModeling.jl")
 
 using ARMModeling
 kidiq = CSV.read(arm_datadir("KidIQ", "kidiq.csv"), DataFrame)
@@ -49,7 +48,7 @@ The [documentation](https://armmodelingjulia.github.io/ARMModeling.jl/dev/) has 
 * [Acknowledgements](https://armmodelingjulia.github.io/ARMModeling.jl/dev/acknowledgements/) and [References](https://armmodelingjulia.github.io/ARMModeling.jl/dev/references/);
 * [Functions](https://armmodelingjulia.github.io/ARMModeling.jl/dev/functions/): the docstrings.
 
-[data/README.md](data/README.md) lists the datasets. The support package has [its own documentation](https://armmodelingjulia.github.io/ARMCmdStanPlutoSupport.jl/dev/).
+[data/README.md](data/README.md) lists the datasets. The support packages have their own documentation: [ARMCmdStanPlutoSupport.jl](https://armmodelingjulia.github.io/ARMCmdStanPlutoSupport.jl/dev/) and [ARMDHMCPlutoSupport.jl](https://armmodelingjulia.github.io/ARMDHMCPlutoSupport.jl/dev/).
 
 The packages follow the [Guidelines for a book suite](https://statisticalrethinkingjulia.github.io/StatisticalRethinking.jl/dev/guidelines/) of StatisticalRethinking.jl.
 
