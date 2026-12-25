@@ -7,11 +7,11 @@ ARMModeling.jl is the shared base: it holds the ARM datasets ([`arm_datadir`](@r
 | Project | Sampler | Support package |
 |:--|:--|:--|
 | [ARMCmdStanPluto.jl](https://github.com/ARMModelingJulia/ARMCmdStanPluto.jl) | [CmdStan.jl](https://github.com/StanJulia/CmdStan.jl) | [ARMCmdStanPlutoSupport.jl](https://github.com/ARMModelingJulia/ARMCmdStanPlutoSupport.jl) |
-| [ARMDHMCPluto.jl](https://github.com/ARMModelingJulia/ARMDHMCPluto.jl) (chapter 3) | [DynamicHMC.jl](https://github.com/tpapp/DynamicHMC.jl) | [ARMDHMCPlutoSupport.jl](https://github.com/ARMModelingJulia/ARMDHMCPlutoSupport.jl) |
-
-The other chapters of the DynamicHMC project will follow.
+| [ARMDHMCPluto.jl](https://github.com/ARMModelingJulia/ARMDHMCPluto.jl) | [DynamicHMC.jl](https://github.com/tpapp/DynamicHMC.jl) | [ARMDHMCPlutoSupport.jl](https://github.com/ARMModelingJulia/ARMDHMCPlutoSupport.jl) |
 
 **ARMCmdStanPluto** is the reference project. Its notebooks follow the book's R scripts: least squares and maximum likelihood fits use GLM.jl and MixedModels.jl in place of R's `lm`, `glm` and `lmer`, and Stan programs take the place of the book's Bugs models. It covers chapters 2 to 14 and 16 to 25, not all of them completely. Chapter 15 has no R scripts.
+
+**ARMDHMCPluto** has the models of those notebooks written in Julia and sampled with DynamicHMC.jl. It covers the same chapters except 2 and 11, which have no Stan models.
 
 How the results compare with the R scripts, how the DynamicHMC models compare with those of Stan, and how long both take, is in [Results per chapter](@ref); what is missing, and what differs from the book, is in [Open items per chapter](@ref).
 
@@ -19,7 +19,7 @@ How the results compare with the R scripts, how the DynamicHMC models compare wi
 
 ARMModeling.jl holds the ARM datasets (`arm_datadir`, see [data/README.md](https://github.com/ARMModelingJulia/ARMModeling.jl/blob/main/data/README.md)) and the functions the projects share: `model_summary`, `summary_value`, `link`, `jitter`, `lppd`, `psisloo`, `waic`, `compare_posteriors`, `notebook_layout` and the Stan-style `*_lpmf` functions (see [Functions](@ref)). Package extensions add `trankplot` and `plot_chains` (with Makie) and, with CmdStan.jl loaded, `posterior_df`, `fit_summary`, `distr` and `loglik` for Stan results.
 
-[ARMCmdStanPlutoSupport.jl](https://github.com/ARMModelingJulia/ARMCmdStanPlutoSupport.jl) re-exports ARMModeling.jl and CmdStan.jl, so a notebook needs one `using` line.
+[ARMCmdStanPlutoSupport.jl](https://github.com/ARMModelingJulia/ARMCmdStanPlutoSupport.jl) re-exports ARMModeling.jl and CmdStan.jl, so a notebook needs one `using` line. [ARMDHMCPlutoSupport.jl](https://github.com/ARMModelingJulia/ARMDHMCPlutoSupport.jl) does the same for DynamicHMC.jl.
 
 So the organization has three layers: ARMModeling.jl (datasets, shared functions, extensions), a support package for each sampler, and the notebook projects. This follows the [Guidelines for a book suite](https://statisticalrethinkingjulia.github.io/StatisticalRethinking.jl/dev/guidelines/) of StatisticalRethinking.jl.
 
@@ -51,11 +51,11 @@ To check that the notebooks run, see [Testing the notebooks](@ref).
 
 ## Using ARMModeling.jl on its own
 
-The datasets and shared functions can be used without the notebooks. With a clone in `~/.julia/dev/ARMModeling`:
+The datasets and shared functions can be used without the notebooks. This installs the package from GitHub; once a version is in Julia's General registry, `Pkg.add("ARMModeling")` works too.
 
 ```julia
 using Pkg
-Pkg.develop(path = expanduser("~/.julia/dev/ARMModeling"))
+Pkg.add(url = "https://github.com/ARMModelingJulia/ARMModeling.jl")
 
 using ARMModeling
 kidiq = CSV.read(arm_datadir("KidIQ", "kidiq.csv"), DataFrame)
