@@ -1,6 +1,6 @@
 # Timings of the Stan models
 
-The table in [docs/src/timings.md](../../docs/src/timings.md) comes from these files; that page describes the machine and the settings.
+The time columns in [docs/src/results.md](../../docs/src/results.md), with the totals per chapter, come from these files. [table.md](table.md) has a line for every fit, and describes the machine and the settings.
 
 * `<chapter>_runs.csv`: one line for each run. `line` is the line of the notebook that makes the call, and `fit` the variable the result is assigned to. A number at the end (`_2`) means that the same line ran again, for example in a loop, or that the name was used before.
 * `<chapter>_builds.csv`: the time to build each Stan program.

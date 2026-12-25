@@ -43,9 +43,8 @@ kidiq = CSV.read(arm_datadir("KidIQ", "kidiq.csv"), DataFrame)
 
 The [documentation](https://armmodelingjulia.github.io/ARMModeling.jl/dev/) has these pages:
 
-* [Results per chapter](https://armmodelingjulia.github.io/ARMModeling.jl/dev/results/): how the notebooks compare with the book's R scripts;
+* [Results per chapter](https://armmodelingjulia.github.io/ARMModeling.jl/dev/results/): the CmdStan notebooks against the book's R scripts, DynamicHMC against Stan, and the sampling times;
 * [Open items per chapter](https://armmodelingjulia.github.io/ARMModeling.jl/dev/open_items/): what is missing, and what differs from the book;
-* [Timings of the Stan models](https://armmodelingjulia.github.io/ARMModeling.jl/dev/timings/): sampling time and effective sample size per second;
 * [Testing the notebooks](https://armmodelingjulia.github.io/ARMModeling.jl/dev/testing/);
 * [Acknowledgements](https://armmodelingjulia.github.io/ARMModeling.jl/dev/acknowledgements/) and [References](https://armmodelingjulia.github.io/ARMModeling.jl/dev/references/);
 * [Functions](https://armmodelingjulia.github.io/ARMModeling.jl/dev/functions/): the docstrings.

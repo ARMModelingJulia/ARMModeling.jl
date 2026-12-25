@@ -1,0 +1,65 @@
+model,parameters,mean_dhmc,mean_stan,sd_dhmc,sd_stan,z
+"treatment, grade 1",sigma,15.464,15.453,1.805,1.7476,0.0066914
+"treatment, grade 1",b.1,8.2389,8.3399,4.7936,4.8479,-0.020849
+"treatment, grade 1",a,68.832,68.748,3.3998,3.3351,0.024971
+"treatment, grade 2",sigma,11.317,11.343,1.0281,1.018,-0.025829
+"treatment, grade 2",b.1,8.3523,8.3871,2.6945,2.7203,-0.012797
+"treatment, grade 2",a,93.21,93.203,1.9152,1.9814,0.0035433
+"treatment, grade 3",sigma,7.7064,7.6896,0.9389,0.90753,0.018499
+"treatment, grade 3",b.1,0.26003,0.35216,2.5253,2.4805,-0.037143
+"treatment, grade 3",a,106.21,106.19,1.7464,1.7414,0.0093997
+"treatment, grade 4",sigma,6.1473,6.1465,0.71188,0.71333,0.001046
+"treatment, grade 4",b.1,3.6574,3.7192,1.9255,1.9333,-0.03198
+"treatment, grade 4",a,110.39,110.37,1.3607,1.372,0.010596
+"treatment and pre-test, grade 1",sigma,8.7271,8.728,1.0079,1.0396,-0.00087269
+"treatment and pre-test, grade 1",b.1,8.7418,8.8257,2.7674,2.7627,-0.030374
+"treatment and pre-test, grade 1",b.2,5.1251,5.1102,0.5494,0.57157,0.026019
+"treatment and pre-test, grade 1",a,-11.259,-11.045,8.7193,9.0932,-0.023509
+"treatment and pre-test, grade 2",sigma,5.5959,5.6041,0.50086,0.51761,-0.016028
+"treatment and pre-test, grade 2",b.1,4.2618,4.2455,1.4299,1.3789,0.011818
+"treatment and pre-test, grade 2",b.2,0.78864,0.78937,0.057786,0.056905,-0.012781
+"treatment and pre-test, grade 2",a,37.446,37.414,4.2381,4.1505,0.0077204
+"treatment and pre-test, grade 3",sigma,2.5167,2.5218,0.30813,0.30225,-0.016794
+"treatment and pre-test, grade 3",b.1,1.9214,1.9174,0.78598,0.80779,0.0049548
+"treatment and pre-test, grade 3",b.2,0.68385,0.685,0.040429,0.039578,-0.029221
+"treatment and pre-test, grade 3",a,40.648,40.553,3.9513,3.8511,0.024744
+"treatment and pre-test, grade 4",sigma,2.2592,2.2546,0.26985,0.26823,0.017013
+"treatment and pre-test, grade 4",b.1,1.6987,1.704,0.71207,0.71342,-0.0073775
+"treatment and pre-test, grade 4",b.2,0.65633,0.65571,0.042424,0.042642,0.014565
+"treatment and pre-test, grade 4",a,41.943,42.003,4.4567,4.4577,-0.013679
+"with interaction, grade 1",sigma,8.8383,8.8219,1.054,1.0668,0.015371
+"with interaction, grade 1",b.1,16.548,16.425,19.386,17.962,0.0068544
+"with interaction, grade 1",b.2,5.4182,5.4371,0.98446,0.93064,-0.020324
+"with interaction, grade 1",b.3,-0.49372,-0.48671,1.2343,1.1424,-0.0061394
+"with interaction, grade 1",a,-15.903,-16.181,15.502,14.694,0.018915
+"with interaction, grade 2",sigma,5.6443,5.6379,0.51149,0.51044,0.012618
+"with interaction, grade 2",b.1,4.0306,3.6652,8.619,8.8028,0.04151
+"with interaction, grade 2",b.2,0.78864,0.78608,0.073877,0.074497,0.034427
+"with interaction, grade 2",b.3,0.0037175,0.0085504,0.11565,0.1175,-0.041132
+"with interaction, grade 2",a,37.427,37.626,5.3204,5.3569,-0.037162
+"with interaction, grade 3",sigma,2.5552,2.5557,0.30936,0.31696,-0.0015513
+"with interaction, grade 3",b.1,-0.65697,-0.84866,7.8756,7.8442,0.024438
+"with interaction, grade 3",b.2,0.66949,0.67002,0.060804,0.060315,-0.0087411
+"with interaction, grade 3",b.3,0.026959,0.029346,0.082868,0.082833,-0.02881
+"with interaction, grade 3",a,42.051,41.969,5.838,5.7828,0.014076
+"with interaction, grade 4",sigma,2.2187,2.2118,0.27639,0.26609,0.025924
+"with interaction, grade 4",b.1,17.259,17.36,10.271,9.8669,-0.010236
+"with interaction, grade 4",b.2,0.69578,0.69598,0.050228,0.048536,-0.0042505
+"with interaction, grade 4",b.3,-0.14622,-0.14688,0.09615,0.092455,0.0071271
+"with interaction, grade 4",a,37.839,37.793,5.2609,5.0775,0.0089759
+"supplement, grade 1",sigma,10.187,10.176,1.8642,1.8948,0.0057309
+"supplement, grade 1",b.1,5.9641,5.9372,4.9544,4.6986,0.0057329
+"supplement, grade 1",b.2,4.7369,4.7131,0.87496,0.85853,0.027645
+"supplement, grade 1",a,-0.41405,-0.066514,13.493,13.406,-0.025924
+"supplement, grade 2",sigma,5.4862,5.4921,0.71815,0.73625,-0.0080839
+"supplement, grade 2",b.1,4.7123,4.6393,1.9366,1.9196,0.038023
+"supplement, grade 2",b.2,0.78301,0.7816,0.090806,0.089858,0.015649
+"supplement, grade 2",a,39.422,39.533,7.0057,6.9321,-0.016076
+"supplement, grade 3",sigma,3.0758,3.078,0.59577,0.59427,-0.0036435
+"supplement, grade 3",b.1,-1.3469,-1.2725,1.718,1.6824,-0.044213
+"supplement, grade 3",b.2,0.68483,0.68364,0.069689,0.067077,0.017745
+"supplement, grade 3",a,43.479,43.532,6.9889,6.6393,-0.0079852
+"supplement, grade 4",sigma,2.7827,2.7752,0.50934,0.50877,0.014641
+"supplement, grade 4",b.1,-0.30676,-0.32524,1.2719,1.2634,0.014632
+"supplement, grade 4",b.2,0.55424,0.55527,0.10676,0.10434,-0.009793
+"supplement, grade 4",a,54.765,54.668,11.343,11.098,0.0087256

@@ -13,7 +13,7 @@ The other chapters of the DynamicHMC project will follow.
 
 **ARMCmdStanPluto** is the reference project. Its notebooks follow the book's R scripts: least squares and maximum likelihood fits use GLM.jl and MixedModels.jl in place of R's `lm`, `glm` and `lmer`, and Stan programs take the place of the book's Bugs models. It covers chapters 2 to 14 and 16 to 25, not all of them completely. Chapter 15 has no R scripts.
 
-How the results compare with the R scripts is in [Results per chapter](@ref); what is missing, and what differs from the book, is in [Open items per chapter](@ref).
+How the results compare with the R scripts, how the DynamicHMC models compare with those of Stan, and how long both take, is in [Results per chapter](@ref); what is missing, and what differs from the book, is in [Open items per chapter](@ref).
 
 ## The packages
 

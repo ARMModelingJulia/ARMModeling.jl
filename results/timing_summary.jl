@@ -1,15 +1,16 @@
 # Summarize the files written by timing.jl in timings/: one line for each fit, with the
-# medians over the seeds, in timings/summary.csv and in the table of docs/src/timings.md.
+# medians over the seeds, in timings/summary.csv and in the table of timings/table.md.
 # The files written by timing_dhmc.jl in timings/dhmc/ give timings/dhmc/summary.csv and the
 # DHMC columns of that table; a fit has the same name in both notebooks.
-# The last four columns of the table in docs/src/results.md have the totals per chapter.
+# The last three columns of the table in docs/src/results.md come from the files of
+# compare_dhmc.jl in dhmc/, and from the total times per chapter.
 #
 #   julia --project=$HOME/.julia/dev/ARMCmdStanPluto timing_summary.jl
 
 using CSV, DataFrames, Statistics, Printf
 
 const DIR = joinpath(@__DIR__, "timings")
-const PAGE = joinpath(@__DIR__, "..", "docs", "src", "timings.md")
+const PAGE = joinpath(DIR, "table.md")
 const START, STOP = "\n## Results\n", "\n## Not timed\n"     # the table goes between these headings
 
 read_all(suffix) = reduce(vcat,
@@ -78,30 +79,40 @@ end
 text = read(PAGE, String)
 a, b = findfirst(START, text), findfirst(STOP, text)
 write(PAGE, text[1:last(a)] * "\n" * String(take!(io)) * text[first(b):end])
+
 # --- the table per chapter: keep its first three columns and write the others
 
 const RESULTS = joinpath(@__DIR__, "..", "docs", "src", "results.md")
-# Runs that are too short to converge, or with parameters that the data don't determine
-const NO_ESS = [("16", "quick"), ("16", "start"), ("19", "fit_redundant"),
-    ("19", "fit_pilots_redundant"), ("19", "fit_pilots_expanded")]
+const COMPARED = joinpath(@__DIR__, "dhmc")
 
-function chapter_cells(chapter)
+# The number of models compared, and the largest |z| of their parameters
+function compared_cell(chapter)
+    files = filter(f -> endswith(f, "_cmp.csv") && (chapter == "all" || startswith(f, chapter)), readdir(COMPARED))
+    isempty(files) && return "–"
+    tables = [CSV.read(joinpath(COMPARED, f), DataFrame) for f in files]
+    n = sum(length(unique(c.model)) for c in tables)
+    chapter == "all" && return string(n)
+    @sprintf("%d, %.2f", n, maximum(maximum(filter(isfinite, abs.(c.z))) for c in tables))
+end
+
+# The total time of the DHMC fits and of the Stan fits, each the median of its slowest chain
+function time_cells(chapter)
     s = summary[(chapter .== "all") .| (summary.chapter .== chapter), :]
-    b = builds[(chapter .== "all") .| (builds.chapter .== chapter), :]
-    nrow(s) == 0 && return ["–", "–", "–", "–"]
-    ess = [r.ess_per_s for r in eachrow(s) if !((r.chapter, r.fit) in NO_ESS)]
-    low, high = number.(extrema(ess))
-    [string(nrow(s)), string(round(Int, sum(b.build_s))), number(sum(s.total_max_s)),
-        low == high ? low : "$low – $high"]
+    nrow(s) == 0 && return ["–", "–"]
+    d = [get(dhmc, (r.chapter, r.fit), nothing) for r in eachrow(s)]
+    timed = d .!== nothing
+    all(timed) || @warn "fits without a DHMC time, left out of both totals" chapter fits = s.fit[.!timed]
+    any(timed) || return ["–", number(sum(s.total_max_s))]
+    [number(sum(r.total_max_s for r in d[timed])), number(sum(s.total_max_s[timed]))]
 end
 
 rows = map(readlines(RESULTS)) do line
     startswith(line, "|") || return line
     cells = strip.(split(line, r"(?<!\\)\|")[2:4])     # not at an escaped bar
     m = match(r"^(\d+)\. ", cells[1])
-    new = startswith(cells[1], "Chapter") ? ["Stan fits", "Build (s)", "Run (s)", "ESS/s"] :
-        startswith(cells[1], ":-") ? ["--:", "--:", "--:", ":-:"] :
-        m === nothing ? chapter_cells("all") : chapter_cells(lpad(m[1], 2, '0'))
+    chapter = m === nothing ? "all" : lpad(m[1], 2, '0')
+    new = startswith(cells[1], "Chapter") ? ["DHMC vs Stan: models, max \\|z\\|", "DHMC (s)", "Stan (s)"] :
+        startswith(cells[1], ":-") ? [":-:", "--:", "--:"] : [compared_cell(chapter); time_cells(chapter)]
     replace("| " * join([cells; new], " | ") * " |", "|  |" => "| |")
 end
 write(RESULTS, join(rows, "\n") * "\n")
