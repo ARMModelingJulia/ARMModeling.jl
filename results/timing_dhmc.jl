@@ -44,9 +44,10 @@ function label(line, model)
 end
 
 # Four chains at the same time, joined into one result
-function sample(model, t, seed; nchains, kwargs...)
+function sample(model, t, seed; nchains, init = nothing, kwargs...)
     tasks = map(1:nchains) do c
-        Threads.@spawn Support.dhmc_sample(model, t; nchains = 1, rng = Xoshiro(100seed + c), kwargs...)
+        start = init isa AbstractVector ? init[c] : init       # a vector has a value for each chain
+        Threads.@spawn Support.dhmc_sample(model, t; nchains = 1, rng = Xoshiro(100seed + c), init = start, kwargs...)
     end
     rs = fetch.(tasks)
     DHMCResult(t, first(rs).names, reduce(vcat, [r.chains for r in rs]), reduce(vcat, [r.elapsed for r in rs]))
