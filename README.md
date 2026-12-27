@@ -11,7 +11,7 @@
 
 The [ARMModelingJulia](https://github.com/ARMModelingJulia) organization translates those examples to Julia, chapter by chapter, in [Pluto](https://plutojl.org) notebooks.
 
-ARMModeling.jl is the shared base: it holds the ARM datasets (`arm_datadir`) and the functions the notebooks share (`posterior_df`, `model_summary`, `link`, `lppd`, `psisloo`, the plotting functions, …). The support package reexports ARMModeling.jl and adds the sampler specific functions.
+ARMModeling.jl is the shared base: it holds the ARM datasets (`arm_datadir`) and the functions all three notebook projects use. Each project's support package re-exports it and adds only the code for its own sampler.
 
 ## The projects
 
