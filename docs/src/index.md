@@ -27,7 +27,7 @@ So the organization has three layers: ARMModeling.jl (datasets, shared functions
 
 The notebooks need Julia 1.11 or later and a [CmdStan](https://mc-stan.org/docs/cmdstan-guide/installation.html) installation (2.40 or later), with the environment variable `CMDSTAN` set to its folder.
 
-1. The packages are not registered yet, so clone all three repositories into `~/.julia/dev`, without `.jl` in the folder names, and install the project's dependencies:
+1. The project looks for the other two packages in the folders next to it (`[sources]` in its `Project.toml`), so clone all three repositories into `~/.julia/dev`, without `.jl` in the folder names, and install the project's dependencies:
 
    ```
    $ cd ~/.julia/dev
@@ -51,11 +51,11 @@ To check that the notebooks run, see [Testing the notebooks](@ref).
 
 ## Using ARMModeling.jl on its own
 
-The datasets and shared functions can be used without the notebooks. This installs the package from GitHub; once a version is in Julia's General registry, `Pkg.add("ARMModeling")` works too.
+The datasets and shared functions can be used without the notebooks. The package is in Julia's General registry:
 
 ```julia
 using Pkg
-Pkg.add(url = "https://github.com/ARMModelingJulia/ARMModeling.jl")
+Pkg.add("ARMModeling")
 
 using ARMModeling
 kidiq = CSV.read(arm_datadir("KidIQ", "kidiq.csv"), DataFrame)

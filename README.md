@@ -1,6 +1,7 @@
 # ARMModeling.jl
 
 ![Lifecycle](https://img.shields.io/badge/lifecycle-active-green.svg)
+[![Docs stable](https://img.shields.io/badge/docs-stable-blue.svg)](https://armmodelingjulia.github.io/ARMModeling.jl/stable)
 [![Docs dev](https://img.shields.io/badge/docs-dev-blue.svg)](https://armmodelingjulia.github.io/ARMModeling.jl/dev)
 [![CI](https://github.com/ARMModelingJulia/ARMModeling.jl/actions/workflows/CI.yml/badge.svg?branch=main)](https://github.com/ARMModelingJulia/ARMModeling.jl/actions/workflows/CI.yml)
 [![Coverage](https://codecov.io/gh/ARMModelingJulia/ARMModeling.jl/branch/main/graph/badge.svg)](https://codecov.io/gh/ARMModelingJulia/ARMModeling.jl)
@@ -28,11 +29,11 @@ Install a notebook project, not this package: the project brings in its support 
 
 ## Using ARMModeling.jl on its own
 
-ARMModeling.jl needs Julia 1.11 or later. This installs it from GitHub; once a version is in Julia's General registry, `Pkg.add("ARMModeling")` works too.
+ARMModeling.jl is in Julia's General registry and needs Julia 1.11 or later:
 
 ```julia
 using Pkg
-Pkg.add(url = "https://github.com/ARMModelingJulia/ARMModeling.jl")
+Pkg.add("ARMModeling")
 
 using ARMModeling
 kidiq = CSV.read(arm_datadir("KidIQ", "kidiq.csv"), DataFrame)
