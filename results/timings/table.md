@@ -40,7 +40,7 @@ The timings of every run, the tail ESS, the numbers of leapfrog steps and the sc
 
 ## Turing.jl
 
-The three columns with Turing are for the same models with Turing.jl, and mean the same as those with DHMC. A dash means that the fit has not been timed.
+The three columns with Turing are for the same models with Turing.jl, from the notebooks of [ARMTuringPluto.jl](https://github.com/ARMModelingJulia/ARMTuringPluto.jl), and mean the same as those with DHMC. A dash means that the fit has not been timed.
 
 ## Results
 

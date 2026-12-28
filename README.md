@@ -19,12 +19,13 @@ ARMModeling.jl is the shared base: it holds the ARM datasets (`arm_datadir`) and
 |:--|:--|:--|
 | [ARMCmdStanPluto.jl](https://github.com/ARMModelingJulia/ARMCmdStanPluto.jl) | [CmdStan.jl](https://github.com/StanJulia/CmdStan.jl) | [ARMCmdStanPlutoSupport.jl](https://github.com/ARMModelingJulia/ARMCmdStanPlutoSupport.jl) |
 | [ARMDHMCPluto.jl](https://github.com/ARMModelingJulia/ARMDHMCPluto.jl) | [DynamicHMC.jl](https://github.com/tpapp/DynamicHMC.jl) | [ARMDHMCPlutoSupport.jl](https://github.com/ARMModelingJulia/ARMDHMCPlutoSupport.jl) |
+| [ARMTuringPluto.jl](https://github.com/ARMModelingJulia/ARMTuringPluto.jl) | [Turing.jl](https://github.com/TuringLang/Turing.jl) | [ARMTuringPlutoSupport.jl](https://github.com/ARMModelingJulia/ARMTuringPlutoSupport.jl) |
 
-The CmdStan project covers chapters 2 to 14 and 16 to 25, not all of them completely; chapter 15 has no R scripts. The DynamicHMC project has the same chapters except 2 and 11, which have no Stan models.
+The CmdStan project covers chapters 2 to 14 and 16 to 25, not all of them completely; chapter 15 has no R scripts. The DynamicHMC project has the same chapters except 2 and 11, which have no Stan models; the Turing project has them all.
 
 ## Running the notebooks
 
-Install a notebook project, not this package: the project brings in its support package and ARMModeling.jl. The [ARMCmdStanPluto.jl README](https://github.com/ARMModelingJulia/ARMCmdStanPluto.jl#usage) and the [ARMDHMCPluto.jl README](https://github.com/ARMModelingJulia/ARMDHMCPluto.jl#usage) show the steps.
+Install a notebook project, not this package: the project brings in its support package and ARMModeling.jl. The [ARMCmdStanPluto.jl README](https://github.com/ARMModelingJulia/ARMCmdStanPluto.jl#usage), the [ARMDHMCPluto.jl README](https://github.com/ARMModelingJulia/ARMDHMCPluto.jl#usage) and the [ARMTuringPluto.jl README](https://github.com/ARMModelingJulia/ARMTuringPluto.jl#usage) show the steps.
 
 ## Using ARMModeling.jl on its own
 

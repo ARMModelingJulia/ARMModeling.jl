@@ -6,7 +6,7 @@ The time columns in [docs/src/results.md](../../docs/src/results.md), with the t
 * `<chapter>_builds.csv`: the time to build each Stan program.
 * `summary.csv`: one line for each fit, with the medians over the seeds.
 * `dhmc/<chapter>_runs.csv` and `dhmc/summary.csv`: the same for the DynamicHMC models of ARMDHMCPluto.jl. A fit has the name it has in the CmdStan notebook. `compile_s` is the time Julia takes to compile the model at its first run, which is not part of the other times.
-* `turing/<chapter>_runs.csv` and `turing/summary.csv`: the same for the Turing.jl models of ARMTuringPluto, for the chapters that have been timed. The time of a chain includes recording its ReverseDiff tape. `max_treedepth` counts the iterations that reached a tree depth of 10.
+* `turing/<chapter>_runs.csv` and `turing/summary.csv`: the same for the Turing.jl models of [ARMTuringPluto.jl](https://github.com/ARMModelingJulia/ARMTuringPluto.jl), for the chapters that have been timed. The time of a chain includes recording its ReverseDiff tape. `max_treedepth` counts the iterations that reached a tree depth of 10.
 
 Some columns of the runs:
 

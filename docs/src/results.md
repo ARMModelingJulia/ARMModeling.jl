@@ -5,7 +5,7 @@ How the projects compare, chapter by chapter:
 * **R scripts**: the main differences between the least squares, `glm` and `lmer` estimates in the CmdStan notebooks and the output of the book's R scripts (R 4.3.3, arm 1.13-1). "–" means that the estimates agree; the text behind it says for which sections there is such output. They were not compared with the printed book page by page. [Open items per chapter](@ref) lists what is missing.
 * **Stan vs R**: the number of Stan models compared and the largest |z| over their regression coefficients, where z = (Stan posterior mean − reference estimate) / standard error. The reference is the least squares, maximum likelihood or REML estimate of the same model.
 * **DHMC vs Stan**: the number of DynamicHMC models compared and the largest |z| over all their parameters, where z = (mean − mean\_Stan) / sd\_Stan. A translation counts as done when |z| stays below about 0.1.
-* **Turing vs Stan**: the same for the Turing.jl models.
+* **Turing vs Stan**: the same for the Turing.jl models of [ARMTuringPluto.jl](https://github.com/ARMModelingJulia/ARMTuringPluto.jl).
 * **Time**: seconds for all fits of the chapter with each sampler. "–" means that there is no time for the chapter. The time of a fit is that of the slowest of its four chains, which run at the same time, warmup included. Compiling the models is not included.
 
 | Chapter | R scripts: main differences | Stan vs R: models, max \|z\| | DHMC vs Stan: models, max \|z\| | Turing vs Stan: models, max \|z\| | DHMC (s) | Turing (s) | Stan (s) |
