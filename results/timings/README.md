@@ -6,6 +6,7 @@ The time columns in [docs/src/results.md](../../docs/src/results.md), with the t
 * `<chapter>_builds.csv`: the time to build each Stan program.
 * `summary.csv`: one line for each fit, with the medians over the seeds.
 * `dhmc/<chapter>_runs.csv` and `dhmc/summary.csv`: the same for the DynamicHMC models of ARMDHMCPluto.jl. A fit has the name it has in the CmdStan notebook. `compile_s` is the time Julia takes to compile the model at its first run, which is not part of the other times.
+* `turing/<chapter>_runs.csv` and `turing/summary.csv`: the same for the Turing.jl models of ARMTuringPluto, for the chapters that have been timed. The time of a chain includes recording its ReverseDiff tape. `max_treedepth` counts the iterations that reached a tree depth of 10.
 
 Some columns of the runs:
 
@@ -35,5 +36,14 @@ The DynamicHMC models have their own script. Julia needs a thread for each of th
 $ julia -t 4 --project=$HOME/.julia/dev/ARMDHMCPluto timing_dhmc.jl 03
 $ julia --project=$HOME/.julia/dev/ARMCmdStanPluto timing_summary.jl
 ```
+
+The script for the Turing.jl models works the same way:
+
+```
+$ julia -t 4 --project=$HOME/.julia/dev/ARMTuringPluto timing_turing.jl 03
+$ julia --project=$HOME/.julia/dev/ARMCmdStanPluto timing_summary.jl
+```
+
+In the notebooks the chains of Turing.jl run one after another; the script runs them at the same time, each in its own thread. With `ARM_TIMINGS` set to a folder it writes there instead, for a test.
 
 Run one chapter at a time, with nothing else running. The notebook files are only read.

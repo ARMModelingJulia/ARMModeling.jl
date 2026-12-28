@@ -5,36 +5,37 @@ How the projects compare, chapter by chapter:
 * **R scripts**: the main differences between the least squares, `glm` and `lmer` estimates in the CmdStan notebooks and the output of the book's R scripts (R 4.3.3, arm 1.13-1). "–" means that the estimates agree; the text behind it says for which sections there is such output. They were not compared with the printed book page by page. [Open items per chapter](@ref) lists what is missing.
 * **Stan vs R**: the number of Stan models compared and the largest |z| over their regression coefficients, where z = (Stan posterior mean − reference estimate) / standard error. The reference is the least squares, maximum likelihood or REML estimate of the same model.
 * **DHMC vs Stan**: the number of DynamicHMC models compared and the largest |z| over all their parameters, where z = (mean − mean\_Stan) / sd\_Stan. A translation counts as done when |z| stays below about 0.1.
-* **Time**: seconds for all fits of the chapter with DynamicHMC and with Stan. The time of a fit is that of the slowest of its four chains, which run at the same time, warmup included. Compiling the models is not included.
+* **Turing vs Stan**: the same for the Turing.jl models.
+* **Time**: seconds for all fits of the chapter with each sampler. "–" means that there is no time for the chapter. The time of a fit is that of the slowest of its four chains, which run at the same time, warmup included. Compiling the models is not included.
 
-| Chapter | R scripts: main differences | Stan vs R: models, max \|z\| | DHMC vs Stan: models, max \|z\| | DHMC (s) | Stan (s) |
-| :-- | :-- | :-: | :-: | --: | --: |
-| 2. Concepts and methods from basic probability and statistics | – (section 2.3; the rest is simulated) | – | – | – | – |
-| 3. Linear regression: the basics | – | 5, 0.05 | 5, 0.08 | 5.78 | 12.6 |
-| 4. Linear regression: before and after fitting the model | – | 26, 0.03 | 27, 0.06 | 8.91 | 4.4 |
-| 5. Logistic regression | – | 14, 0.15 | 19, 0.07 | 35.3 | 27.0 |
-| 6. Generalized linear models | – (sections 6.2, 6.4, 6.7 and 6.8; 6.5 has simulated data) | 5, 0.08 | 6, 0.06 | 7.62 | 13.6 |
-| 7. Simulation of probability models and statistical inferences | – | 5, 0.08 | 4, 0.06 | 5.82 | 14.3 |
-| 8. Simulation for checking statistical procedures and model fits | – | 5, 0.04 | 5, 0.06 | 1.27 | 1.1 |
-| 9. Causal inference using regression on the treatment variable | – | 16, 0.05 | 16, 0.04 | 0.645 | 0.531 |
-| 10. Causal inference using more advanced models | – (sections 10.4 to 10.6; 10.3 has simulated data) | 11, 0.09 | 11, 0.08 | 5.11 | 5.28 |
-| 11. Multilevel structures | – (figure 11.5; no models) | – | – | – | – |
-| 12. Multilevel linear models: the basics | – | 5, 0.12 | 5, 0.05 | 7.63 | 3.06 |
-| 13. Varying slopes, non-nested models, and other complexities | the model with uranium: `lmer` stops too early | 4, 0.08 | 6, 0.07 | 112 | 104 |
-| 14. Multilevel logistic regression | – (section 14.1) | 2, 0.14 | 2, 0.07 | 110 | 153 |
-| 16. Multilevel modeling in Bugs and R: the basics | – | 5, 0.05 | 10, 0.07 | 37.7 | 17.8 |
-| 17. Multilevel linear and generalized linear models in Bugs and R | – (sections 17.1 to 17.4; 17.5 and 17.6 have simulated data) | 10, 0.12 | 13, 0.14 | 655 | 562 |
-| 18. Likelihood and Bayesian inference and computation | – (sections 18.3 to 18.5; 18.7 has simulated data) | 4, 0.05 | 5, 0.07 | 68.4 | 41.0 |
-| 19. Debugging and speeding convergence | – (sections 19.3 to 19.5; the item response model has simulated data) | 4, 0.05 | 13, 0.10 | 212 | 198 |
-| 20. Sample size and power calculations | – (section 20.5) | 2, 0.02 | 2, 0.07 | 65.9 | 9.16 |
-| 21. Understanding and summarizing the fitted models | – (section 21.7; the other scripts need fitted models that are not in the scripts) | 5, 0.06 | 6, 0.07 | 48.0 | 19.3 |
-| 22. Analysis of variance | – | 1, 0.00 | 1, 0.04 | 4.46 | 0.764 |
-| 23. Causal inference using multilevel models | – (sections 23.1 and 23.4; 23.3 has simulated data) | 6, 0.12 | 6, 0.13 | 165 | 52.0 |
-| 24. Model checking and comparison | – (the logistic model) | 1, 0.12 | 4, 0.07 | 14.5 | 11.1 |
-| 25. Missing-data imputation | – (section 25.4) | 3, 0.21 | 3, 0.05 | 1.71 | 1.32 |
-| **Total** | | 139 | 169 | 1572 | 1251 |
+| Chapter | R scripts: main differences | Stan vs R: models, max \|z\| | DHMC vs Stan: models, max \|z\| | Turing vs Stan: models, max \|z\| | DHMC (s) | Turing (s) | Stan (s) |
+| :-- | :-- | :-: | :-: | :-: | --: | --: | --: |
+| 2. Concepts and methods from basic probability and statistics | – (section 2.3; the rest is simulated) | – | – | – | – | – | – |
+| 3. Linear regression: the basics | – | 5, 0.05 | 5, 0.08 | 5, 0.05 | 5.78 | – | 12.6 |
+| 4. Linear regression: before and after fitting the model | – | 26, 0.03 | 27, 0.06 | 27, 0.06 | 8.91 | – | 4.4 |
+| 5. Logistic regression | – | 14, 0.15 | 19, 0.07 | 19, 0.06 | 35.3 | – | 27.0 |
+| 6. Generalized linear models | – (sections 6.2, 6.4, 6.7 and 6.8; 6.5 has simulated data) | 5, 0.08 | 6, 0.06 | 6, 0.05 | 7.62 | – | 13.6 |
+| 7. Simulation of probability models and statistical inferences | – | 5, 0.08 | 4, 0.06 | 4, 0.07 | 5.82 | – | 14.3 |
+| 8. Simulation for checking statistical procedures and model fits | – | 5, 0.04 | 5, 0.06 | 5, 0.05 | 1.27 | – | 1.1 |
+| 9. Causal inference using regression on the treatment variable | – | 16, 0.05 | 16, 0.04 | 16, 0.05 | 0.645 | – | 0.531 |
+| 10. Causal inference using more advanced models | – (sections 10.4 to 10.6; 10.3 has simulated data) | 11, 0.09 | 11, 0.08 | 11, 0.06 | 5.11 | – | 5.28 |
+| 11. Multilevel structures | – (figure 11.5; no models) | – | – | – | – | – | – |
+| 12. Multilevel linear models: the basics | – | 5, 0.12 | 5, 0.05 | 5, 0.05 | 7.63 | – | 3.06 |
+| 13. Varying slopes, non-nested models, and other complexities | the model with uranium: `lmer` stops too early | 4, 0.08 | 6, 0.07 | 6, 0.09 | 112 | – | 104 |
+| 14. Multilevel logistic regression | – (section 14.1) | 2, 0.14 | 2, 0.07 | 2, 0.06 | 110 | – | 153 |
+| 16. Multilevel modeling in Bugs and R: the basics | – | 5, 0.05 | 10, 0.07 | 10, 0.08 | 37.7 | – | 17.8 |
+| 17. Multilevel linear and generalized linear models in Bugs and R | – (sections 17.1 to 17.4; 17.5 and 17.6 have simulated data) | 10, 0.12 | 13, 0.14 | 13, 0.11 | 655 | – | 562 |
+| 18. Likelihood and Bayesian inference and computation | – (sections 18.3 to 18.5; 18.7 has simulated data) | 4, 0.05 | 5, 0.07 | 5, 0.07 | 68.4 | – | 41.0 |
+| 19. Debugging and speeding convergence | – (sections 19.3 to 19.5; the item response model has simulated data) | 4, 0.05 | 13, 0.10 | 13, 0.38 | 212 | – | 198 |
+| 20. Sample size and power calculations | – (section 20.5) | 2, 0.02 | 2, 0.07 | 2, 0.06 | 65.9 | – | 9.16 |
+| 21. Understanding and summarizing the fitted models | – (section 21.7; the other scripts need fitted models that are not in the scripts) | 5, 0.06 | 6, 0.07 | 6, 0.10 | 48.0 | – | 19.3 |
+| 22. Analysis of variance | – | 1, 0.00 | 1, 0.04 | 1, 0.04 | 4.46 | – | 0.764 |
+| 23. Causal inference using multilevel models | – (sections 23.1 and 23.4; 23.3 has simulated data) | 6, 0.12 | 6, 0.13 | 6, 0.09 | 165 | – | 52.0 |
+| 24. Model checking and comparison | – (the logistic model) | 1, 0.12 | 4, 0.07 | 4, 0.08 | 14.5 | – | 11.1 |
+| 25. Missing-data imputation | – (section 25.4) | 3, 0.21 | 3, 0.05 | 3, 0.04 | 1.71 | – | 1.32 |
+| **Total** | | 139 | 169 | 169 | 1572 | – | 1251 |
 
-Chapters 2 and 11 have no Stan models, and chapter 15 has no R scripts, and so no notebook. All notebooks of both projects run without an error.
+Chapters 2 and 11 have no Stan models, and chapter 15 has no R scripts, and so no notebook. All notebooks run without an error, with Stan, DynamicHMC.jl and Turing.jl.
 
 **Stan vs R.** The larger differences come from the priors:
 
@@ -58,6 +59,14 @@ For the two instrumental variables models of section 10.6 and the two of section
 * **8** the fake data of section 8.1: with five points the posterior has no finite variance;
 * **16** the short runs that show how a sampler starts;
 * **19** the pilots with redundant means, which do not converge in either sampler, and three schools with a uniform prior, whose posterior has very long tails.
+
+**Turing vs Stan.** These are the same 169 models, with the same parameters except where the two notebooks parametrize a model differently. |z| stays below 0.1 for all parameters of 166 models. The other three are fits with few effective draws, and longer runs of both samplers bring the first two close to Stan:
+
+* **17** the robit model, whose `sigma_region` has 0.11. With 2000 draws in each chain, instead of 1000, the largest |z| of this model is 0.05.
+* **19** the radon model with a redundant mean, up to 0.38 for `sigma_eta`. It is in the book to show slow convergence, and it mixes slowly in both samplers. With 20,000 draws the largest |z| is 0.07.
+* **19** the pilots with standard normal effects, 0.10 for `sigma_g`. In two other runs |z| stayed below 0.1.
+
+Chapter 19 ran three times, and the table has the last run. In the first run the largest |z| was 0.42, for the pilots with parameter expansion, and it came from the run of Stan: with 80,000 draws in both samplers it is 0.01. The saved values of the other chapters are those of one run for each. The fits that are not compared are those of the list for DynamicHMC.jl above.
 
 **Time.** The times are from a MacBook with an Apple A18 Pro and 8 GB of memory, on mains power, with macOS 27.4, Julia 1.13.1, CmdStan 2.40.0 and DynamicHMC.jl 3.6.2. The Stan programs ran on 24 December 2026, DynamicHMC.jl on 24 December (chapter 3) and 25 December (the other chapters). For each fit the four chains run at the same time, and its time is that of the slowest chain, warmup and sampling together, as the median over 3 to 5 seeds. The table adds up those medians over the fits of a chapter. Compiling a model is not included for either of them.
 
