@@ -27,11 +27,10 @@ So the organization has three layers: ARMModeling.jl (datasets, shared functions
 
 The notebooks need Julia 1.11 or later and a [CmdStan](https://mc-stan.org/docs/cmdstan-guide/installation.html) installation (2.40 or later), with the environment variable `CMDSTAN` set to its folder.
 
-1. The project looks for the other two packages in the folders next to it (`[sources]` in its `Project.toml`), so clone all three repositories into `~/.julia/dev`, without `.jl` in the folder names, and install the project's dependencies:
+1. The project looks for its support package in the folder next to it (`[sources]` in its `Project.toml`), so clone both repositories into `~/.julia/dev`, without `.jl` in the folder names, and install the project's dependencies:
 
    ```
    $ cd ~/.julia/dev
-   $ git clone https://github.com/ARMModelingJulia/ARMModeling.jl.git ARMModeling
    $ git clone https://github.com/ARMModelingJulia/ARMCmdStanPlutoSupport.jl.git ARMCmdStanPlutoSupport
    $ git clone https://github.com/ARMModelingJulia/ARMCmdStanPluto.jl.git ARMCmdStanPluto
    $ cd ARMCmdStanPluto
