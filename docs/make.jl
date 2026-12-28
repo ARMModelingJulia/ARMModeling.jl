@@ -16,6 +16,7 @@ makedocs(
         "Results per chapter" => "results.md",
         "Open items per chapter" => "open_items.md",
         "Testing the notebooks" => "testing.md",
+        "Notebook file format" => "notebook_format.md",
         "Acknowledgements" => "acknowledgements.md",
         "References" => "references.md",
         "Functions" => "functions.md",
