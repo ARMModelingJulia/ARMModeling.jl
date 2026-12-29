@@ -4,9 +4,10 @@ The table in [docs/src/results.md](../docs/src/results.md) comes from these file
 
 * `<chapter>.txt`: the CmdStan notebooks against the estimates of the R scripts;
 * `dhmc/<chapter>_cmp.csv`: the DynamicHMC models against Stan;
-* [timings/](timings/README.md): the time of every fit, with Stan and with DynamicHMC.
+* `turing/<chapter>_cmp.csv`: the Turing.jl models against Stan;
+* [timings/](timings/README.md): the time of every fit, with Stan and with the other samplers.
 
-`timing_summary.jl` writes the last three columns of the table.
+`timing_summary.jl` writes the last five columns of the table.
 
 ## The CmdStan notebooks against R
 
@@ -35,3 +36,13 @@ $ julia --project=$HOME/.julia/dev/ARMDHMCPluto compare_dhmc.jl 03
 ```
 
 It needs CmdStan.jl in your default environment.
+
+## Turing.jl against Stan
+
+`compare_turing.jl` does the same for a notebook of [ARMTuringPluto.jl](https://github.com/ARMModelingJulia/ARMTuringPluto.jl), and `turing/<chapter>_cmp.csv` has the same columns, with `turing` in place of `dhmc`. Run on a MacBook with an Apple A18 Pro, macOS 27.4, Julia 1.13.1, Turing.jl 0.49.1 and CmdStan 2.40.0, on 27 and 28 December 2026, without a fixed seed. The values of chapter 19 are those of a third run, because the first had one poor fit of Stan; [docs/src/results.md](../docs/src/results.md) has the details.
+
+```
+$ julia --project=$HOME/.julia/dev/ARMTuringPluto compare_turing.jl 03
+```
+
+It also needs CmdStan.jl in your default environment.

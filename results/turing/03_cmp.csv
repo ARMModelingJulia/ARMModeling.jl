@@ -1,0 +1,21 @@
+model,parameters,mean_turing,mean_stan,sd_turing,sd_stan,z
+kid_score ~ mom_hs,a,77.523,77.505,2.059,2.0092,0.0090471
+kid_score ~ mom_hs,b,11.791,11.82,2.3171,2.2615,-0.012562
+kid_score ~ mom_hs,sigma,19.935,19.926,0.70254,0.69348,0.012193
+kid_score ~ mom_iq,a,25.699,25.906,5.9882,5.9243,-0.034978
+kid_score ~ mom_iq,b,0.61088,0.60895,0.059538,0.058568,0.032875
+kid_score ~ mom_iq,sigma,18.343,18.325,0.62867,0.63776,0.027541
+kid_score ~ mom_hs + mom_iq,a,25.784,25.499,5.9764,5.812,0.048985
+kid_score ~ mom_hs + mom_iq,b_hs,5.9008,5.9563,2.2192,2.1395,-0.025944
+kid_score ~ mom_hs + mom_iq,b_iq,0.56397,0.56638,0.061539,0.060181,-0.040069
+kid_score ~ mom_hs + mom_iq,sigma,18.199,18.189,0.60974,0.63231,0.015695
+kid_score ~ mom_hs + mom_iq,y_new,87.89,87.404,18.175,18.179,0.026722
+kid_score ~ mom_hs * mom_iq,a,-12.02,-12.01,14.116,13.637,-0.0007453
+kid_score ~ mom_hs * mom_iq,b_hs,51.597,51.992,15.723,15.282,-0.025846
+kid_score ~ mom_hs * mom_iq,b_iq,0.97475,0.97519,0.15241,0.14729,-0.0029637
+kid_score ~ mom_hs * mom_iq,b_hs_iq,-0.4882,-0.49252,0.16633,0.16179,0.026746
+kid_score ~ mom_hs * mom_iq,sigma,18.032,18.02,0.64488,0.60986,0.019572
+ppvt ~ hs + afqt,a,25.684,25.793,5.7979,5.8965,-0.018458
+ppvt ~ hs + afqt,b_hs,5.8749,5.9881,2.2424,2.2902,-0.049443
+ppvt ~ hs + afqt,b_iq,0.56526,0.56276,0.059838,0.060771,0.041133
+ppvt ~ hs + afqt,sigma,18.188,18.181,0.61307,0.6022,0.011655
