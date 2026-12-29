@@ -11,29 +11,29 @@ How the projects compare, chapter by chapter:
 | Chapter | R scripts: main differences | Stan vs R: models, max \|z\| | DHMC vs Stan: models, max \|z\| | Turing vs Stan: models, max \|z\| | DHMC (s) | Turing (s) | Stan (s) |
 | :-- | :-- | :-: | :-: | :-: | --: | --: | --: |
 | 2. Concepts and methods from basic probability and statistics | – (section 2.3; the rest is simulated) | – | – | – | – | – | – |
-| 3. Linear regression: the basics | – | 5, 0.05 | 5, 0.08 | 5, 0.05 | 5.78 | – | 12.6 |
-| 4. Linear regression: before and after fitting the model | – | 26, 0.03 | 27, 0.06 | 27, 0.06 | 8.91 | – | 4.4 |
-| 5. Logistic regression | – | 14, 0.15 | 19, 0.07 | 19, 0.06 | 35.3 | – | 27.0 |
-| 6. Generalized linear models | – (sections 6.2, 6.4, 6.7 and 6.8; 6.5 has simulated data) | 5, 0.08 | 6, 0.06 | 6, 0.05 | 7.62 | – | 13.6 |
-| 7. Simulation of probability models and statistical inferences | – | 5, 0.08 | 4, 0.06 | 4, 0.07 | 5.82 | – | 14.3 |
-| 8. Simulation for checking statistical procedures and model fits | – | 5, 0.04 | 5, 0.06 | 5, 0.05 | 1.27 | – | 1.1 |
-| 9. Causal inference using regression on the treatment variable | – | 16, 0.05 | 16, 0.04 | 16, 0.05 | 0.645 | – | 0.531 |
-| 10. Causal inference using more advanced models | – (sections 10.4 to 10.6; 10.3 has simulated data) | 11, 0.09 | 11, 0.08 | 11, 0.06 | 5.11 | – | 5.28 |
+| 3. Linear regression: the basics | – | 5, 0.05 | 5, 0.08 | 5, 0.05 | 5.78 | 6.14 | 12.6 |
+| 4. Linear regression: before and after fitting the model | – | 26, 0.03 | 27, 0.06 | 27, 0.06 | 8.91 | 38.0 | 4.4 |
+| 5. Logistic regression | – | 14, 0.15 | 19, 0.07 | 19, 0.06 | 35.3 | 61.1 | 27.0 |
+| 6. Generalized linear models | – (sections 6.2, 6.4, 6.7 and 6.8; 6.5 has simulated data) | 5, 0.08 | 6, 0.06 | 6, 0.05 | 7.62 | 8.0 | 13.6 |
+| 7. Simulation of probability models and statistical inferences | – | 5, 0.08 | 4, 0.06 | 4, 0.07 | 5.82 | 6.62 | 14.3 |
+| 8. Simulation for checking statistical procedures and model fits | – | 5, 0.04 | 5, 0.06 | 5, 0.05 | 1.27 | 1.74 | 1.1 |
+| 9. Causal inference using regression on the treatment variable | – | 16, 0.05 | 16, 0.04 | 16, 0.05 | 0.645 | 1.65 | 0.531 |
+| 10. Causal inference using more advanced models | – (sections 10.4 to 10.6; 10.3 has simulated data) | 11, 0.09 | 11, 0.08 | 11, 0.06 | 5.11 | 15.0 | 5.28 |
 | 11. Multilevel structures | – (figure 11.5; no models) | – | – | – | – | – | – |
-| 12. Multilevel linear models: the basics | – | 5, 0.12 | 5, 0.05 | 5, 0.05 | 7.63 | – | 3.06 |
-| 13. Varying slopes, non-nested models, and other complexities | the model with uranium: `lmer` stops too early | 4, 0.08 | 6, 0.07 | 6, 0.09 | 112 | – | 104 |
-| 14. Multilevel logistic regression | – (section 14.1) | 2, 0.14 | 2, 0.07 | 2, 0.06 | 110 | – | 153 |
-| 16. Multilevel modeling in Bugs and R: the basics | – | 5, 0.05 | 10, 0.07 | 10, 0.08 | 37.7 | – | 17.8 |
-| 17. Multilevel linear and generalized linear models in Bugs and R | – (sections 17.1 to 17.4; 17.5 and 17.6 have simulated data) | 10, 0.12 | 13, 0.14 | 13, 0.11 | 655 | – | 562 |
-| 18. Likelihood and Bayesian inference and computation | – (sections 18.3 to 18.5; 18.7 has simulated data) | 4, 0.05 | 5, 0.07 | 5, 0.07 | 68.4 | – | 41.0 |
-| 19. Debugging and speeding convergence | – (sections 19.3 to 19.5; the item response model has simulated data) | 4, 0.05 | 13, 0.10 | 13, 0.38 | 212 | – | 198 |
-| 20. Sample size and power calculations | – (section 20.5) | 2, 0.02 | 2, 0.07 | 2, 0.06 | 65.9 | – | 9.16 |
-| 21. Understanding and summarizing the fitted models | – (section 21.7; the other scripts need fitted models that are not in the scripts) | 5, 0.06 | 6, 0.07 | 6, 0.10 | 48.0 | – | 19.3 |
-| 22. Analysis of variance | – | 1, 0.00 | 1, 0.04 | 1, 0.04 | 4.46 | – | 0.764 |
-| 23. Causal inference using multilevel models | – (sections 23.1 and 23.4; 23.3 has simulated data) | 6, 0.12 | 6, 0.13 | 6, 0.09 | 165 | – | 52.0 |
-| 24. Model checking and comparison | – (the logistic model) | 1, 0.12 | 4, 0.07 | 4, 0.08 | 14.5 | – | 11.1 |
-| 25. Missing-data imputation | – (section 25.4) | 3, 0.21 | 3, 0.05 | 3, 0.04 | 1.71 | – | 1.32 |
-| **Total** | | 139 | 169 | 169 | 1572 | – | 1251 |
+| 12. Multilevel linear models: the basics | – | 5, 0.12 | 5, 0.05 | 5, 0.05 | 7.63 | 7.15 | 3.06 |
+| 13. Varying slopes, non-nested models, and other complexities | the model with uranium: `lmer` stops too early | 4, 0.08 | 6, 0.07 | 6, 0.09 | 112 | 139 | 104 |
+| 14. Multilevel logistic regression | – (section 14.1) | 2, 0.14 | 2, 0.07 | 2, 0.06 | 110 | 104 | 153 |
+| 16. Multilevel modeling in Bugs and R: the basics | – | 5, 0.05 | 10, 0.07 | 10, 0.08 | 37.7 | 31.1 | 17.8 |
+| 17. Multilevel linear and generalized linear models in Bugs and R | – (sections 17.1 to 17.4; 17.5 and 17.6 have simulated data) | 10, 0.12 | 13, 0.14 | 13, 0.11 | 655 | 763 | 562 |
+| 18. Likelihood and Bayesian inference and computation | – (sections 18.3 to 18.5; 18.7 has simulated data) | 4, 0.05 | 5, 0.07 | 5, 0.07 | 68.4 | 93.4 | 41.0 |
+| 19. Debugging and speeding convergence | – (sections 19.3 to 19.5; the item response model has simulated data) | 4, 0.05 | 13, 0.10 | 13, 0.38 | 212 | 161 | 198 |
+| 20. Sample size and power calculations | – (section 20.5) | 2, 0.02 | 2, 0.07 | 2, 0.06 | 65.9 | 20.9 | 9.16 |
+| 21. Understanding and summarizing the fitted models | – (section 21.7; the other scripts need fitted models that are not in the scripts) | 5, 0.06 | 6, 0.07 | 6, 0.10 | 48.0 | 28.7 | 19.3 |
+| 22. Analysis of variance | – | 1, 0.00 | 1, 0.04 | 1, 0.04 | 4.46 | 2.01 | 0.764 |
+| 23. Causal inference using multilevel models | – (sections 23.1 and 23.4; 23.3 has simulated data) | 6, 0.12 | 6, 0.13 | 6, 0.09 | 165 | 48.5 | 52.0 |
+| 24. Model checking and comparison | – (the logistic model) | 1, 0.12 | 4, 0.07 | 4, 0.08 | 14.5 | 15.7 | 11.1 |
+| 25. Missing-data imputation | – (section 25.4) | 3, 0.21 | 3, 0.05 | 3, 0.04 | 1.71 | 6.13 | 1.32 |
+| **Total** | | 139 | 169 | 169 | 1572 | 1558 | 1251 |
 
 Chapters 2 and 11 have no Stan models, and chapter 15 has no R scripts, and so no notebook. All notebooks run without an error, with Stan, DynamicHMC.jl and Turing.jl.
 
@@ -68,11 +68,13 @@ For the two instrumental variables models of section 10.6 and the two of section
 
 Chapter 19 ran three times, and the table has the last run. In the first run the largest |z| was 0.42, for the pilots with parameter expansion, and it came from the run of Stan: with 80,000 draws in both samplers it is 0.01. The saved values of the other chapters are those of one run for each. The fits that are not compared are those of the list for DynamicHMC.jl above.
 
-**Time.** The times are from a MacBook with an Apple A18 Pro and 8 GB of memory, on mains power, with macOS 27.4, Julia 1.13.1, CmdStan 2.40.0 and DynamicHMC.jl 3.6.2. The Stan programs ran on 24 December 2026, DynamicHMC.jl on 24 December (chapter 3) and 25 December (the other chapters). For each fit the four chains run at the same time, and its time is that of the slowest chain, warmup and sampling together, as the median over 3 to 5 seeds. The table adds up those medians over the fits of a chapter. Compiling a model is not included for either of them.
+**Time.** The times are from a MacBook with an Apple A18 Pro and 8 GB of memory, on mains power, with macOS 27.4, Julia 1.13.1, CmdStan 2.40.0, DynamicHMC.jl 3.6.2 and Turing.jl 0.49.1. The Stan programs ran on 24 December 2026, DynamicHMC.jl on 24 December (chapter 3) and 25 December (the other chapters), and Turing.jl on 28 December. For each fit the four chains run at the same time, and its time is that of the slowest chain, warmup and sampling together, as the median over 3 to 5 seeds. The table adds up those medians over the fits of a chapter. Compiling a model is not included for any of them. In the Turing notebooks the chains run one after another, so a fit takes longer there than its time in the table.
 
-* The totals are of the same order: 1572 seconds for DynamicHMC.jl and 1251 for Stan. A few slow models decide them. Stan is faster on most of the models with varying slopes (chapters 13, 17, 21 and 23), and DynamicHMC.jl on several multilevel logistic regressions with the election data (chapters 14, 17 and 19).
+* The totals are of the same order: 1572 seconds for DynamicHMC.jl, 1558 for Turing.jl and 1251 for Stan. A few slow models decide them. Stan is faster on most of the models with varying slopes (chapters 13, 17, 21 and 23), and DynamicHMC.jl on several multilevel logistic regressions with the election data (chapters 14, 17 and 19).
 * The time says nothing about the number of effective draws. In effective draws per second, DynamicHMC.jl is ahead in 57 of the 183 fits that can be compared, and the median is 0.66 times that of Stan. It is less than half of Stan's in 82 fits, within a factor of two in 88, and more than twice Stan's in 13. The extremes are 0.14 (`fit_fake` in chapter 20) and 3.3 (`fit_light` in chapter 8).
-* Left out of that comparison are five fits that did not converge: `quick` and `start` in chapter 16, which are too short on purpose, and `fit_redundant`, `fit_pilots_redundant` and `fit_pilots_expanded` in chapter 19.
+* Turing.jl has a lower total than Stan in six chapters (3, 6, 7, 14, 19 and 23) and a higher one in the other fifteen. Two fits of chapter 17, `fit_latent` and `fit_robit`, take 538 of its 1558 seconds. The largest ratio to Stan is in chapter 4, with 38.0 seconds against 4.4.
+* In effective draws per second, Turing.jl is ahead of Stan in 47 of the same 183 fits, and the median is 0.44 times that of Stan. It is less than half of Stan's in 100 fits, within a factor of two in 71, and more than twice Stan's in 12. The extremes are 0.043 (`partyid_fits_8` in chapter 4) and 3.8 (`fit_votes` in chapter 17). Compared with DynamicHMC.jl, Turing.jl is ahead in 53 fits, and the median is 0.81.
+* Left out of these comparisons are five fits that did not converge: `quick` and `start` in chapter 16, which are too short on purpose, and `fit_redundant`, `fit_pilots_redundant` and `fit_pilots_expanded` in chapter 19.
 * Many of the fits take less than 0.1 seconds, so small differences between those are noise.
 
 The times and effective sample sizes of every fit are in [results/timings/table.md](https://github.com/ARMModelingJulia/ARMModeling.jl/blob/main/results/timings/table.md), and [results/README.md](https://github.com/ARMModelingJulia/ARMModeling.jl/blob/main/results/README.md) describes the scripts that make them.
