@@ -1,6 +1,6 @@
-# Timing rerun of 29 December 2026, compared with the earlier timings
+# Timing rerun
 
-All fits of the three samplers were timed again on Rob-Neo, because the disk may have been nearly full in the earlier runs. This page is only for comparison: `results/timings/`, `table.md` and the results page of the documentation still have the earlier numbers.
+On 29 December 2026 all fits of the three samplers were timed again on the same machine, a MacBook with an Apple A18 Pro and 8 GB of memory, because the disk may have been nearly full in the earlier runs. This page compares the new timings with the earlier ones. The times in [Results per chapter](@ref) and in [results/timings/table.md](https://github.com/ARMModelingJulia/ARMModeling.jl/blob/main/results/timings/table.md) are still those of the earlier runs.
 
 ## Summary
 
@@ -9,9 +9,10 @@ All fits of the three samplers were timed again on Rob-Neo, because the disk may
 * The sampling work is the same. With the same seed, the leapfrog steps, the smallest ESS and R_hat are equal in both runs for all DHMC and Turing runs and for 823 of the 828 CmdStan runs. The other five are the runs of `fit_fake` in chapter 16.
 * The runs can't show that disk space was the cause. The load of the machine was also lower this time, and the free space during the earlier runs was not recorded. The part of a CmdStan call outside the chains, which includes writing the data and the draws, changed little: 41 s before and 38 s now, over all runs together.
 
-## Points to check before merging
+## Remarks
 
-* **Build times of the Stan programs: don't use the new ones.** The 95 builds took 2314 s, against 361 s before (median 24.1 s and 3.7 s). The dependency files of the CmdStan installation refer to `/Applications/Xcode-beta.app`, which is no longer there, so `make` compiles the precompiled header and `main_threads.o` again for every model. This is not part of the sampling times. CmdStan was rebuilt with the new Xcode on 30 December 2026. The three programs of chapter 3 then took 2.6 to 3.0 s to build, against about 24 s in this rerun, and gave the same draws in the same time.
+* **Building the Stan programs** was slow during the rerun: 2314 s for the 95 programs, against 361 s before (median 24.1 s and 3.7 s). This has been fixed. The dependency files of the CmdStan installation referred to an Xcode that had since been removed, so `make` compiled the precompiled header again for every model. CmdStan was rebuilt with the new Xcode (27.3) on 30 December 2026. The three programs of chapter 3 then took 2.6 to 3.0 s to build.
+* **The fix made no real difference to the timings.** Build times are not part of the sampling times. Chapter 3 was timed again after the rebuild: all 21 runs gave the same smallest ESS, R_hat and number of leapfrog steps, and the slowest chains took 40.2 s in total, against 40.7 s in the rerun. The other chapters were not repeated.
 * **Turing, chapter 18** is 8% slower than before. `fit_1`, `fit_2` and `fit_cens` took 22 to 33% longer with every seed, although the load was lower. The cause is not known.
 * **Turing, chapter 4**: `partyid_fits_8` took 3.8 s against 2.4 s, with a load above 14 before two of its three runs.
 * **Turing, chapter 9** is 21% slower, but that is 0.3 s in total.
@@ -20,6 +21,15 @@ All fits of the three samplers were timed again on Rob-Neo, because the disk may
 
 * One sampler and one chapter at a time: CmdStan, then DHMC, then Turing. Before each chapter the script waited 30 seconds, and then up to 10 minutes for a load below 3.
 * The scripts, settings and seeds are those of the earlier runs: Turing with `JULIA_NUM_GC_THREADS=1`, DHMC with the default. Julia 1.13.1, CmdStan 2.40.0, CmdStan.jl 7.0.3, DynamicHMC 3.6.2, Turing 0.49.1, macOS 27.4, on mains power.
+* CmdStan was built with these settings in `make/local`, before and after the rebuild:
+
+  | Setting | Meaning |
+  |:--|:--|
+  | `CXX=clang++` | the C++ compiler, here Apple clang 21.0.0 |
+  | `STAN_THREADS=true` | threading, so that the four chains run in one process |
+  | `STANCFLAGS+= --warn-pedantic` | more warnings when a Stan program is translated; no effect on the speed |
+
+  The other options in that file are not set: `STAN_MPI`, `STAN_OPENCL`, `STAN_CPP_OPTIMS`, `STAN_NO_RANGE_CHECKS` and extra `CXXFLAGS`. So the models have the default optimization (`-O3`) and keep their range checks.
 * 270 to 274 GB of disk space was free. The Mac used 3.1 to 3.8 GB of swap, measured after each chapter.
 * The earlier runs are from 24 December (CmdStan), 24 and 25 December (DHMC) and 28 December (Turing). In between, the notebooks were saved in a newer Pluto format.
 
@@ -275,4 +285,4 @@ Time of the slowest chain, and the smallest bulk ESS divided by that time; media
 | 25 | `fit_sign` | 0.4 | 0.364 | 14613 | 15941 | 0.833 | 0.745 | 7000 | 7817 | 2.32 | 2.12 | 2540 | 2770 |
 | 25 | `fit_ifpos` | 0.455 | 0.414 | 15132 | 17548 | 0.429 | 0.376 | 15460 | 16670 | 1.53 | 1.54 | 4793 | 4738 |
 
-The files with every run are in this folder: `*_runs.csv` and `*_builds.csv` for CmdStan, `dhmc/` and `turing/`. The columns are described in [the README of the earlier timings](../timings/README.md).
+The files with every run are in [results/timings_rerun](https://github.com/ARMModelingJulia/ARMModeling.jl/tree/main/results/timings_rerun): `*_runs.csv` and `*_builds.csv` for CmdStan, and the folders `dhmc` and `turing`. [The README of the earlier timings](https://github.com/ARMModelingJulia/ARMModeling.jl/blob/main/results/timings/README.md) describes the columns.
