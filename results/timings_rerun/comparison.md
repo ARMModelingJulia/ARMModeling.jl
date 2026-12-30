@@ -5,7 +5,7 @@ All fits of the three samplers were timed again on Rob-Neo, because the disk may
 ## Summary
 
 * Total time of the slowest chains, over the same 188 fits: CmdStan 1251 s before and 1147 s now (−8%), DHMC 1572 s and 1466 s (−7%), Turing 1558 s and 1531 s (−2%).
-* The order of the samplers in the total stays the same: CmdStan, DHMC, Turing. Of the 66 fits that took all three samplers at least 1 second, 4 have another fastest sampler: `fit_hs_iq` and `fit_inter` (chapter 3), `fit_1` (chapter 16) and `fit_robit` (chapter 17).
+* CmdStan is still the fastest in total. DHMC and Turing change places, but they were almost equal before (1572 s and 1558 s) and are close now (1466 s and 1531 s). Of the 66 fits that took all three samplers at least 1 second, 4 have another fastest sampler: `fit_hs_iq` and `fit_inter` (chapter 3), `fit_1` (chapter 16) and `fit_robit` (chapter 17).
 * The sampling work is the same. With the same seed, the leapfrog steps, the smallest ESS and R_hat are equal in both runs for all DHMC and Turing runs and for 823 of the 828 CmdStan runs. The other five are the runs of `fit_fake` in chapter 16.
 * The runs can't show that disk space was the cause. The load of the machine was also lower this time, and the free space during the earlier runs was not recorded. The part of a CmdStan call outside the chains, which includes writing the data and the draws, changed little: 41 s before and 38 s now, over all runs together.
 
