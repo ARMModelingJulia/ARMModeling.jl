@@ -12,21 +12,21 @@
 
 The [ARMModelingJulia](https://github.com/ARMModelingJulia) organization translates those examples to Julia, chapter by chapter, in [Pluto](https://plutojl.org) notebooks.
 
-ARMModeling.jl is the shared base: it holds the ARM datasets (`arm_datadir`) and the functions all three notebook projects use. Each project's support package re-exports it and adds only the code for its own sampler.
+ARMModeling.jl is the shared base: it holds the ARM datasets (`arm_datadir`) and the functions all three notebook projects use. The code for each sampler is a package extension, which Julia loads when a notebook loads the sampler's packages.
 
 ## The projects
 
-| Project | Sampler | Support package |
+| Project | Sampler | Loaded with |
 |:--|:--|:--|
-| [ARMCmdStanPluto.jl](https://github.com/ARMModelingJulia/ARMCmdStanPluto.jl) | [CmdStan.jl](https://github.com/StanJulia/CmdStan.jl) | [ARMCmdStanPlutoSupport.jl](https://github.com/ARMModelingJulia/ARMCmdStanPlutoSupport.jl) |
-| [ARMDHMCPluto.jl](https://github.com/ARMModelingJulia/ARMDHMCPluto.jl) | [DynamicHMC.jl](https://github.com/tpapp/DynamicHMC.jl) | [ARMDHMCPlutoSupport.jl](https://github.com/ARMModelingJulia/ARMDHMCPlutoSupport.jl) |
-| [ARMTuringPluto.jl](https://github.com/ARMModelingJulia/ARMTuringPluto.jl) | [Turing.jl](https://github.com/TuringLang/Turing.jl) | [ARMTuringPlutoSupport.jl](https://github.com/ARMModelingJulia/ARMTuringPlutoSupport.jl) |
+| [ARMCmdStanPluto.jl](https://github.com/ARMModelingJulia/ARMCmdStanPluto.jl) | [CmdStan.jl](https://github.com/StanJulia/CmdStan.jl) | `using ARMModeling, CmdStan` |
+| [ARMDHMCPluto.jl](https://github.com/ARMModelingJulia/ARMDHMCPluto.jl) | [DynamicHMC.jl](https://github.com/tpapp/DynamicHMC.jl) | `using ARMModeling, DynamicHMC, TransformVariables` |
+| [ARMTuringPluto.jl](https://github.com/ARMModelingJulia/ARMTuringPluto.jl) | [Turing.jl](https://github.com/TuringLang/Turing.jl) | `using ARMModeling, Turing, MCMCChains` |
 
 The CmdStan project covers chapters 2 to 14 and 16 to 25, not all of them completely; chapter 15 has no R scripts. The DynamicHMC project has the same chapters except 2 and 11, which have no Stan models; the Turing project has them all.
 
 ## Running the notebooks
 
-Install a notebook project, not this package: the project brings in its support package and ARMModeling.jl. The [ARMCmdStanPluto.jl README](https://github.com/ARMModelingJulia/ARMCmdStanPluto.jl#usage), the [ARMDHMCPluto.jl README](https://github.com/ARMModelingJulia/ARMDHMCPluto.jl#usage) and the [ARMTuringPluto.jl README](https://github.com/ARMModelingJulia/ARMTuringPluto.jl#usage) show the steps.
+Install a notebook project, not this package: the project brings in ARMModeling.jl and the packages of its sampler. The [ARMCmdStanPluto.jl README](https://github.com/ARMModelingJulia/ARMCmdStanPluto.jl#usage), the [ARMDHMCPluto.jl README](https://github.com/ARMModelingJulia/ARMDHMCPluto.jl#usage) and the [ARMTuringPluto.jl README](https://github.com/ARMModelingJulia/ARMTuringPluto.jl#usage) show the steps.
 
 ## Using ARMModeling.jl on its own
 
@@ -48,7 +48,7 @@ The code for a sampler loads with its packages:
 
 [Using a sampler](https://armmodelingjulia.github.io/ARMModeling.jl/dev/samplers/) has an example of each. `trankplot` and `plot_chains` need Makie or CairoMakie.
 
-From version 0.2 on, this package has the code of the three support packages itself. The notebooks still load the support packages, until they are switched.
+The extensions came with version 0.2. They replace the packages ARMCmdStanPlutoSupport.jl, ARMDHMCPlutoSupport.jl and ARMTuringPlutoSupport.jl, which the notebooks no longer use.
 
 ## Documentation
 
@@ -61,7 +61,7 @@ The [documentation](https://armmodelingjulia.github.io/ARMModeling.jl/dev/) has 
 * [Acknowledgements](https://armmodelingjulia.github.io/ARMModeling.jl/dev/acknowledgements/) and [References](https://armmodelingjulia.github.io/ARMModeling.jl/dev/references/);
 * [Functions](https://armmodelingjulia.github.io/ARMModeling.jl/dev/functions/): the docstrings.
 
-[data/README.md](data/README.md) lists the datasets. The support packages have their own documentation: [ARMCmdStanPlutoSupport.jl](https://armmodelingjulia.github.io/ARMCmdStanPlutoSupport.jl/dev/) and [ARMDHMCPlutoSupport.jl](https://armmodelingjulia.github.io/ARMDHMCPlutoSupport.jl/dev/).
+[data/README.md](data/README.md) lists the datasets.
 
 The packages follow the [Guidelines for a book suite](https://statisticalrethinkingjulia.github.io/StatisticalRethinking.jl/dev/guidelines/) of StatisticalRethinking.jl.
 

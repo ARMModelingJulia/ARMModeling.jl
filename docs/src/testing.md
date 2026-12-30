@@ -60,9 +60,9 @@ end
 
 The project's *Notebooks* workflow runs the same script every Sunday, and can be started by hand from the project's [Actions page](https://github.com/ARMModelingJulia/ARMCmdStanPluto.jl/actions).
 
-## Tests of the packages
+## Tests of the package
 
-ARMModeling.jl and ARMCmdStanPlutoSupport.jl have their own tests, of their functions. Run them from the package's folder:
+ARMModeling.jl has its own tests, of its functions and its sampler extensions. Run them from the package's folder:
 
 ```
 $ cd ~/.julia/dev/ARMModeling

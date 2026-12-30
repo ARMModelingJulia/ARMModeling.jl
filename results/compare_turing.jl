@@ -7,7 +7,7 @@
 
 ENV["ARM_STAN"] = "true"
 
-using ARMTuringPlutoSupport, REPL      # CSV.jl and DataFrames.jl come with the first
+using ARMModeling, Turing, MCMCChains, REPL      # CSV.jl and DataFrames.jl come with the first
 
 const CHAPTER = ARGS[1]
 const FOLDER = joinpath(dirname(Base.active_project()), "notebooks", "ARM")
