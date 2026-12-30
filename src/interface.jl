@@ -1,7 +1,6 @@
-# Generic functions that the notebooks of all three projects call. Their methods
-# for CmdStan.jl results are in the CmdStanExt extension (`using CmdStan`); the
-# support packages add methods for their own sampler's results, e.g.
-# `posterior_df(::DHMCResult)` or `posterior_df(::Chains)`.
+# Generic functions that the notebooks of all three projects call. Their methods are in the
+# extension of each sampler: CmdStanExt (`using CmdStan`), DynamicHMCExt (`using DynamicHMC`)
+# and TuringExt (`using Turing, MCMCChains`).
 
 """
     posterior_df(result) -> DataFrame
@@ -12,7 +11,8 @@ plotting functions work on this layout.
 
 Methods:
 * `StanResult`, `QuapResult`: the CmdStanExt extension (`using CmdStan`).
-* DynamicHMC and Turing results: their support packages, which are planned.
+* `DHMCResult`: the DynamicHMCExt extension (`using DynamicHMC`).
+* `Chains`: the TuringExt extension (`using Turing, MCMCChains`).
 """
 function posterior_df end
 
@@ -36,9 +36,7 @@ A quadratic approximation as a Distributions.jl distribution: `Normal` for a
 model with one parameter, otherwise `MvNormal` over the parameters of `q` (in
 the order of `q`'s names).
 
-Methods:
-* `QuapResult`: the CmdStanExt extension (`using CmdStan`).
-* The DynamicHMC and Turing quadratic approximations: their support packages.
+Defined for a `QuapResult` by the CmdStanExt extension: needs `using CmdStan`.
 
 ### Example
 ```julia
@@ -48,15 +46,25 @@ lines!(x, pdf.(distr(q), x))
 """
 function distr end
 
-const CMDSTAN_FUNCTIONS = (:posterior_df, :fit_summary, :distr)
+# The functions whose methods are in an extension, with the packages that load it
+const EXTENSION_FUNCTIONS = (
+    CmdStanExt = ("CmdStan.jl", "using CmdStan",
+        (:posterior_df, :fit_summary, :distr, :loglik, :compare_with_stan, :cmdstan_info)),
+    DynamicHMCExt = ("DynamicHMC.jl", "using DynamicHMC",
+        (:posterior_df, :loglik, :dhmc_sample, :draws_array, :dhmc_summary, :tree_summary,
+         :OrderedVector, :as_interval)),
+    TuringExt = ("Turing.jl", "using Turing, MCMCChains",
+        (:posterior_df, :loglik, :turing_sample, :draws_array, :turing_summary,
+         :sampler_summary, :turing_elapsed)),
+)
 
-# A MethodError for a CmdStan.jl result says to load CmdStan.jl.
-function cmdstan_error_hint(io, exc, argtypes, kwargs)
+# A MethodError for a function of an extension that isn't loaded says how to load it.
+function extension_error_hint(io, exc, argtypes, kwargs)
     f = exc.f
-    if f isa Function && nameof(f) in CMDSTAN_FUNCTIONS && parentmodule(f) === (@__MODULE__) &&
-            Base.get_extension((@__MODULE__), :CmdStanExt) === nothing
-        print(io, "\n$(nameof(f)) has methods for CmdStan.jl results once CmdStan.jl ",
-            "is loaded: run `using CmdStan` first.")
+    f isa Function && parentmodule(f) === (@__MODULE__) || return
+    for (ext, (package, load, functions)) in pairs(EXTENSION_FUNCTIONS)
+        nameof(f) in functions && Base.get_extension((@__MODULE__), ext) === nothing || continue
+        print(io, "\n$(nameof(f)) has methods for $package once it is loaded: run `$load` first.")
     end
 end
 

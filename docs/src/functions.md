@@ -1,6 +1,6 @@
 # Functions
 
-The datasets and shared functions of ARMModeling.jl. The support packages re-export them.
+The datasets and shared functions of ARMModeling.jl. The functions for a sampler load with its package; see [Using a sampler](@ref).
 
 ```@docs
 ARMModeling
@@ -14,7 +14,7 @@ arm_datadir
 
 ## Posteriors and summaries
 
-The methods for CmdStan.jl results are loaded with `using CmdStan`.
+`posterior_df`, `fit_summary`, `distr` and `loglik` need the package of the sampler.
 
 ```@docs
 posterior_df
@@ -28,6 +28,41 @@ minnesota_radon
 link
 scale_df_cols!
 jitter
+```
+
+## CmdStan.jl
+
+These need `using CmdStan`.
+
+```@docs
+compare_with_stan
+cmdstan_info
+```
+
+## DynamicHMC.jl
+
+These need `using DynamicHMC`.
+
+```@docs
+dhmc_sample
+DHMCResult
+dhmc_summary
+draws_array
+tree_summary
+dhmc_elapsed
+OrderedVector
+as_interval
+```
+
+## Turing.jl
+
+These need `using Turing, MCMCChains`. [`draws_array`](@ref) also works on `Chains`.
+
+```@docs
+turing_sample
+turing_summary
+sampler_summary
+turing_elapsed
 ```
 
 ## Log probabilities and model comparison

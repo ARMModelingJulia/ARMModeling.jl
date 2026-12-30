@@ -40,12 +40,21 @@ using ARMModeling
 kidiq = CSV.read(arm_datadir("KidIQ", "kidiq.csv"), DataFrame)
 ```
 
-`posterior_df`, `fit_summary`, `distr` and `loglik` have methods for CmdStan.jl results once CmdStan.jl is loaded; `trankplot` and `plot_chains` need Makie or CairoMakie.
+The code for a sampler loads with its packages:
+
+* `using ARMModeling, CmdStan`
+* `using ARMModeling, DynamicHMC, TransformVariables`
+* `using ARMModeling, Turing, MCMCChains`
+
+[Using a sampler](https://armmodelingjulia.github.io/ARMModeling.jl/dev/samplers/) has an example of each. `trankplot` and `plot_chains` need Makie or CairoMakie.
+
+From version 0.2 on, this package has the code of the three support packages itself. The notebooks still load the support packages, until they are switched.
 
 ## Documentation
 
 The [documentation](https://armmodelingjulia.github.io/ARMModeling.jl/dev/) has these pages:
 
+* [Using a sampler](https://armmodelingjulia.github.io/ARMModeling.jl/dev/samplers/): CmdStan.jl, DynamicHMC.jl and Turing.jl with ARMModeling.jl;
 * [Results per chapter](https://armmodelingjulia.github.io/ARMModeling.jl/dev/results/): the CmdStan notebooks against the book's R scripts, DynamicHMC against Stan, and the sampling times;
 * [Open items per chapter](https://armmodelingjulia.github.io/ARMModeling.jl/dev/open_items/): what is missing, and what differs from the book;
 * [Testing the notebooks](https://armmodelingjulia.github.io/ARMModeling.jl/dev/testing/);
