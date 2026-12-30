@@ -11,7 +11,7 @@ All fits of the three samplers were timed again on Rob-Neo, because the disk may
 
 ## Points to check before merging
 
-* **Build times of the Stan programs: don't use the new ones.** The 95 builds took 2314 s, against 361 s before (median 24.1 s and 3.7 s). The dependency files of the CmdStan installation refer to `/Applications/Xcode-beta.app`, which is no longer there, so `make` compiles the precompiled header and `main_threads.o` again for every model. This is not part of the sampling times.
+* **Build times of the Stan programs: don't use the new ones.** The 95 builds took 2314 s, against 361 s before (median 24.1 s and 3.7 s). The dependency files of the CmdStan installation refer to `/Applications/Xcode-beta.app`, which is no longer there, so `make` compiles the precompiled header and `main_threads.o` again for every model. This is not part of the sampling times. CmdStan was rebuilt with the new Xcode on 30 December 2026. The three programs of chapter 3 then took 2.6 to 3.0 s to build, against about 24 s in this rerun, and gave the same draws in the same time.
 * **Turing, chapter 18** is 8% slower than before. `fit_1`, `fit_2` and `fit_cens` took 22 to 33% longer with every seed, although the load was lower. The cause is not known.
 * **Turing, chapter 4**: `partyid_fits_8` took 3.8 s against 2.4 s, with a load above 14 before two of its three runs.
 * **Turing, chapter 9** is 21% slower, but that is 0.3 s in total.
