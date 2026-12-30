@@ -1,0 +1,4 @@
+chapter,line,fit,model,seed,chains,num_samples,n_parameters,compile_s,wall_s,total_max_s,total_sum_s,ess_bulk_min,ess_bulk_median,slowest_parameter,rhat_max,divergent,max_treedepth,leapfrog_steps,load_before
+22,192,fit_anova,anova_model,1,4,1000,88,6.81,2.004,1.937,7.574,1690.8,9074.2,sigma_a,1.00562,0,0,62968,2.22
+22,192,fit_anova,anova_model,2,4,1000,88,6.81,2.03,1.976,7.604,1425.5,8836.2,sigma_a,1.0048,0,0,60016,2.36
+22,192,fit_anova,anova_model,3,4,1000,88,6.81,1.987,1.909,7.522,1320.8,9436.9,sigma_a,1.00481,0,0,60584,2.36

@@ -8,6 +8,8 @@
 # in timing.jl. The first run of a model compiles its Julia code; it is timed separately. Every
 # run is then repeated with other seeds, and a line is written for each. The notebook file
 # itself is only read.
+#
+# The files go to timings/dhmc/, or to the folder in the environment variable ARM_TIMINGS.
 
 # In a module, so that the names do not clash with those of the notebook
 module TimingDHMC
@@ -21,7 +23,7 @@ const FOLDER = joinpath(dirname(Base.active_project()), "notebooks", "ARM")
 const NOTEBOOK = joinpath(FOLDER,
     only(filter(f -> startswith(f, CHAPTER * "-") && endswith(f, ".jl"), readdir(FOLDER))))
 const SOURCE = readlines(NOTEBOOK)
-const OUT = joinpath(@__DIR__, "timings", "dhmc")
+const OUT = get(ENV, "ARM_TIMINGS", joinpath(@__DIR__, "timings", "dhmc"))
 const SHORT_RUN = 2.0             # seconds; shorter runs are repeated more often
 const REPEATS = (short = 5, long = 3)
 

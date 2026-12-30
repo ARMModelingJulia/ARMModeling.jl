@@ -6,6 +6,8 @@
 # in place of those of CmdStan.jl. `StanModel` always builds the executable, and times it.
 # `stan` repeats every `Sample` run with the seeds 1, 2, ... and writes a line for each run.
 # The notebook file itself is only read.
+#
+# The files go to timings/, or to the folder in the environment variable ARM_TIMINGS.
 
 # In a module, so that the names do not clash with those of the notebook
 module Timing
@@ -19,7 +21,7 @@ const FOLDER = joinpath(dirname(Base.active_project()), "notebooks", "ARM")
 const NOTEBOOK = joinpath(FOLDER,
     only(filter(f -> startswith(f, CHAPTER * "-") && endswith(f, ".jl"), readdir(FOLDER))))
 const SOURCE = readlines(NOTEBOOK)
-const OUT = joinpath(@__DIR__, "timings")
+const OUT = get(ENV, "ARM_TIMINGS", joinpath(@__DIR__, "timings"))
 const SHORT_RUN = 2.0             # seconds; shorter runs are repeated more often
 const REPEATS = (short = 5, long = 3)
 

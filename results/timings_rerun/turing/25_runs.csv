@@ -1,0 +1,14 @@
+chapter,line,fit,model,seed,chains,num_samples,n_parameters,compile_s,wall_s,total_max_s,total_sum_s,ess_bulk_min,ess_bulk_median,slowest_parameter,rhat_max,divergent,max_treedepth,leapfrog_steps,load_before
+25,234,fit_earnings,earnings_model,1,4,1000,12,5.46,1.982,1.964,7.531,7337.1,9310.9,sigma,1.00245,0,0,27292,1.99
+25,234,fit_earnings,earnings_model,2,4,1000,12,5.46,1.921,1.903,7.43,7839.1,8695.8,theta.9,1.0024,0,0,27012,1.91
+25,234,fit_earnings,earnings_model,3,4,1000,12,5.46,2.622,2.605,8.233,7042.2,7827.9,theta.8,1.00312,0,0,41100,1.91
+25,234,fit_earnings,earnings_model,4,4,1000,12,5.46,1.977,1.958,7.638,7431.8,8039.9,theta.2,1.0027,0,0,26692,2.0
+25,234,fit_earnings,earnings_model,5,4,1000,12,5.46,2.158,2.14,7.949,7070.3,8574.9,sigma,1.00239,0,0,29712,2.0
+25,350,fit_sign,sign_model,1,4,1000,9,1.73,2.273,2.21,8.715,6236.3,7071.8,b.1,1.00313,0,0,27396,1.93
+25,350,fit_sign,sign_model,2,4,1000,9,1.73,2.128,2.111,8.229,5595.4,7055.3,b.5,1.00257,0,0,27012,1.94
+25,350,fit_sign,sign_model,3,4,1000,9,1.73,2.141,2.125,8.206,5885.2,6527.8,b.5,1.0015,0,0,27464,1.94
+25,368,fit_ifpos,earnings_model,1,4,1000,10,5.46,1.482,1.465,5.726,6649.1,8211.2,theta.3,1.00284,0,0,27020,1.86
+25,368,fit_ifpos,earnings_model,2,4,1000,10,5.46,1.519,1.5,5.811,7107.6,7814.4,theta.1,1.00187,0,0,26564,1.86
+25,368,fit_ifpos,earnings_model,3,4,1000,10,5.46,1.555,1.539,5.944,7561.2,7931.0,alpha,1.00401,0,0,26364,1.86
+25,368,fit_ifpos,earnings_model,4,4,1000,10,5.46,1.559,1.536,6.078,8101.6,9034.0,alpha,1.00502,0,0,26852,2.27
+25,368,fit_ifpos,earnings_model,5,4,1000,10,5.46,1.913,1.897,6.329,5545.3,6192.0,theta.5,1.0035,0,0,36080,2.27
