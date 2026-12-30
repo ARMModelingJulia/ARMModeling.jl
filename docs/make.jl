@@ -14,6 +14,7 @@ makedocs(
     pages = [
         "Home" => "index.md",
         "Results per chapter" => "results.md",
+        "Timing rerun" => "timing_rerun.md",
         "Open items per chapter" => "open_items.md",
         "Testing the notebooks" => "testing.md",
         "Notebook file format" => "notebook_format.md",

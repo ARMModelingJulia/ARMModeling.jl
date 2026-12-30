@@ -1,0 +1,10 @@
+chapter,model,line,build_s
+16,radon_1,112,24.08
+16,pooled,264,22.86
+16,unpooled,291,22.73
+16,matrix,328,22.74
+16,radon_2,378,23.32
+16,radon_3,472,23.64
+16,floor_sd,518,23.39
+16,county_sd,560,23.78
+16,t_errors,614,23.53
