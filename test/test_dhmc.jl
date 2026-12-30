@@ -143,8 +143,18 @@ loglik_terms(m::TestModel, θ) = logpdf.(Normal(θ.mu, θ.sigma), m.y)
         rr = posterior_df(dhmc_sample(f, ti; rng = Xoshiro(6), ad = :ReverseDiff)).r
         @test mean(rr) ≈ 1 atol = 0.05
         @test std(rr) ≈ 0.5 atol = 0.05
-        # A compiled tape is not valid for a transformation or a model with a branch
-        @test_throws "wrong gradient" dhmc_sample(θ -> logpdf(Normal(0, 1), θ.r), ta; ad = :ReverseDiff)
+        # A compiled tape is not valid for a transformation or a model with a branch.
+        # `as(Real, a, b)` has a branch in the versions of TransformVariables with `TVInterval`;
+        # in the older ones it has none, and gives the same draws as ForwardDiff
+        h(θ) = logpdf(Normal(0, 1), θ.r)
+        if isdefined(TransformVariables, :TVInterval)
+            @test_throws "wrong gradient" dhmc_sample(h, ta; ad = :ReverseDiff)
+        else
+            r1 = posterior_df(dhmc_sample(h, ta; rng = Xoshiro(7), ad = :ReverseDiff)).r
+            r2 = posterior_df(dhmc_sample(h, ta; rng = Xoshiro(7))).r
+            @test mean(r1) ≈ mean(r2) atol = 0.05
+            @test std(r1) ≈ std(r2) atol = 0.05
+        end
         g(θ) = θ.a > 0 ? -θ.a^2 : -5 * θ.a^2
         @test_throws "wrong gradient" dhmc_sample(g, as((; a = asℝ)); ad = :ReverseDiff)
     end
