@@ -6,13 +6,13 @@ On 29 December 2026 all fits of the three samplers were timed again on the same 
 
 * Total time of the slowest chains, over the same 188 fits: CmdStan 1251 s before and 1147 s now (−8%), DHMC 1572 s and 1466 s (−7%), Turing 1558 s and 1531 s (−2%).
 * CmdStan is still the fastest in total. DHMC and Turing change places, but they were almost equal before (1572 s and 1558 s) and are close now (1466 s and 1531 s). Of the 66 fits that took all three samplers at least 1 second, 4 have another fastest sampler: `fit_hs_iq` and `fit_inter` (chapter 3), `fit_1` (chapter 16) and `fit_robit` (chapter 17).
-* The sampling work is the same. With the same seed, the leapfrog steps, the smallest ESS and R_hat are equal in both runs for all DHMC and Turing runs and for 823 of the 828 CmdStan runs. The other five are the runs of `fit_fake` in chapter 16.
+* The sampling work is the same. With the same seed, the leapfrog steps, the smallest ESS and `R_hat` are equal in both runs for all DHMC and Turing runs and for 823 of the 828 CmdStan runs. The other five are the runs of `fit_fake` in chapter 16.
 * The runs can't show that disk space was the cause. The load of the machine was also lower this time, and the free space during the earlier runs was not recorded. The part of a CmdStan call outside the chains, which includes writing the data and the draws, changed little: 41 s before and 38 s now, over all runs together.
 
 ## Remarks
 
 * **Building the Stan programs** was slow during the rerun: 2314 s for the 95 programs, against 361 s before (median 24.1 s and 3.7 s). This has been fixed. The dependency files of the CmdStan installation referred to an Xcode that had since been removed, so `make` compiled the precompiled header again for every model. CmdStan was rebuilt with the new Xcode (27.3) on 30 December 2026. The three programs of chapter 3 then took 2.6 to 3.0 s to build.
-* **The fix made no real difference to the timings.** Build times are not part of the sampling times. Chapter 3 was timed again after the rebuild: all 21 runs gave the same smallest ESS, R_hat and number of leapfrog steps, and the slowest chains took 40.2 s in total, against 40.7 s in the rerun. The other chapters were not repeated.
+* **The fix made no real difference to the timings.** Build times are not part of the sampling times. Chapter 3 was timed again after the rebuild: all 21 runs gave the same smallest ESS, `R_hat` and number of leapfrog steps, and the slowest chains took 40.2 s in total, against 40.7 s in the rerun. The other chapters were not repeated.
 * **Turing, chapter 18** is 8% slower than before. `fit_1`, `fit_2` and `fit_cens` took 22 to 33% longer with every seed, although the load was lower. The cause is not known.
 * **Turing, chapter 4**: `partyid_fits_8` took 3.8 s against 2.4 s, with a load above 14 before two of its three runs.
 * **Turing, chapter 9** is 21% slower, but that is 0.3 s in total.
