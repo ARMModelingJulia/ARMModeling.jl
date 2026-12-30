@@ -4,7 +4,7 @@
 #   julia -t 4 --project=$HOME/.julia/dev/ARMTuringPluto timing_turing.jl 03
 #
 # The script runs the notebook of the active project, with its own `turing_sample` in place of
-# that of ARMTuringPlutoSupport. The four chains run at the same time, as those of CmdStan do
+# that of ARMModeling.jl. The four chains run at the same time, as those of CmdStan do
 # in timing.jl; in the notebooks they run one after another. The first run of a model compiles
 # its Julia code; it is timed separately. Every run is then repeated with other seeds, and a
 # line is written for each. The notebook file itself is only read.
@@ -15,8 +15,8 @@
 module TimingTuring
 
 using Dates, Printf, Random, Statistics
-using ARMTuringPlutoSupport
-import ARMTuringPlutoSupport as Support
+using ARMModeling, Turing, MCMCChains
+import ARMModeling as Support
 
 const CHAPTER = ARGS[1]
 const FOLDER = joinpath(dirname(Base.active_project()), "notebooks", "ARM")
@@ -132,7 +132,7 @@ end # module
 
 using REPL
 
-# The notebook finds this before the one exported by ARMTuringPlutoSupport
+# The notebook finds this before the one exported by ARMModeling.jl
 const turing_sample = TimingTuring.turing_sample
 
 println("===== ", basename(TimingTuring.NOTEBOOK), "  ", TimingTuring.now())

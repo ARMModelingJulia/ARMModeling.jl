@@ -4,7 +4,7 @@
 #   julia -t 4 --project=$HOME/.julia/dev/ARMDHMCPluto timing_dhmc.jl 03
 #
 # The script runs the notebook of the active project, with its own `dhmc_sample` in place of
-# that of ARMDHMCPlutoSupport.jl. The four chains run at the same time, as those of CmdStan do
+# that of ARMModeling.jl. The four chains run at the same time, as those of CmdStan do
 # in timing.jl. The first run of a model compiles its Julia code; it is timed separately. Every
 # run is then repeated with other seeds, and a line is written for each. The notebook file
 # itself is only read.
@@ -15,8 +15,8 @@
 module TimingDHMC
 
 using Dates, Printf, Random, Statistics
-using ARMDHMCPlutoSupport
-import ARMDHMCPlutoSupport as Support
+using ARMModeling, DynamicHMC, TransformVariables
+import ARMModeling as Support
 
 const CHAPTER = ARGS[1]
 const FOLDER = joinpath(dirname(Base.active_project()), "notebooks", "ARM")
@@ -120,7 +120,7 @@ end # module
 
 using REPL
 
-# The notebook finds this before the one exported by ARMDHMCPlutoSupport.jl
+# The notebook finds this before the one exported by ARMModeling.jl
 const dhmc_sample = TimingDHMC.dhmc_sample
 
 println("===== ", basename(TimingDHMC.NOTEBOOK), "  ", TimingDHMC.now())
