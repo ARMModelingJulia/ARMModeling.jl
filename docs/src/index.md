@@ -20,9 +20,11 @@ How the results compare with the R scripts, how the DynamicHMC and Turing models
 
 ## The packages
 
-ARMModeling.jl holds the ARM datasets (`arm_datadir`, see [data/README.md](https://github.com/ARMModelingJulia/ARMModeling.jl/blob/main/data/README.md)) and the functions the projects share: `model_summary`, `summary_value`, `link`, `jitter`, `lppd`, `psisloo`, `waic`, `compare_posteriors`, `notebook_layout` and the Stan-style `*_lpmf` functions (see [Functions](@ref)). Package extensions add `trankplot` and `plot_chains` (with Makie) and, with CmdStan.jl loaded, `posterior_df`, `fit_summary`, `distr` and `loglik` for Stan results.
+ARMModeling.jl holds the ARM datasets (`arm_datadir`, see [data/README.md](https://github.com/ARMModelingJulia/ARMModeling.jl/blob/main/data/README.md)) and the functions the projects share: `model_summary`, `summary_value`, `link`, `jitter`, `lppd`, `psisloo`, `waic`, `compare_posteriors`, `notebook_layout` and the Stan-style `*_lpmf` functions (see [Functions](@ref)). Package extensions add `trankplot` and `plot_chains` (with Makie) and the code for each sampler: CmdStan.jl, DynamicHMC.jl and Turing.jl (see [Using a sampler](@ref)).
 
 [ARMCmdStanPlutoSupport.jl](https://github.com/ARMModelingJulia/ARMCmdStanPlutoSupport.jl) re-exports ARMModeling.jl and CmdStan.jl, so a notebook needs one `using` line. [ARMDHMCPlutoSupport.jl](https://github.com/ARMModelingJulia/ARMDHMCPlutoSupport.jl) does the same for DynamicHMC.jl, and [ARMTuringPlutoSupport.jl](https://github.com/ARMModelingJulia/ARMTuringPlutoSupport.jl) for Turing.jl.
+
+From version 0.2 on, ARMModeling.jl has the code of the support packages itself. The notebooks still load the support packages, until they are switched to the extensions.
 
 So the organization has three layers: ARMModeling.jl (datasets, shared functions, extensions), a support package for each sampler, and the notebook projects. This follows the [Guidelines for a book suite](https://statisticalrethinkingjulia.github.io/StatisticalRethinking.jl/dev/guidelines/) of StatisticalRethinking.jl.
 

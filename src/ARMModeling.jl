@@ -2,16 +2,18 @@
     ARMModeling
 
 The datasets and the functions shared by the notebook projects for Gelman and Hill's
-*Data Analysis Using Regression and Multilevel/Hierarchical Models* (ARM), starting with
-ARMCmdStanPluto. Projects for DynamicHMC and Turing are planned.
-
-Each project loads its support package (ARMCmdStanPlutoSupport for CmdStan), which
-re-exports this package and adds the code for its sampler.
+*Data Analysis Using Regression and Multilevel/Hierarchical Models* (ARM): ARMCmdStanPluto,
+ARMDHMCPluto and ARMTuringPluto.
 
 It holds the ARM datasets (`arm_datadir`) and the functions the notebooks share
-(`posterior_df`, `model_summary`, `link`, `lppd`, `psisloo`, …). The methods for
-CmdStan.jl results and the plotting functions live in package extensions and become
-available once CmdStan or Makie/CairoMakie is loaded.
+(`posterior_df`, `model_summary`, `link`, `lppd`, `psisloo`, …). The code for each sampler
+and the plotting functions live in package extensions, which load with these packages:
+
+* `using CmdStan`: `posterior_df`, `fit_summary`, `distr` and `loglik` for CmdStan.jl results,
+  `compare_with_stan`, `cmdstan_info`;
+* `using DynamicHMC`: `dhmc_sample` and the functions for its results;
+* `using Turing, MCMCChains`: `turing_sample` and the functions for its results;
+* `using Makie` or `using CairoMakie`: `trankplot`, `plot_chains`.
 """
 module ARMModeling
 
@@ -22,6 +24,7 @@ using Reexport
 @reexport using KernelDensity, LaTeXStrings
 
 using PSIS: PSIS
+using MCMCDiagnosticTools: ess_rhat
 using StatsFuns: logistic, logsumexp, log1pexp, softmax, logaddexp, log1mexp
 using SpecialFunctions: loggamma, logabsbinomial
 using CategoricalArrays: CategoricalArrays
@@ -52,7 +55,7 @@ plot.
 """
 jitter(x, j = 0.5) = x + rand(Uniform(-j, j))
 
-# Generic functions the support packages and the CmdStan extension add methods to
+# Generic functions the sampler extensions add methods to
 include("interface.jl")
 
 include("general/link.jl")
@@ -70,6 +73,12 @@ include("loo/lppd.jl")
 include("loo/psis.jl")
 include("loo/loglik.jl")
 
+# Functions of the sampler extensions: stubs, and what needs no sampler package
+include("samplers/draws.jl")
+include("samplers/dhmc.jl")
+include("samplers/turing.jl")
+include("samplers/stan.jl")
+
 include("plotting/ellipse.jl")
 include("plotting/binary.jl")
 # Internal utilities for the plotting extension
@@ -79,7 +88,7 @@ include("plotting/rank_vector.jl")
 include("plotting/stubs.jl")
 
 function __init__()
-    Base.Experimental.register_error_hint(cmdstan_error_hint, MethodError)
+    Base.Experimental.register_error_hint(extension_error_hint, MethodError)
 end
 
 export

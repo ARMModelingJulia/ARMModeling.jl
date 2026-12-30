@@ -1,5 +1,7 @@
 @testset "CmdStan.jl helpers" begin
     @test Base.get_extension(ARMModeling, :CmdStanExt) !== nothing
+    @test keys(cmdstan_info()) == (:armmodeling, :cmdstan_jl, :cmdstan_home, :cmdstan_version)
+    @test cmdstan_info().cmdstan_jl == pkgversion(CmdStan)
     if haskey(ENV, "CMDSTAN")
         stan_model = "
         data { int N; vector[N] y; }
