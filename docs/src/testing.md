@@ -62,7 +62,7 @@ The project's *Notebooks* workflow runs the same script every Sunday, and can be
 
 ## Tests of the package
 
-ARMModeling.jl has its own tests, of its functions and its sampler extensions. Run them from the package's folder:
+ARMModeling.jl has its own tests, of its data, its functions and the use of each sampler. The tests of the shared functions are in [BookSuiteTools.jl](https://github.com/StatisticalRethinkingJulia/BookSuiteTools.jl). Run them from the package's folder:
 
 ```
 $ cd ~/.julia/dev/ARMModeling

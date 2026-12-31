@@ -12,7 +12,7 @@
 
 The [ARMModelingJulia](https://github.com/ARMModelingJulia) organization translates those examples to Julia, chapter by chapter, in [Pluto](https://plutojl.org) notebooks.
 
-ARMModeling.jl is the shared base: it holds the ARM datasets (`arm_datadir`) and the functions all three notebook projects use. The code for each sampler is a package extension, which Julia loads when a notebook loads the sampler's packages.
+ARMModeling.jl is the shared base: it holds the ARM datasets (`arm_datadir`) and gives the notebooks their functions. Most of those come from [BookSuiteTools.jl](https://github.com/StatisticalRethinkingJulia/BookSuiteTools.jl), which the ARM suite shares with those of other books. The code for each sampler loads when a notebook loads the sampler's packages.
 
 ## The projects
 
@@ -48,7 +48,7 @@ The code for a sampler loads with its packages:
 
 [Using a sampler](https://armmodelingjulia.github.io/ARMModeling.jl/dev/samplers/) has an example of each. `trankplot` and `plot_chains` need Makie or CairoMakie.
 
-The extensions came with version 0.2. They replace the packages ARMCmdStanPlutoSupport.jl, ARMDHMCPlutoSupport.jl and ARMTuringPlutoSupport.jl, which the notebooks no longer use.
+Since version 0.2 this replaces the packages ARMCmdStanPlutoSupport.jl, ARMDHMCPlutoSupport.jl and ARMTuringPlutoSupport.jl, which the notebooks no longer use.
 
 ## Documentation
 
