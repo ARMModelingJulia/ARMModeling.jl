@@ -10,6 +10,7 @@ makedocs(
         for e in (:CmdStanExt, :DynamicHMCExt, :TuringExt, :MakieExt)]],
     # The functions of StatBookSuiteTools.jl that the notebooks don't use are not listed
     checkdocs_ignored_modules = [StatBookSuiteTools],
+    doctest = false,   # StatBookSuiteTools.jl runs the doctests of its functions
     format = Documenter.HTML(; prettyurls = haskey(ENV, "GITHUB_ACTIONS"), edit_link = "main"),
     authors = "Rob J Goedman and contributors.",
     sitename = "ARMModeling.jl",
