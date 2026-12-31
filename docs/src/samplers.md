@@ -1,6 +1,6 @@
 # Using a sampler
 
-ARMModeling.jl works with three samplers. The code for each is a [package extension](https://pkgdocs.julialang.org/v1/creating-packages/#Conditional-loading-of-code-in-packages-(Extensions)): it loads when you load the packages of that sampler next to ARMModeling.jl. The extensions are in [BookSuiteTools.jl](https://github.com/StatisticalRethinkingJulia/BookSuiteTools.jl), which ARMModeling.jl loads.
+ARMModeling.jl works with three samplers. The code for each is a [package extension](https://pkgdocs.julialang.org/v1/creating-packages/#Conditional-loading-of-code-in-packages-(Extensions)): it loads when you load the packages of that sampler next to ARMModeling.jl. The extensions are in [StatBookSuiteTools.jl](https://github.com/StatisticalRethinkingJulia/StatBookSuiteTools.jl), which ARMModeling.jl loads.
 
 | Sampler | Load with | Adds |
 |:--|:--|:--|

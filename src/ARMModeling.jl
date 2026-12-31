@@ -7,7 +7,7 @@ ARMDHMCPluto and ARMTuringPluto.
 
 It holds the ARM datasets (`arm_datadir`) and the functions that only these notebooks use
 (`compare_estimates`, `minnesota_radon`, `binned_residuals`, …). It also exports the functions
-of BookSuiteTools.jl, which the notebooks share with those of other books (`posterior_df`,
+of StatBookSuiteTools.jl, which the notebooks share with those of other books (`posterior_df`,
 `model_summary`, `link`, `lppd`, `psisloo`, …). The code for each sampler and the plotting
 functions load with these packages:
 
@@ -26,7 +26,7 @@ using Reexport
 @reexport using KernelDensity, LaTeXStrings
 
 # The functions that the notebooks of several book suites share
-using BookSuiteTools
+using StatBookSuiteTools
 
 """
     arm_datadir(parts...)
@@ -44,7 +44,7 @@ include("compare_estimates.jl")
 include("radon.jl")
 include("binary.jl")
 
-# The functions of BookSuiteTools.jl that the notebooks use
+# The functions of StatBookSuiteTools.jl that the notebooks use
 export
     # draws and summaries
     posterior_df,

@@ -1,6 +1,6 @@
 # Functions
 
-The datasets and functions of ARMModeling.jl. Most functions come from [BookSuiteTools.jl](https://github.com/StatisticalRethinkingJulia/BookSuiteTools.jl) and are exported here. The functions for a sampler load with its package; see [Using a sampler](@ref).
+The datasets and functions of ARMModeling.jl. Most functions come from [StatBookSuiteTools.jl](https://github.com/StatisticalRethinkingJulia/StatBookSuiteTools.jl) and are exported here. The functions for a sampler load with its package; see [Using a sampler](@ref).
 
 ```@docs
 ARMModeling

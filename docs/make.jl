@@ -1,15 +1,15 @@
 using Documenter, ARMModeling
-using ARMModeling: BookSuiteTools
+using ARMModeling: StatBookSuiteTools
 
-# Load the packages that activate BookSuiteTools.jl's extensions, so the
+# Load the packages that activate StatBookSuiteTools.jl's extensions, so the
 # docstrings of the extension methods are included as well.
 using CmdStan, CairoMakie, DynamicHMC, Turing, MCMCChains
 
 makedocs(
-    modules = [ARMModeling; BookSuiteTools; [Base.get_extension(BookSuiteTools, e)
+    modules = [ARMModeling; StatBookSuiteTools; [Base.get_extension(StatBookSuiteTools, e)
         for e in (:CmdStanExt, :DynamicHMCExt, :TuringExt, :MakieExt)]],
-    # The functions of BookSuiteTools.jl that the notebooks don't use are not listed
-    checkdocs_ignored_modules = [BookSuiteTools],
+    # The functions of StatBookSuiteTools.jl that the notebooks don't use are not listed
+    checkdocs_ignored_modules = [StatBookSuiteTools],
     format = Documenter.HTML(; prettyurls = haskey(ENV, "GITHUB_ACTIONS"), edit_link = "main"),
     authors = "Rob J Goedman and contributors.",
     sitename = "ARMModeling.jl",

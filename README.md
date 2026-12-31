@@ -12,7 +12,7 @@
 
 The [ARMModelingJulia](https://github.com/ARMModelingJulia) organization translates those examples to Julia, chapter by chapter, in [Pluto](https://plutojl.org) notebooks.
 
-ARMModeling.jl is the shared base: it holds the ARM datasets (`arm_datadir`) and gives the notebooks their functions. Most of those come from [BookSuiteTools.jl](https://github.com/StatisticalRethinkingJulia/BookSuiteTools.jl), which the ARM suite shares with those of other books. The code for each sampler loads when a notebook loads the sampler's packages.
+ARMModeling.jl is the shared base: it holds the ARM datasets (`arm_datadir`) and gives the notebooks their functions. Most of those come from [StatBookSuiteTools.jl](https://github.com/StatisticalRethinkingJulia/StatBookSuiteTools.jl), which the ARM suite shares with those of other books. The code for each sampler loads when a notebook loads the sampler's packages.
 
 ## The projects
 

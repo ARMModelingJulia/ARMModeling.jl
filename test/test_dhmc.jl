@@ -4,7 +4,7 @@ module DHMCTests
 using ARMModeling, DynamicHMC, TransformVariables, Test
 using CmdStan     # for compare_with_stan
 
-@test Base.get_extension(ARMModeling.BookSuiteTools, :DynamicHMCExt) !== nothing
+@test Base.get_extension(ARMModeling.StatBookSuiteTools, :DynamicHMCExt) !== nothing
 
 # Section 3.1: kid_score ~ mom_iq, with flat priors
 struct KidIQ

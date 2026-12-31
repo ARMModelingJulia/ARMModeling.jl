@@ -1,5 +1,5 @@
 using ARMModeling
-using ARMModeling: BookSuiteTools
+using ARMModeling: StatBookSuiteTools
 using Test
 
 # Before a sampler is loaded, an error says which package to load
@@ -9,9 +9,9 @@ using Test
     catch e
         sprint(showerror, e)
     end
-    @test Base.get_extension(BookSuiteTools, :CmdStanExt) === nothing
-    @test Base.get_extension(BookSuiteTools, :DynamicHMCExt) === nothing
-    @test Base.get_extension(BookSuiteTools, :TuringExt) === nothing
+    @test Base.get_extension(StatBookSuiteTools, :CmdStanExt) === nothing
+    @test Base.get_extension(StatBookSuiteTools, :DynamicHMCExt) === nothing
+    @test Base.get_extension(StatBookSuiteTools, :TuringExt) === nothing
     @test occursin("using CmdStan", hint(compare_with_stan, "m", "", nothing, DataFrame()))
     @test occursin("using CmdStan", hint(cmdstan_info))
     @test occursin("using DynamicHMC", hint(dhmc_sample, identity, nothing))
@@ -39,12 +39,12 @@ using CmdStan     # loads the CmdStanExt extension; running Stan needs ENV["CMDS
         end
     end
 
-    # What the notebooks use is exported here, and is the function of BookSuiteTools.jl
+    # What the notebooks use is exported here, and is the function of StatBookSuiteTools.jl
     @testset "shared functions" begin
         for f in (:posterior_df, :model_summary, :link, :jitter, :lppd, :psisloo, :dhmc_sample,
                 :turing_sample, :compare_with_stan, :trankplot, :notebook_layout)
             @test Base.isexported(ARMModeling, f)
-            @test getproperty(ARMModeling, f) === getproperty(BookSuiteTools, f)
+            @test getproperty(ARMModeling, f) === getproperty(StatBookSuiteTools, f)
         end
     end
 

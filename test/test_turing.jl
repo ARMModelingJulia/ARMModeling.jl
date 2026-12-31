@@ -4,7 +4,7 @@ module TuringTests
 using ARMModeling, Turing, MCMCChains, Test
 using CmdStan: CmdStan, StanModel     # for compare_with_stan
 
-@test Base.get_extension(ARMModeling.BookSuiteTools, :TuringExt) !== nothing
+@test Base.get_extension(ARMModeling.StatBookSuiteTools, :TuringExt) !== nothing
 
 # Section 3.1: kid_score ~ mom_iq, with flat priors
 @model function one_predictor(y, x)

@@ -1,5 +1,5 @@
 @testset "CmdStan.jl" begin
-    @test Base.get_extension(BookSuiteTools, :CmdStanExt) !== nothing
+    @test Base.get_extension(StatBookSuiteTools, :CmdStanExt) !== nothing
     @test cmdstan_info().armmodeling == pkgversion(ARMModeling)
     if haskey(ENV, "CMDSTAN")
         # Section 3.1: kid_score ~ mom_iq

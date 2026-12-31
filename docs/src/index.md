@@ -2,7 +2,7 @@
 
 [*Data Analysis Using Regression and Multilevel/Hierarchical Models*](http://www.stat.columbia.edu/~gelman/arm/) (ARM) by Andrew Gelman and Jennifer Hill teaches regression and multilevel modeling through worked examples, with R and BUGS code. The [ARMModelingJulia](https://github.com/ARMModelingJulia) organization translates those examples to Julia, chapter by chapter, in [Pluto](https://plutojl.org) notebooks.
 
-ARMModeling.jl is the shared base: it holds the ARM datasets ([`arm_datadir`](@ref)) and gives the notebooks their functions. Most of those come from [BookSuiteTools.jl](https://github.com/StatisticalRethinkingJulia/BookSuiteTools.jl), which the ARM suite shares with those of other books. The code for each sampler loads when a notebook loads the sampler's packages.
+ARMModeling.jl is the shared base: it holds the ARM datasets ([`arm_datadir`](@ref)) and gives the notebooks their functions. Most of those come from [StatBookSuiteTools.jl](https://github.com/StatisticalRethinkingJulia/StatBookSuiteTools.jl), which the ARM suite shares with those of other books. The code for each sampler loads when a notebook loads the sampler's packages.
 
 | Project | Sampler | Loaded with |
 |:--|:--|:--|
@@ -20,11 +20,11 @@ How the results compare with the R scripts, how the DynamicHMC and Turing models
 
 ## The packages
 
-ARMModeling.jl holds the ARM datasets (`arm_datadir`, see [data/README.md](https://github.com/ARMModelingJulia/ARMModeling.jl/blob/main/data/README.md)) and the functions that only the ARM notebooks use: `compare_estimates`, `minnesota_radon`, `jitter_binary` and `binned_residuals`. It also exports the functions of BookSuiteTools.jl that the notebooks use: `model_summary`, `summary_value`, `link`, `jitter`, `lppd`, `psisloo`, `waic`, `compare_posteriors`, `notebook_layout` and the Stan-style `*_lpmf` functions (see [Functions](@ref)). Package extensions of BookSuiteTools.jl add `trankplot` and `plot_chains` (with Makie) and the code for each sampler: CmdStan.jl, DynamicHMC.jl and Turing.jl (see [Using a sampler](@ref)).
+ARMModeling.jl holds the ARM datasets (`arm_datadir`, see [data/README.md](https://github.com/ARMModelingJulia/ARMModeling.jl/blob/main/data/README.md)) and the functions that only the ARM notebooks use: `compare_estimates`, `minnesota_radon`, `jitter_binary` and `binned_residuals`. It also exports the functions of StatBookSuiteTools.jl that the notebooks use: `model_summary`, `summary_value`, `link`, `jitter`, `lppd`, `psisloo`, `waic`, `compare_posteriors`, `notebook_layout` and the Stan-style `*_lpmf` functions (see [Functions](@ref)). Package extensions of StatBookSuiteTools.jl add `trankplot` and `plot_chains` (with Makie) and the code for each sampler: CmdStan.jl, DynamicHMC.jl and Turing.jl (see [Using a sampler](@ref)).
 
 Since version 0.2 this replaces the packages ARMCmdStanPlutoSupport.jl, ARMDHMCPlutoSupport.jl and ARMTuringPlutoSupport.jl, which the notebooks no longer use.
 
-So the organization has two layers: ARMModeling.jl (datasets and functions) and the notebook projects. Below them is BookSuiteTools.jl, with the code that several book suites share. Apart from the support packages, this follows the [Guidelines for a book suite](https://statisticalrethinkingjulia.github.io/StatisticalRethinking.jl/dev/guidelines/) of StatisticalRethinking.jl.
+So the organization has two layers: ARMModeling.jl (datasets and functions) and the notebook projects. Below them is StatBookSuiteTools.jl, with the code that several book suites share. Apart from the support packages, this follows the [Guidelines for a book suite](https://statisticalrethinkingjulia.github.io/StatisticalRethinking.jl/dev/guidelines/) of StatisticalRethinking.jl.
 
 ## Running the notebooks
 
